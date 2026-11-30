@@ -1,4 +1,4 @@
-const ITEMS = ['WOOD', 'STONE', 'BERRIES', 'GLOWCAP', 'RESIN', 'LANTERN', 'STEW', 'CHITIN'];
+import { createInventoryBar } from './inventory-bar.js';
 
 export function createHud() {
   const root = document.createElement('div');
@@ -18,10 +18,7 @@ export function createHud() {
     <footer class="plate inventory"><b>INVENTORY</b><div id="slots"></div><small>WASD MOVE · SHIFT SPRINT · CLICK GATHER · B BUILD · E EAT</small></footer>
     <div id="toast" class="toast"></div>`;
   document.body.append(root);
-  const slots = root.querySelector('#slots');
-  slots.innerHTML = ITEMS.map((item, index) =>
-    `<div class="slot"><small>${index + 1}</small><b>${item.slice(0, 3)}</b><strong id="item${item}">0</strong></div>`,
-  ).join('');
+  const inventoryBar = createInventoryBar(root);
   const get = id => root.querySelector(`#${id}`);
   return {
     render(state) {
@@ -37,10 +34,7 @@ export function createHud() {
       get('worldTag').textContent = state.safe ? 'IN LIGHT' : 'IN SPORES · −2 HP/s';
       get('worldTag').className = `world-tag ${state.safe ? 'safe' : 'danger'}`;
       get('objective').textContent = state.objective;
-      for (const [item, count] of Object.entries(state.inventory)) {
-        const label = get(`item${item}`);
-        if (label) label.textContent = count;
-      }
+      inventoryBar.render({ counts: state.inventory, selected: state.selectedSlot ?? 0 });
     },
     toast(message) {
       const el = get('toast');

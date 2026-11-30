@@ -2,6 +2,7 @@ export function createInput(canvas) {
   const keys = new Set();
   const pressedKeys = new Set();
   const pointer = { x: 0, y: 0, down: false, pressed: false };
+  let wheelSteps = 0;
   addEventListener('keydown', event => {
     if (!keys.has(event.code)) pressedKeys.add(event.code);
     keys.add(event.code);
@@ -15,10 +16,15 @@ export function createInput(canvas) {
   });
   canvas.addEventListener('pointerdown', () => { pointer.down = true; pointer.pressed = true; });
   addEventListener('pointerup', () => { pointer.down = false; });
+  canvas.addEventListener('wheel', event => {
+    wheelSteps += Math.sign(event.deltaY);
+    event.preventDefault();
+  }, { passive: false });
   return {
     keys, pointer,
     consumeKey(code) { const pressed = pressedKeys.has(code); pressedKeys.delete(code); return pressed; },
     consumePress() { const pressed = pointer.pressed; pointer.pressed = false; return pressed; },
+    consumeWheel() { const steps = wheelSteps; wheelSteps = 0; return steps; },
     axis() {
       return {
         x: Number(keys.has('KeyD') || keys.has('ArrowRight')) - Number(keys.has('KeyA') || keys.has('ArrowLeft')),

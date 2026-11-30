@@ -78,6 +78,11 @@ function update() {
   timeState = cycle.update(STEP);
   sporeTide.update(timeState);
   weather.update(timeState, STEP);
+  const wheelSteps = input.consumeWheel();
+  if (wheelSteps) inventory.cycle(wheelSteps);
+  for (let slot = 0; slot < 8; slot++) {
+    if (input.consumeKey(`Digit${slot + 1}`)) inventory.select(slot);
+  }
   const sprinting = movePlayer(wren, input, camera, STEP);
   cameraRig.update(wren, STEP);
   updateCreatures(nodes, wren, lights, stats, timeState, STEP);
@@ -127,6 +132,7 @@ function frame(now) {
     threat: `THORNBACK · ${wren.position.distanceTo(threat.position).toFixed(0)} m`,
     objective: inventory.counts.LANTERN > 0 ? 'Hold the lantern · keep hunger above zero' : 'Gather wood + glowcap · press B to build',
     inventory: inventory.counts,
+    selectedSlot: inventory.selected,
   });
   if (shotName) window.__shotReady = true;
 }
