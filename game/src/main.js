@@ -7,6 +7,11 @@ import { createProps } from './world/props.js';
 import { createPlayer, movePlayer } from './actors/player.js';
 import { createCameraRig } from './render/camera-rig.js';
 import { createDayNightCycle } from './world/day-night-cycle.js';
+import { createHud } from './ui/hud.js';
+import { createInventory } from './systems/inventory.js';
+import { createSurvivalStats } from './systems/survival-stats.js';
+import { gatherNearest } from './systems/gathering.js';
+import { placeLantern, placeHearth } from './systems/building.js';
 
 const query = new URLSearchParams(location.search);
 const seedValue = Number.parseInt(query.get('seed') ?? '7', 10);
@@ -36,18 +41,45 @@ const nodes = createProps(scene, random);
 const wren = createPlayer(scene);
 const cameraRig = createCameraRig(camera);
 const input = createInput(canvas);
+const hud = createHud();
+const inventory = createInventory();
+const stats = createSurvivalStats();
+const lights = [
+  placeHearth(scene, new THREE.Vector3(-3, 0, 0)),
+  placeLantern(scene, new THREE.Vector3(2.5, 0, 1.2)),
+];
 const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const raycaster = new THREE.Raycaster();
 const pointerNdc = new THREE.Vector2();
 let elapsed = 0;
 let accumulator = 0;
 let previous = performance.now();
+let timeState = { phase: 'DAY', day: 1, hour: 6, minute: 0 };
 
 function update() {
   elapsed += STEP;
-  cycle.update(STEP);
-  movePlayer(wren, input, camera, STEP);
+  timeState = cycle.update(STEP);
+  const sprinting = movePlayer(wren, input, camera, STEP);
   cameraRig.update(wren, STEP);
+  if (sprinting) stats.hunger = Math.max(0, stats.hunger - STEP * 0.08);
+  if (input.consumePress()) {
+    const message = gatherNearest(nodes, wren.position, scene, inventory);
+    if (message) hud.toast(message);
+  }
+  if (input.consumeKey('KeyE')) {
+    if (inventory.counts.BERRIES > 0) { inventory.spend({ BERRIES: 1 }); stats.eat(24); hud.toast('+24 HUNGER'); }
+    else hud.toast('NO FOOD IN SATCHEL');
+  }
+  if (input.consumeKey('KeyB')) {
+    if (inventory.spend({ WOOD: 3, GLOWCAP: 1 })) {
+      lights.push(placeLantern(scene, wren.position.clone().add(new THREE.Vector3(1.8, 0, 0))));
+      inventory.add('LANTERN', 1);
+      hud.toast('LANTERN POST BUILT · LIGHT HOLDS THE TIDE');
+    } else hud.toast('LANTERN COST · 3 WOOD + 1 GLOWCAP');
+  }
+  const night = timeState.phase === 'NIGHT' || timeState.phase === 'DUSK';
+  const safe = !night || lights.some(light => light.position.distanceTo(wren.position) < light.radius);
+  stats.update(STEP, safe);
 }
 
 function frame(now) {
@@ -60,6 +92,19 @@ function frame(now) {
   const aim = new THREE.Vector3();
   if (raycaster.ray.intersectPlane(ground, aim)) wren.rotation.y = Math.atan2(aim.x - wren.position.x, aim.z - wren.position.z);
   renderer.render(scene, camera);
+  const threat = nodes.find(node => node.threat);
+  hud.render({
+    health: stats.health,
+    hunger: stats.hunger,
+    day: timeState.day,
+    phase: timeState.phase,
+    hour: timeState.hour,
+    minute: timeState.minute,
+    safe: timeState.phase === 'DAY' || lights.some(light => light.position.distanceTo(wren.position) < light.radius),
+    threat: `THORNBACK · ${wren.position.distanceTo(threat.position).toFixed(0)} m`,
+    objective: inventory.counts.LANTERN > 0 ? 'Hold the lantern · keep hunger above zero' : 'Gather wood + glowcap · press B to build',
+    inventory: inventory.counts,
+  });
 }
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;

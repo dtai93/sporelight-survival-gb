@@ -1,7 +1,9 @@
 export function createInput(canvas) {
   const keys = new Set();
+  const pressedKeys = new Set();
   const pointer = { x: 0, y: 0, down: false, pressed: false };
   addEventListener('keydown', event => {
+    if (!keys.has(event.code)) pressedKeys.add(event.code);
     keys.add(event.code);
     if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.code)) event.preventDefault();
   });
@@ -15,6 +17,7 @@ export function createInput(canvas) {
   addEventListener('pointerup', () => { pointer.down = false; });
   return {
     keys, pointer,
+    consumeKey(code) { const pressed = pressedKeys.has(code); pressedKeys.delete(code); return pressed; },
     consumePress() { const pressed = pointer.pressed; pointer.pressed = false; return pressed; },
     axis() {
       return {
