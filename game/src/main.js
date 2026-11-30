@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { STEP, PLAYER_SPEED } from './core/config.js';
 import { createRandom } from './core/random.js';
 import { createInput } from './core/input.js';
+import { createTerrain } from './world/terrain.js';
+import { createProps } from './world/props.js';
 
 const query = new URLSearchParams(location.search);
 const seedValue = Number.parseInt(query.get('seed') ?? '7', 10);
@@ -34,15 +36,8 @@ function block(parent, geometry, color, x, y, z, scale = [1, 1, 1]) {
   return mesh;
 }
 
-block(scene, new THREE.PlaneGeometry(90, 90), '#4d7665', 0, -0.15, 0).rotation.x = -Math.PI / 2;
-const trunk = new THREE.CylinderGeometry(0.35, 0.55, 3.2, 7);
-const cap = new THREE.IcosahedronGeometry(1.7, 1);
-for (const [x, z] of [[-6, -5], [6, -7], [-8, 5], [7, 6], [1, -10], [-10, -3], [10, 0]]) {
-  const size = 0.85 + random() * 0.4;
-  block(scene, trunk, '#b96d4d', x, 1.5 * size, z, [size, size, size]);
-  block(scene, cap, '#f2d9a2', x, 3.3 * size, z, [1.25 * size, 0.68 * size, 1.18 * size]);
-}
-block(scene, new THREE.DodecahedronGeometry(0.8), '#728278', -3, 0.5, 4, [1.5, 0.8, 1]);
+createTerrain(scene);
+const nodes = createProps(scene, random);
 
 const wren = new THREE.Group();
 scene.add(wren);
