@@ -10,7 +10,7 @@ import { createDayNightCycle } from './world/day-night-cycle.js';
 import { createHud } from './ui/hud.js';
 import { createInventory } from './systems/inventory.js';
 import { createSurvivalStats } from './systems/survival-stats.js';
-import { gatherNearest } from './systems/gathering.js';
+import { createGatheringSystem } from './systems/gathering.js';
 import { placeLantern, placeHearth } from './systems/building.js';
 import { createSporeTide } from './world/spore-tide.js';
 import { shotSeconds, stageShot } from './shots/shot-scenes.js';
@@ -54,6 +54,7 @@ const hud = createHud();
 const threatTags = createThreatTags(nodes);
 const inventory = createInventory();
 const stats = createSurvivalStats();
+const gathering = createGatheringSystem(scene);
 const lights = [
   placeHearth(scene, new THREE.Vector3(-3, 0, 0)),
   placeLantern(scene, new THREE.Vector3(2.5, 0, 1.2)),
@@ -86,9 +87,10 @@ function update() {
   const sprinting = movePlayer(wren, input, camera, STEP);
   cameraRig.update(wren, STEP);
   updateCreatures(nodes, wren, lights, stats, timeState, STEP);
+  gathering.update(STEP, nodes);
   if (sprinting) stats.hunger = Math.max(0, stats.hunger - STEP * 0.08);
   if (input.consumePress()) {
-    const message = strikeNearestThreat(nodes, wren.position, inventory) || gatherNearest(nodes, wren.position, scene, inventory);
+    const message = strikeNearestThreat(nodes, wren.position, inventory) || gathering.gather(nodes, wren.position, inventory);
     if (message) hud.toast(message);
   }
   if (input.consumeKey('KeyE')) {
