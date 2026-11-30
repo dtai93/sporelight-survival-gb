@@ -16,7 +16,7 @@ export function createProps(scene, random) {
   const nodes = [];
   const trunk = new THREE.CylinderGeometry(0.35, 0.55, 3.2, 7);
   const cap = new THREE.IcosahedronGeometry(1.7, 1);
-  const treeSpots = [[-6,-5],[6,-7],[-8,5],[7,6],[1,-10],[-10,-3],[10,0],[-13,0],[12,-12],[-3,13]];
+  const treeSpots = [[-8,-6],[6,-10],[-13,1],[14,-5],[-15,-10],[14,10],[-12,11],[15,-15],[-4,16]];
   for (const [x, z] of treeSpots) {
     const size = 0.85 + random() * 0.4;
     mesh(scene, trunk, '#a9634b', [x, 1.5 * size, z], [size, size, size]);
@@ -41,5 +41,21 @@ export function createProps(scene, random) {
   beetle.position.set(5, 0, -8);
   scene.add(beetle);
   nodes.push({ kind: 'THORNBACK', amount: 0, mesh: beetle, position: beetle.position, threat: true });
+  const ghost = new THREE.Group();
+  mesh(ghost, new THREE.ConeGeometry(0.75, 2.7, 6), '#7845a5', [0,1.45,0], [1,1,0.8], '#7d45bb');
+  mesh(ghost, new THREE.SphereGeometry(0.44, 7, 5), '#c18be3', [0,2.7,0], [1,0.8,0.8], '#a25bd4');
+  ghost.position.set(-5, 0, -8);
+  scene.add(ghost);
+  nodes.push({ kind: 'SPOREWIGHT', amount: 0, mesh: ghost, position: ghost.position, threat: true });
+  const swarm = new THREE.Group();
+  for (let i = 0; i < 7; i++) {
+    const wing = mesh(swarm, new THREE.IcosahedronGeometry(0.32, 0), '#f4e3a8', [
+      Math.cos(i * 0.9) * 0.9, 0.4 + (i % 3) * 0.25, Math.sin(i * 0.9) * 0.8,
+    ], [2.4,0.6,1.3], '#eadb9d');
+    wing.rotation.y = i * 0.9;
+  }
+  swarm.position.set(8, 2.6, -4);
+  scene.add(swarm);
+  nodes.push({ kind: 'MOTHWING', amount: 0, mesh: swarm, position: swarm.position, threat: true });
   return nodes;
 }

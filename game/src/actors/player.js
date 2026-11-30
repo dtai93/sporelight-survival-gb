@@ -15,12 +15,17 @@ export function createPlayer(scene) {
   part(wren, new THREE.SphereGeometry(0.47, 8, 6), '#e8b888', [0, 1.95, 0]);
   part(wren, new THREE.ConeGeometry(0.58, 0.85, 6), '#633e42', [0, 2.45, 0.02], [1.2, 0.8, 1.1]);
   part(wren, new THREE.BoxGeometry(0.55, 0.58, 0.35), '#6f4939', [-0.62, 1.12, 0.1]);
+  const leftArm = part(wren, new THREE.CylinderGeometry(0.12, 0.16, 0.92, 5), '#e67838', [-0.58, 1.18, 0]);
+  leftArm.rotation.z = -0.35;
+  const rightArm = part(wren, new THREE.CylinderGeometry(0.12, 0.16, 0.92, 5), '#e67838', [0.58, 1.18, 0]);
+  rightArm.rotation.z = 0.35;
   part(wren, new THREE.SphereGeometry(0.075, 6, 4), '#283440', [-0.19, 2, -0.42]);
   part(wren, new THREE.SphereGeometry(0.075, 6, 4), '#283440', [0.19, 2, -0.42]);
   const legs = [
     part(wren, new THREE.CylinderGeometry(0.12, 0.15, 0.58, 5), '#4a3c3a', [-0.24, 0.3, 0]),
     part(wren, new THREE.CylinderGeometry(0.12, 0.15, 0.58, 5), '#4a3c3a', [0.24, 0.3, 0]),
   ];
+  wren.scale.setScalar(1.25);
   scene.add(wren);
   wren.userData = { coat, legs, cooldown: 0, dash: 0, walk: 0 };
   return wren;
@@ -31,7 +36,7 @@ export function movePlayer(wren, input, camera, dt) {
   const offset = camera.position.clone().sub(wren.position);
   offset.y = 0;
   const forward = offset.normalize().negate();
-  const right = new THREE.Vector3(forward.z, 0, -forward.x);
+  const right = new THREE.Vector3(-forward.z, 0, forward.x);
   const direction = right.multiplyScalar(axis.x).addScaledVector(forward, -axis.z);
   const moving = direction.lengthSq() > 0;
   if (moving) direction.normalize();

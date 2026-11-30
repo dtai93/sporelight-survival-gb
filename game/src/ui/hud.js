@@ -25,6 +25,7 @@ export function createHud() {
   const get = id => root.querySelector(`#${id}`);
   return {
     render(state) {
+      document.body.classList.toggle('critical', state.health < 35);
       get('healthValue').textContent = Math.ceil(state.health);
       get('hungerValue').textContent = Math.ceil(state.hunger);
       get('healthBar').style.width = `${Math.max(0, state.health)}%`;

@@ -12,14 +12,21 @@ import { createInventory } from './systems/inventory.js';
 import { createSurvivalStats } from './systems/survival-stats.js';
 import { gatherNearest } from './systems/gathering.js';
 import { placeLantern, placeHearth } from './systems/building.js';
+import { createSporeTide } from './world/spore-tide.js';
+import { shotSeconds, stageShot } from './shots/shot-scenes.js';
+import { createThreatTags } from './ui/threat-tags.js';
+import { updateCreatures } from './actors/creature-director.js';
+import { strikeNearestThreat } from './systems/combat.js';
+import { createWeather } from './world/weather.js';
 
 const query = new URLSearchParams(location.search);
+const shotName = query.get('shot');
 const seedValue = Number.parseInt(query.get('seed') ?? '7', 10);
 const random = createRandom(Number.isFinite(seedValue) ? seedValue : 7);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#a5bdad');
 scene.fog = new THREE.Fog('#a5bdad', 23, 58);
-const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 120);
+const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.1, 120);
 camera.position.set(13, 16, 20);
 const canvas = document.querySelector('#world');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
@@ -33,7 +40,9 @@ const sun = new THREE.DirectionalLight('#fff0c9', 3.2);
 sun.position.set(-7, 15, 9);
 sun.castShadow = true;
 scene.add(sun);
-const cycle = createDayNightCycle(scene, sun);
+const cycle = createDayNightCycle(scene, sun, shotSeconds(shotName));
+const sporeTide = createSporeTide(scene);
+const weather = createWeather(scene, random);
 
 createTerrain(scene);
 const nodes = createProps(scene, random);
@@ -42,28 +51,39 @@ const wren = createPlayer(scene);
 const cameraRig = createCameraRig(camera);
 const input = createInput(canvas);
 const hud = createHud();
+const threatTags = createThreatTags(nodes);
 const inventory = createInventory();
 const stats = createSurvivalStats();
 const lights = [
   placeHearth(scene, new THREE.Vector3(-3, 0, 0)),
   placeLantern(scene, new THREE.Vector3(2.5, 0, 1.2)),
 ];
+let timeState = { phase: 'DAY', day: 1, hour: 6, minute: 0 };
+if (shotName) {
+  stageShot(shotName, { scene, wren, inventory, stats, nodes, lights });
+  timeState = cycle.update(0);
+  sporeTide.update(timeState);
+  weather.update(timeState, 0);
+  cameraRig.update(wren, 1);
+}
 const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const raycaster = new THREE.Raycaster();
 const pointerNdc = new THREE.Vector2();
 let elapsed = 0;
 let accumulator = 0;
 let previous = performance.now();
-let timeState = { phase: 'DAY', day: 1, hour: 6, minute: 0 };
 
 function update() {
   elapsed += STEP;
   timeState = cycle.update(STEP);
+  sporeTide.update(timeState);
+  weather.update(timeState, STEP);
   const sprinting = movePlayer(wren, input, camera, STEP);
   cameraRig.update(wren, STEP);
+  updateCreatures(nodes, wren, lights, stats, timeState, STEP);
   if (sprinting) stats.hunger = Math.max(0, stats.hunger - STEP * 0.08);
   if (input.consumePress()) {
-    const message = gatherNearest(nodes, wren.position, scene, inventory);
+    const message = strikeNearestThreat(nodes, wren.position, inventory) || gatherNearest(nodes, wren.position, scene, inventory);
     if (message) hud.toast(message);
   }
   if (input.consumeKey('KeyE')) {
@@ -86,12 +106,15 @@ function frame(now) {
   requestAnimationFrame(frame);
   accumulator += Math.min((now - previous) / 1000, 0.25);
   previous = now;
-  while (accumulator >= STEP) { update(); accumulator -= STEP; }
-  pointerNdc.set(input.pointer.x / innerWidth * 2 - 1, -(input.pointer.y / innerHeight) * 2 + 1);
-  raycaster.setFromCamera(pointerNdc, camera);
-  const aim = new THREE.Vector3();
-  if (raycaster.ray.intersectPlane(ground, aim)) wren.rotation.y = Math.atan2(aim.x - wren.position.x, aim.z - wren.position.z);
+  if (!shotName) {
+    while (accumulator >= STEP) { update(); accumulator -= STEP; }
+    pointerNdc.set(input.pointer.x / innerWidth * 2 - 1, -(input.pointer.y / innerHeight) * 2 + 1);
+    raycaster.setFromCamera(pointerNdc, camera);
+    const aim = new THREE.Vector3();
+    if (raycaster.ray.intersectPlane(ground, aim)) wren.rotation.y = Math.atan2(aim.x - wren.position.x, aim.z - wren.position.z);
+  }
   renderer.render(scene, camera);
+  threatTags.update(camera);
   const threat = nodes.find(node => node.threat);
   hud.render({
     health: stats.health,
@@ -105,6 +128,7 @@ function frame(now) {
     objective: inventory.counts.LANTERN > 0 ? 'Hold the lantern · keep hunger above zero' : 'Gather wood + glowcap · press B to build',
     inventory: inventory.counts,
   });
+  if (shotName) window.__shotReady = true;
 }
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 export function createCameraRig(camera) {
-  const offset = new THREE.Vector3(12, 15, 18);
+  const offset = new THREE.Vector3(10, 13, 15);
   return {
     update(target, dt) {
       const desired = target.position.clone().add(offset);

@@ -1,29 +1,44 @@
 html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #192b35; }
 canvas { display: block; width: 100%; height: 100%; }
-#hud { position: fixed; inset: 0; pointer-events: none; color: #fff1d2; font-family: "Trebuchet MS", Arial, sans-serif; font-weight: 800; text-shadow: 0 2px 3px #211d24; }
+#hud { position: fixed; z-index: 4; inset: 0; pointer-events: none; color: #fff1d2; font-family: "Trebuchet MS", Arial, sans-serif; font-weight: 800; text-shadow: 0 2px 3px #211d24; }
+body.critical::after { content: ""; position: fixed; z-index: 2; inset: 0; pointer-events: none; box-shadow: inset 0 0 125px 28px #d8323d66; }
 .plate { background: linear-gradient(145deg, #253238ed, #171f25ed); border: 2px solid #d5a35b; border-radius: 12px; box-shadow: 0 4px 14px #13212888, inset 0 0 0 2px #607b5155; }
 .topbar { display: flex; justify-content: space-between; align-items: flex-start; padding: 18px 22px; gap: 14px; }
-.status { width: 250px; padding: 10px 14px; }
-.brand { display: block; color: #ffd17a; font-size: 19px; letter-spacing: 3px; margin-bottom: 5px; }
-.meter { display: grid; grid-template-columns: 102px 28px 1fr; align-items: center; gap: 6px; height: 25px; font-size: 13px; }
-.meter b { color: #f5dba9; }.meter i { height: 10px; background: #4a3d3a; border-radius: 8px; overflow: hidden; }
+.status { width: 280px; padding: 10px 14px; }
+.brand { display: block; color: #ffd17a; font-size: 22px; letter-spacing: 3px; margin-bottom: 5px; }
+.meter { display: grid; grid-template-columns: 126px 42px 1fr; align-items: center; gap: 6px; height: 32px; font-size: 22px; }
+.meter b { color: #f5dba9; font-size: 22px; }.meter span { font-size: 22px; }.meter i { height: 12px; background: #4a3d3a; border-radius: 8px; overflow: hidden; }
 .meter em { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #e34f4d, #ff9a61); }
 .meter:nth-of-type(3) em { background: linear-gradient(90deg, #d98742, #f8cb62); }
-.status small, .clock small, .threat small, .inventory small { display: block; color: #c6d6c6; font-size: 11px; letter-spacing: 1px; margin-top: 5px; }
+.status small, .clock small, .threat small, .inventory small { display: block; color: #c6d6c6; font-size: 13px; letter-spacing: 1px; margin-top: 5px; }
 .clock { min-width: 220px; text-align: center; padding: 11px 20px; }
-.clock b { display: block; color: #ffe2aa; font-size: 16px; }
-.clock span { display: block; font-size: 28px; color: #fff4d8; }
+.clock b { display: block; color: #ffe2aa; font-size: 22px; }
+.clock span { display: block; font-size: 32px; color: #fff4d8; }
 .threat { min-width: 220px; padding: 11px 13px; text-align: right; }
-.threat b { color: #ff8090; font-size: 13px; }.threat span { display: block; font-size: 16px; }
+.threat b { color: #ff8090; font-size: 18px; }.threat span { display: block; font-size: 22px; }
 .world-tag { position: absolute; left: 50%; top: 54%; transform: translate(-50%,-50%); padding: 8px 14px; border-radius: 18px; font-size: 15px; background: #461e62dd; border: 2px solid #e08bff; }
 .world-tag.safe { background: #244b39dd; border-color: #9cde89; }
-.objective { position: absolute; left: 22px; bottom: 142px; padding: 9px 13px; font-size: 12px; color: #ffd17a; }
-.objective b { display: block; font-size: 14px; color: #fff1d2; }
+.objective { position: absolute; left: 22px; bottom: 142px; padding: 9px 13px; font-size: 16px; color: #ffd17a; }
+.objective b { display: block; font-size: 18px; color: #fff1d2; }
 .inventory { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); padding: 8px 14px; text-align: center; }
-.inventory > b { display: block; color: #ffd17a; font-size: 12px; letter-spacing: 2px; margin-bottom: 4px; }
+.inventory > b { display: block; color: #ffd17a; font-size: 18px; letter-spacing: 2px; margin-bottom: 4px; }
 #slots { display: flex; gap: 5px; }
 .slot { position: relative; width: 58px; height: 53px; border: 2px solid #9a8563; border-radius: 7px; background: #182329eF; display: grid; place-items: center; }
-.slot small { position: absolute; left: 4px; top: 1px; font-size: 10px; margin: 0; }.slot b { font-size: 13px; color: #bbd5ad; }.slot strong { position: absolute; right: 4px; bottom: 1px; font-size: 13px; color: #ffd17a; }
-.inventory > small { font-size: 10px; margin-top: 4px; }
+.slot small { position: absolute; left: 4px; top: 1px; font-size: 12px; margin: 0; }.slot b { font-size: 17px; color: #bbd5ad; }.slot strong { position: absolute; right: 4px; bottom: 1px; font-size: 17px; color: #ffd17a; }
+.inventory > small { font-size: 13px; margin-top: 4px; }
 .toast { position: absolute; left: 50%; top: 68%; transform: translateX(-50%); padding: 10px 16px; background: #202c33ee; border: 2px solid #e6bd69; border-radius: 8px; font-size: 20px; opacity: 0; transition: opacity .12s; }
 .toast.visible { opacity: 1; }
+.shot-card { position: fixed; z-index: 6; color: #fff0d3; background: #251b36ed; border: 2px solid #dcb45e; border-radius: 12px; box-shadow: 0 6px 22px #120f21aa; padding: 12px 16px; font-size: 18px; text-shadow: 0 2px 3px #201522; }
+.shot-card b { display: block; color: #ffd47c; font-size: 22px; margin-bottom: 6px; letter-spacing: 1px; }
+.shot-card span { display: block; padding: 4px 0; }
+.shot-card strong { color: #9ff0d4; }
+.cover-note { top: 125px; left: 50%; transform: translateX(-50%); }
+.choice-card { left: 22px; top: 430px; }
+.build-card { right: 22px; bottom: 160px; }
+.rain-note { top: 125px; left: 50%; width: 420px; text-align: center; transform: translateX(-50%); }
+.ledger-card { right: 24px; top: 210px; width: 420px; font-size: 17px; }
+.ledger-card > strong { display: block; font-size: 24px; color: #a9f29a; margin: 8px 0; }
+.night-strip { border-top: 1px solid #b28a56; margin-top: 7px; color: #a7ef9b; font-size: 16px; }
+.threat-tag { position: fixed; z-index: 5; transform: translate(-50%,-100%); padding: 3px 7px; border-radius: 6px; background: #271a29dd; border: 2px solid #f06b80; color: #ff9aa8; font: 800 13px "Trebuchet MS", Arial, sans-serif; letter-spacing: .4px; white-space: nowrap; text-shadow: 0 1px 2px #130e18; pointer-events: none; }
+.threat-tag.sporewight { border-color: #d188f2; color: #e3b2ff; }
+.threat-tag.mothwing { border-color: #f0df9e; color: #fff0b5; }
