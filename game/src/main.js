@@ -6,6 +6,7 @@ import { createTerrain } from './world/terrain.js';
 import { createProps } from './world/props.js';
 import { createPlayer, movePlayer } from './actors/player.js';
 import { createCameraRig } from './render/camera-rig.js';
+import { createDayNightCycle } from './world/day-night-cycle.js';
 
 const query = new URLSearchParams(location.search);
 const seedValue = Number.parseInt(query.get('seed') ?? '7', 10);
@@ -27,6 +28,7 @@ const sun = new THREE.DirectionalLight('#fff0c9', 3.2);
 sun.position.set(-7, 15, 9);
 sun.castShadow = true;
 scene.add(sun);
+const cycle = createDayNightCycle(scene, sun);
 
 createTerrain(scene);
 const nodes = createProps(scene, random);
@@ -43,6 +45,7 @@ let previous = performance.now();
 
 function update() {
   elapsed += STEP;
+  cycle.update(STEP);
   movePlayer(wren, input, camera, STEP);
   cameraRig.update(wren, STEP);
 }
