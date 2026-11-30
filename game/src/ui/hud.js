@@ -10,7 +10,7 @@ export function createHud() {
         <div class="meter"><b>◆ HUNGER</b><span id="hungerValue">80</span><i><em id="hungerBar"></em></i></div>
         <small>WREN · FORAGER</small>
       </section>
-      <section class="plate clock"><b id="dayPhase">DAY 1 · MORNING</b><span id="clock">06:00</span><small id="tideClock">SPORE TIDE IN 03:30</small></section>
+      <section class="plate clock"><b id="dayPhase">DAY 1 · MORNING</b><span id="clock">06:00</span><small id="tideClock">SPORE TIDE IN 03:30</small><small id="lightClock">NEAREST LIGHT --</small></section>
       <section class="plate threat"><b>FOREST WATCH</b><span id="threatLabel">THORNBACK · 12 m</span><small>CLICK TO GATHER · SPACE DODGE</small></section>
     </header>
     <div id="worldTag" class="world-tag">IN LIGHT</div>
@@ -30,6 +30,7 @@ export function createHud() {
       get('dayPhase').textContent = `DAY ${state.day} · ${state.phase}`;
       get('clock').textContent = `${String(state.hour).padStart(2, '0')}:${String(state.minute).padStart(2, '0')}`;
       get('tideClock').textContent = state.phase === 'DAY' ? 'SPORE TIDE IN 03:30' : 'SPORE TIDE ACTIVE';
+      get('lightClock').textContent = `NEAREST LIGHT ${Math.floor(state.lightSeconds / 60)}:${String(Math.floor(state.lightSeconds % 60)).padStart(2, '0')}`;
       get('threatLabel').textContent = state.threat || 'THORNBACK · 12 m';
       get('worldTag').textContent = state.safe ? 'IN LIGHT' : 'IN SPORES · −2 HP/s';
       get('worldTag').className = `world-tag ${state.safe ? 'safe' : 'danger'}`;

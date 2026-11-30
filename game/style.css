@@ -50,6 +50,12 @@ body.critical::after { content: ""; position: fixed; z-index: 2; inset: 0; point
 .build-recipes button.chosen { outline: 2px solid #ffd17a; }
 .build-recipes button span { color: #d3b58a; text-align: right; white-space: nowrap; }
 .build-menu > small { display: block; margin-top: 8px; color: #c6d6c6; font-size: 14px; }
+.glowcap-choice { position: fixed; z-index: 9; left: 50%; top: 43%; transform: translate(-50%, -50%); width: 360px; padding: 14px; pointer-events: auto; }
+.glowcap-choice[hidden] { display: none; }
+.glowcap-choice > b { display: block; color: #9ff0d4; font-size: 22px; margin-bottom: 8px; }
+.glowcap-choice button { position: relative; display: block; width: 100%; margin-top: 7px; padding: 9px 36px 9px 10px; border: 1px solid #8a795f; border-radius: 7px; background: #19242a; color: #fff0d3; font: 800 17px "Trebuchet MS", Arial, sans-serif; text-align: left; }
+.glowcap-choice button strong { display: block; color: #9ff0d4; font-size: 15px; }
+.glowcap-choice button small { position: absolute; right: 9px; top: 12px; color: #ffd17a; font-size: 17px; }
 .threat-tag { position: fixed; z-index: 5; transform: translate(-50%,-100%); padding: 3px 7px; border-radius: 6px; background: #271a29dd; border: 2px solid #f06b80; color: #ff9aa8; font: 800 13px "Trebuchet MS", Arial, sans-serif; letter-spacing: .4px; white-space: nowrap; text-shadow: 0 1px 2px #130e18; pointer-events: none; }
 .threat-tag.sporewight { border-color: #d188f2; color: #e3b2ff; }
 .threat-tag.mothwing { border-color: #f0df9e; color: #fff0b5; }

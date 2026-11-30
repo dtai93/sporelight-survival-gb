@@ -19,6 +19,8 @@ import { updateCreatures } from './actors/creature-director.js';
 import { strikeNearestThreat } from './systems/combat.js';
 import { createWeather } from './world/weather.js';
 import { createBuildMenu } from './ui/build-menu.js';
+import { createChoiceCard } from './ui/choice-card.js';
+import { createLightTerritory } from './world/light-territory.js';
 
 const query = new URLSearchParams(location.search);
 const shotName = query.get('shot');
@@ -62,6 +64,23 @@ const lights = [
   placeHearth(scene, new THREE.Vector3(-3, 0, 0)),
   placeLantern(scene, new THREE.Vector3(2.5, 0, 1.2)),
 ];
+const territory = createLightTerritory(lights);
+const choiceCard = createChoiceCard(choice => {
+  if (!inventory.spend({ GLOWCAP: 1 })) { hud.toast('GLOWCAP NO LONGER IN SATCHEL'); return; }
+  if (choice === 'eat') {
+    stats.eat(30, 8);
+    stats.glowcapsEaten++;
+    hud.toast('GLOWCAP EATEN · +30 HUNGER · +8 HEALTH');
+    return;
+  }
+  const lantern = lights.filter(light => light.kind === 'lantern' || light.kind === 'hearth')
+    .sort((a, b) => a.position.distanceTo(wren.position) - b.position.distanceTo(wren.position))[0];
+  if (!lantern) { inventory.add('GLOWCAP', 1); hud.toast('BUILD A LIGHT BEFORE BURNING THIS'); return; }
+  lantern.fuelSeconds = (lantern.fuelSeconds ?? 0) + 90;
+  lantern.radius += 2;
+  stats.glowcapsBurned++;
+  hud.toast('GLOWCAP BURNED · +90s LIGHT · +2 RADIUS');
+});
 let timeState = { phase: 'DAY', day: 1, hour: 6, minute: 0 };
 if (shotName) {
   stageShot(shotName, { scene, wren, inventory, stats, nodes, lights });
@@ -81,7 +100,8 @@ function update() {
   elapsed += STEP;
   timeState = cycle.update(STEP);
   sporeTide.update(timeState);
-  weather.update(timeState, STEP);
+  const raining = weather.update(timeState, STEP);
+  territory.update(STEP, timeState.phase, raining);
   const wheelSteps = input.consumeWheel();
   if (wheelSteps) inventory.cycle(wheelSteps);
   for (let slot = 0; slot < 8; slot++) {
@@ -91,10 +111,13 @@ function update() {
   cameraRig.update(wren, STEP);
   updateCreatures(nodes, wren, lights, stats, timeState, STEP);
   gathering.update(STEP, nodes);
-  if (sprinting) stats.hunger = Math.max(0, stats.hunger - STEP * 0.08);
   if (input.consumeKey('KeyB')) buildMenu.toggle();
   if (input.consumeKey('KeyR') && buildMenu.isOpen()) buildMenu.rotate();
   if (input.consumeKey('Escape')) buildMenu.close();
+  if (choiceCard.isOpen()) {
+    if (input.consumeKey('KeyQ')) choiceCard.choose('eat');
+    else if (input.consumeKey('KeyE')) choiceCard.choose('burn');
+  }
   const placementPoint = new THREE.Vector3();
   pointerNdc.set(input.pointer.x / innerWidth * 2 - 1, -(input.pointer.y / innerHeight) * 2 + 1);
   raycaster.setFromCamera(pointerNdc, camera);
@@ -120,10 +143,13 @@ function update() {
       } else hud.toast('INVALID SITE OR MISSING MATERIALS');
     } else {
       const message = strikeNearestThreat(nodes, wren.position, inventory) || gathering.gather(nodes, wren.position, inventory);
-      if (message) hud.toast(message);
+      if (message) {
+        hud.toast(message);
+        if (message.includes('GLOWCAP')) choiceCard.show();
+      }
     }
   }
-  if (input.consumeKey('KeyE')) {
+  if (!choiceCard.isOpen() && input.consumeKey('KeyE')) {
     if (inventory.counts.STEW > 0) {
       inventory.spend({ STEW: 1 }); stats.eat(40, 12); hud.toast('STEW · +40 HUNGER · +12 HEALTH');
     } else if (inventory.counts.BERRIES > 0) {
@@ -137,9 +163,8 @@ function update() {
     } else hud.toast(hearth ? 'COOKING COST · 2 BERRIES' : 'STAND BESIDE A HEARTH TO COOK');
   }
   buildMenu.render(inventory);
-  const night = timeState.phase === 'NIGHT' || timeState.phase === 'DUSK';
-  const safe = !night || lights.some(light => light.position.distanceTo(wren.position) < light.radius);
-  stats.update(STEP, safe);
+  const safe = timeState.phase === 'DAY' || timeState.phase === 'DAWN' || territory.isLit(wren.position);
+  stats.update(STEP, safe, sprinting, territory.nearestSeconds(wren.position));
 }
 
 function frame(now) {
@@ -163,7 +188,8 @@ function frame(now) {
     phase: timeState.phase,
     hour: timeState.hour,
     minute: timeState.minute,
-    safe: timeState.phase === 'DAY' || lights.some(light => light.position.distanceTo(wren.position) < light.radius),
+    safe: timeState.phase === 'DAY' || timeState.phase === 'DAWN' || territory.isLit(wren.position),
+    lightSeconds: stats.lightSeconds,
     threat: `THORNBACK · ${wren.position.distanceTo(threat.position).toFixed(0)} m`,
     objective: inventory.counts.LANTERN > 0 ? 'Hold the lantern · keep hunger above zero' : 'Gather wood + glowcap · press B to build',
     inventory: inventory.counts,

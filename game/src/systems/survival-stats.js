@@ -3,6 +3,8 @@ export function createSurvivalStats() {
     health: 100,
     hunger: 82,
     lightSeconds: 0,
+    glowcapsEaten: 0,
+    glowcapsBurned: 0,
     update(dt, safe, sprinting = false, lightSeconds = 0) {
       this.hunger = Math.max(0, this.hunger - dt * (0.035 + (sprinting ? 0.08 : 0)));
       if (this.hunger === 0) this.damage(dt * 0.7);

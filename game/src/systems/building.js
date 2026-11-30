@@ -20,7 +20,7 @@ export function placeLantern(scene, position) {
   group.add(light);
   group.position.copy(position);
   scene.add(group);
-  return { kind: 'lantern', position: group.position, radius: 6, fuelSeconds: 90, group };
+  return { kind: 'lantern', position: group.position, radius: 6, baseRadius: 6, fuelSeconds: 90, baseIntensity: 30, baseOpacity: 0.75, ring, pointLight: light, group };
 }
 
 export function placeHearth(scene, position) {
@@ -40,7 +40,7 @@ export function placeHearth(scene, position) {
   const light = new THREE.PointLight('#ff9b50', 48, 18, 1.5);
   light.position.set(position.x, 2.5, position.z);
   scene.add(light);
-  return { kind: 'hearth', position, radius: 9, fuelSeconds: 180, group: base };
+  return { kind: 'hearth', position, radius: 9, baseRadius: 9, fuelSeconds: 180, baseIntensity: 48, baseOpacity: 0.82, ring, pointLight: light, group: base };
 }
 
 export function buildStructure(scene, id, position, rotation = 0) {
