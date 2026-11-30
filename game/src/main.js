@@ -11,13 +11,14 @@ import { createHud } from './ui/hud.js';
 import { createInventory } from './systems/inventory.js';
 import { createSurvivalStats } from './systems/survival-stats.js';
 import { createGatheringSystem } from './systems/gathering.js';
-import { placeLantern, placeHearth } from './systems/building.js';
+import { placeLantern, placeHearth, buildStructure, createBuildPreview } from './systems/building.js';
 import { createSporeTide } from './world/spore-tide.js';
 import { shotSeconds, stageShot } from './shots/shot-scenes.js';
 import { createThreatTags } from './ui/threat-tags.js';
 import { updateCreatures } from './actors/creature-director.js';
 import { strikeNearestThreat } from './systems/combat.js';
 import { createWeather } from './world/weather.js';
+import { createBuildMenu } from './ui/build-menu.js';
 
 const query = new URLSearchParams(location.search);
 const shotName = query.get('shot');
@@ -51,6 +52,8 @@ const wren = createPlayer(scene);
 const cameraRig = createCameraRig(camera);
 const input = createInput(canvas);
 const hud = createHud();
+const buildMenu = createBuildMenu();
+const buildPreview = createBuildPreview(scene);
 const threatTags = createThreatTags(nodes);
 const inventory = createInventory();
 const stats = createSurvivalStats();
@@ -89,21 +92,51 @@ function update() {
   updateCreatures(nodes, wren, lights, stats, timeState, STEP);
   gathering.update(STEP, nodes);
   if (sprinting) stats.hunger = Math.max(0, stats.hunger - STEP * 0.08);
+  if (input.consumeKey('KeyB')) buildMenu.toggle();
+  if (input.consumeKey('KeyR') && buildMenu.isOpen()) buildMenu.rotate();
+  if (input.consumeKey('Escape')) buildMenu.close();
+  const placementPoint = new THREE.Vector3();
+  pointerNdc.set(input.pointer.x / innerWidth * 2 - 1, -(input.pointer.y / innerHeight) * 2 + 1);
+  raycaster.setFromCamera(pointerNdc, camera);
+  const hasPlacementPoint = raycaster.ray.intersectPlane(ground, placementPoint);
+  const recipe = buildMenu.recipe();
+  const affordable = Object.entries(recipe.cost).every(([item, amount]) => inventory.counts[item] >= amount);
+  const clear = nodes.filter(node => !node.threat && node.mesh.visible)
+    .every(node => node.position.distanceTo(placementPoint) > 1.35);
+  const awayFromBuilds = lights.every(light => light.position.distanceTo(placementPoint) > 1.65);
+  const placeable = hasPlacementPoint && affordable && clear && awayFromBuilds
+    && placementPoint.distanceTo(wren.position) < 8;
+  if (buildMenu.isOpen() && hasPlacementPoint) {
+    buildPreview.show(placementPoint, placeable, buildMenu.angle(), recipe.id);
+  } else buildPreview.hide();
   if (input.consumePress()) {
-    const message = strikeNearestThreat(nodes, wren.position, inventory) || gathering.gather(nodes, wren.position, inventory);
-    if (message) hud.toast(message);
+    if (buildMenu.isOpen()) {
+      if (placeable && inventory.spend(recipe.cost)) {
+        const structure = buildStructure(scene, recipe.id, placementPoint, buildMenu.angle());
+        lights.push(structure);
+        if (recipe.id === 'lantern') inventory.add('LANTERN', 1);
+        hud.toast(`${recipe.name.toUpperCase()} BUILT`);
+        buildMenu.render(inventory);
+      } else hud.toast('INVALID SITE OR MISSING MATERIALS');
+    } else {
+      const message = strikeNearestThreat(nodes, wren.position, inventory) || gathering.gather(nodes, wren.position, inventory);
+      if (message) hud.toast(message);
+    }
   }
   if (input.consumeKey('KeyE')) {
-    if (inventory.counts.BERRIES > 0) { inventory.spend({ BERRIES: 1 }); stats.eat(24); hud.toast('+24 HUNGER'); }
-    else hud.toast('NO FOOD IN SATCHEL');
+    if (inventory.counts.STEW > 0) {
+      inventory.spend({ STEW: 1 }); stats.eat(40, 12); hud.toast('STEW · +40 HUNGER · +12 HEALTH');
+    } else if (inventory.counts.BERRIES > 0) {
+      inventory.spend({ BERRIES: 1 }); stats.eat(24); hud.toast('+24 HUNGER');
+    } else hud.toast('NO FOOD IN SATCHEL');
   }
-  if (input.consumeKey('KeyB')) {
-    if (inventory.spend({ WOOD: 3, GLOWCAP: 1 })) {
-      lights.push(placeLantern(scene, wren.position.clone().add(new THREE.Vector3(1.8, 0, 0))));
-      inventory.add('LANTERN', 1);
-      hud.toast('LANTERN POST BUILT · LIGHT HOLDS THE TIDE');
-    } else hud.toast('LANTERN COST · 3 WOOD + 1 GLOWCAP');
+  if (input.consumeKey('KeyC')) {
+    const hearth = lights.find(light => light.kind === 'hearth' && light.position.distanceTo(wren.position) < 3);
+    if (hearth && inventory.spend({ BERRIES: 2 })) {
+      inventory.add('STEW', 1); hud.toast('HEARTH COOKED · +1 STEW');
+    } else hud.toast(hearth ? 'COOKING COST · 2 BERRIES' : 'STAND BESIDE A HEARTH TO COOK');
   }
+  buildMenu.render(inventory);
   const night = timeState.phase === 'NIGHT' || timeState.phase === 'DUSK';
   const safe = !night || lights.some(light => light.position.distanceTo(wren.position) < light.radius);
   stats.update(STEP, safe);

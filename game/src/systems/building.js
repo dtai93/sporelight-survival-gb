@@ -20,7 +20,7 @@ export function placeLantern(scene, position) {
   group.add(light);
   group.position.copy(position);
   scene.add(group);
-  return { position: group.position, radius: 6, group };
+  return { kind: 'lantern', position: group.position, radius: 6, fuelSeconds: 90, group };
 }
 
 export function placeHearth(scene, position) {
@@ -40,5 +40,63 @@ export function placeHearth(scene, position) {
   const light = new THREE.PointLight('#ff9b50', 48, 18, 1.5);
   light.position.set(position.x, 2.5, position.z);
   scene.add(light);
-  return { position, radius: 9 };
+  return { kind: 'hearth', position, radius: 9, fuelSeconds: 180, group: base };
+}
+
+export function buildStructure(scene, id, position, rotation = 0) {
+  if (id === 'lantern') return placeLantern(scene, position);
+  if (id === 'hearth') return placeHearth(scene, position);
+  const group = new THREE.Group();
+  const wood = new THREE.MeshStandardMaterial({ color: '#87533c', flatShading: true });
+  if (id === 'thorn-wall') {
+    for (let index = -1; index <= 1; index++) {
+      const log = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 1.8, 6), wood);
+      log.rotation.z = Math.PI / 2;
+      log.position.set(index * 0.6, 0.5 + (index % 2) * 0.12, 0);
+      log.castShadow = true;
+      group.add(log);
+    }
+  } else if (id === 'spore-sieve') {
+    const stone = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.95, 0.65, 8), new THREE.MeshStandardMaterial({ color: '#798a87', flatShading: true }));
+    const glow = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.08, 5, 24), new THREE.MeshStandardMaterial({ color: '#72e5d0', emissive: '#35bda7', emissiveIntensity: 1.2 }));
+    stone.position.y = 0.32; glow.rotation.x = -Math.PI / 2; glow.position.y = 0.68;
+    group.add(stone, glow);
+  } else if (id === 'bedroll') {
+    const roll = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.25, 1), new THREE.MeshStandardMaterial({ color: '#d58c59', flatShading: true }));
+    roll.position.y = 0.14; group.add(roll);
+  } else {
+    throw new Error(`Unknown structure recipe: ${id}`);
+  }
+  group.position.copy(position);
+  group.rotation.y = rotation;
+  scene.add(group);
+  return { kind: id, position: group.position, radius: 0, group, rotation };
+}
+
+export function createBuildPreview(scene) {
+  const material = new THREE.MeshStandardMaterial({
+    color: '#48e58d', emissive: '#23a85c', emissiveIntensity: 0.8, transparent: true, opacity: 0.5, flatShading: true,
+  });
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.8, 0.9), material);
+  body.position.y = 0.9;
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.045, 5, 32), new THREE.MeshBasicMaterial({ color: '#48e58d', transparent: true, opacity: 0.8 }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.04;
+  const group = new THREE.Group();
+  group.add(body, ring);
+  scene.add(group);
+  group.visible = false;
+  return {
+    show(position, valid, rotation = 0, recipeId = 'lantern') {
+      group.visible = true;
+      group.position.copy(position);
+      group.rotation.y = rotation;
+      const dimensions = recipeId === 'thorn-wall' ? [2, 1, 0.35] : recipeId === 'bedroll' ? [1.7, 0.3, 1] : [1.1, 1.8, 0.9];
+      body.scale.set(...dimensions);
+      body.position.y = dimensions[1] / 2;
+      material.color.set(valid ? '#48e58d' : '#f25361');
+      material.emissive.set(valid ? '#23a85c' : '#b32239');
+      ring.material.color.set(valid ? '#48e58d' : '#f25361');
+    },
+    hide() { group.visible = false; },
+  };
 }

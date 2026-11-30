@@ -41,6 +41,15 @@ body.critical::after { content: ""; position: fixed; z-index: 2; inset: 0; point
 .ledger-card { right: 24px; top: 210px; width: 420px; font-size: 17px; }
 .ledger-card > strong { display: block; font-size: 24px; color: #a9f29a; margin: 8px 0; }
 .night-strip { border-top: 1px solid #b28a56; margin-top: 7px; color: #a7ef9b; font-size: 16px; }
+.build-menu { position: fixed; z-index: 8; top: 165px; right: 22px; width: 284px; padding: 12px; pointer-events: auto; }
+.build-menu[hidden] { display: none; }
+.build-menu > b { display: block; color: #ffd17a; font-size: 18px; margin-bottom: 8px; }
+.build-recipes { display: grid; gap: 5px; }
+.build-recipes button { display: flex; justify-content: space-between; gap: 6px; border: 1px solid #8a6250; border-radius: 6px; padding: 7px; background: #1b2429; color: #b7aaa0; font: 800 15px "Trebuchet MS", Arial, sans-serif; text-align: left; }
+.build-recipes button.affordable { color: #e8f4d0; border-color: #9cde89; }
+.build-recipes button.chosen { outline: 2px solid #ffd17a; }
+.build-recipes button span { color: #d3b58a; text-align: right; white-space: nowrap; }
+.build-menu > small { display: block; margin-top: 8px; color: #c6d6c6; font-size: 14px; }
 .threat-tag { position: fixed; z-index: 5; transform: translate(-50%,-100%); padding: 3px 7px; border-radius: 6px; background: #271a29dd; border: 2px solid #f06b80; color: #ff9aa8; font: 800 13px "Trebuchet MS", Arial, sans-serif; letter-spacing: .4px; white-space: nowrap; text-shadow: 0 1px 2px #130e18; pointer-events: none; }
 .threat-tag.sporewight { border-color: #d188f2; color: #e3b2ff; }
 .threat-tag.mothwing { border-color: #f0df9e; color: #fff0b5; }
