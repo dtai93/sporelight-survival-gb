@@ -50,14 +50,14 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .ledger-card { right: 24px; top: auto; bottom: 142px; width: 420px; font-size: 17px; }
 .ledger-card > strong { display: block; font-size: 24px; color: #a9f29a; margin: 8px 0; }
 .night-strip { border-top: 1px solid #b28a56; margin-top: 7px; color: #a7ef9b; font-size: 16px; }
-.build-menu { position: fixed; z-index: 8; top: 165px; right: 22px; width: 284px; padding: 12px; pointer-events: auto; }
+.build-menu { position: fixed; z-index: 8; top: 165px; right: 22px; width: 320px; padding: 12px; pointer-events: auto; }
 .build-menu[hidden] { display: none; }
 .build-menu > b { display: block; color: #ffd17a; font-size: 18px; margin-bottom: 8px; }
 .build-recipes { display: grid; gap: 5px; }
 .build-recipes button { display: flex; justify-content: space-between; gap: 6px; border: 1px solid #8a6250; border-radius: 6px; padding: 7px; background: #1b2429; color: #b7aaa0; font: 800 15px "Trebuchet MS", Arial, sans-serif; text-align: left; }
 .build-recipes button.affordable { color: #e8f4d0; border-color: #9cde89; }
 .build-recipes button.chosen { outline: 2px solid #ffd17a; }
-.build-recipes button span { color: #d3b58a; text-align: right; white-space: nowrap; }
+.build-recipes button span { max-width: 154px; color: #d3b58a; text-align: right; white-space: normal; font-size: 13px; }
 .build-menu > small { display: block; margin-top: 8px; color: #c6d6c6; font-size: 14px; }
 .glowcap-choice { position: fixed; z-index: 9; left: 50%; top: 43%; transform: translate(-50%, -50%); width: 360px; padding: 14px; pointer-events: auto; }
 .glowcap-choice[hidden] { display: none; }
@@ -124,9 +124,14 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .quest-full article > strong { color: #ffd17a; font-size: 17px; }
 .quest-full article.done i { border-color: #9cde89; color: #a9f29a; }
 .quest-full article.done b { color: #a9f29a; }
-.event-caption { position: fixed; z-index: 8; top: 27%; left: 50%; width: 96%; transform: translate(-50%,-12px) scale(.96); text-align: center; pointer-events: none; }
+.event-caption { position: fixed; z-index: 8; top: 20%; left: 50%; width: 96%; transform: translate(-50%,-12px) scale(.96); text-align: center; pointer-events: none; }
 .event-caption[hidden] { display: none; }
-.event-caption strong { display: block; color: #fff3bd; font: 1000 clamp(42px, 6vw, 78px)/1 "Trebuchet MS", Arial, sans-serif; letter-spacing: 1px; -webkit-text-stroke: 3px #311b34; paint-order: stroke fill; text-shadow: 0 5px 0 #29152a, 0 0 24px #ffb95cbb; }
+.event-caption strong { display: block; color: #fff3bd; font: 1000 clamp(38px, 4.6vw, 60px)/1 "Trebuchet MS", Arial, sans-serif; letter-spacing: 1px; -webkit-text-stroke: 2.5px #311b34; paint-order: stroke fill; text-shadow: 0 4px 0 #29152a, 0 0 18px #ffb95cbb; }
 .event-caption span { display: inline-block; margin-top: 8px; padding: 5px 13px; border: 2px solid #f0c873; border-radius: 8px; background: #211a2be8; color: #fff1d2; font: 900 22px/1.1 "Trebuchet MS", Arial, sans-serif; text-shadow: 0 2px 3px #17121c; }
 .event-caption.caption-live { animation: caption-arrive .28s cubic-bezier(.2,1.4,.4,1) forwards; }
 @keyframes caption-arrive { to { transform: translate(-50%,0) scale(1); } }
+.shot-cover .boss-bar, .shot-cover .cover-note { display: none; }
+.shot-cover .gather-pop { top: 51%; left: 18px; }
+.shot-build .gather-pop { left: 16px; }
+.shot-siege .rain-note { top: 305px; width: 330px; }
+.shot-siege .boss-bar { top: 238px; }

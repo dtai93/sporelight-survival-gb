@@ -52,6 +52,7 @@ export function createSporeTide(scene) {
     motes.push(mote);
   }
   const patches = [];
+  let pushTime = 0;
   for (let index = 0; index < 12; index++) {
     const patch = new THREE.Mesh(
       new THREE.PlaneGeometry(7.5, 6.5),
@@ -72,7 +73,8 @@ export function createSporeTide(scene) {
   scene.add(group);
 
   return {
-    update(time, lights = [], surgeTime = 0) {
+    update(time, lights = [], surgeTime = 0, dt = 0) {
+      pushTime = Math.max(0, pushTime - dt);
       const active = time.phase === 'DUSK' || time.phase === 'NIGHT';
       group.visible = active;
       if (!active) return;
@@ -80,7 +82,7 @@ export function createSporeTide(scene) {
         ? THREE.MathUtils.clamp((time.seconds - 210) / 45, 0, 1)
         : 1;
       const surgePush = surgeTime > 0 ? (1.5 - surgeTime) * 4 : 0;
-      const frontX = 15 - duskProgress * 24 - surgePush;
+      const frontX = 15 - duskProgress * 24 - surgePush + Math.min(8, pushTime * 2.7);
       group.position.x = 0;
       for (let layer = 0; layer < curtains.length; layer++) {
         curtains[layer].position.x = frontX + (layer - 1.5) * 0.5;
@@ -106,5 +108,6 @@ export function createSporeTide(scene) {
         patch.material.opacity = 0.22 + (Math.sin(time.seconds * 1.7 + patch.position.z) + 1) * 0.07;
       }
     },
+    push(seconds = 3) { pushTime = Math.max(pushTime, seconds); },
   };
 }

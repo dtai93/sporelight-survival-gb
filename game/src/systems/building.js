@@ -54,6 +54,44 @@ export function placeHearth(scene, position) {
 export function buildStructure(scene, id, position, rotation = 0) {
   if (id === 'lantern') return placeLantern(scene, position);
   if (id === 'hearth') return placeHearth(scene, position);
+  if (id === 'great-lamp') {
+    const group = new THREE.Group();
+    const stone = new THREE.MeshStandardMaterial({ color: '#78817a', flatShading: true });
+    const bronze = new THREE.MeshStandardMaterial({ color: '#986743', flatShading: true });
+    const glow = new THREE.MeshStandardMaterial({ color: '#ffe49a', emissive: '#ffac44', emissiveIntensity: 3.2, flatShading: true });
+    const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 2.1, 0.8, 8), stone);
+    plinth.position.y = 0.4;
+    group.add(plinth);
+    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.75, 4.8, 7), bronze);
+    pillar.position.y = 3;
+    pillar.castShadow = true;
+    group.add(pillar);
+    for (let height = 4.25; height <= 5.2; height += 0.45) {
+      const brace = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.12, 5, 8), stone);
+      brace.position.y = height;
+      brace.rotation.x = Math.PI / 2;
+      group.add(brace);
+    }
+    const crown = new THREE.Mesh(new THREE.OctahedronGeometry(0.92, 1), glow);
+    crown.position.y = 5.8;
+    crown.castShadow = true;
+    group.add(crown);
+    const halo = createGlowSprite('#ffd06e', 7, 0.8);
+    halo.position.y = 5.8;
+    group.add(halo);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(14, 0.09, 6, 64),
+      new THREE.MeshBasicMaterial({ color: '#ffd06e', transparent: true, opacity: 0.88 }));
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = 0.05;
+    group.add(ring);
+    const light = new THREE.PointLight('#ffd06e', 90, 30, 1.4);
+    light.position.y = 5.5;
+    group.add(light);
+    group.position.copy(position);
+    group.rotation.y = rotation;
+    scene.add(group);
+    return { kind: 'great-lamp', position: group.position, radius: 14, baseRadius: 14, fuelSeconds: 300, baseIntensity: 90, baseOpacity: 0.88, ring, pointLight: light, group };
+  }
   const group = new THREE.Group();
   const wood = new THREE.MeshStandardMaterial({ color: '#87533c', flatShading: true });
   if (id === 'thorn-wall') {
@@ -98,7 +136,9 @@ export function createBuildPreview(scene) {
       group.visible = true;
       group.position.copy(position);
       group.rotation.y = rotation;
-      const dimensions = recipeId === 'thorn-wall' ? [2, 1, 0.35] : recipeId === 'bedroll' ? [1.7, 0.3, 1] : [1.1, 1.8, 0.9];
+      const dimensions = recipeId === 'thorn-wall' ? [2, 1, 0.35]
+        : recipeId === 'bedroll' ? [1.7, 0.3, 1]
+          : recipeId === 'great-lamp' ? [2.4, 5.8, 2.4] : [1.1, 1.8, 0.9];
       body.scale.set(...dimensions);
       body.position.y = dimensions[1] / 2;
       material.color.set(valid ? '#48e58d' : '#f25361');

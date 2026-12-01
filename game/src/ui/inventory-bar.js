@@ -1,6 +1,6 @@
 // Draws resource icons, counts, and the selected hotbar slot.
-const ITEMS = ['WOOD', 'STONE', 'BERRIES', 'GLOWCAP', 'RESIN', 'LANTERN', 'STEW', 'CHITIN'];
-const COLORS = ['#d68a5e', '#9bada0', '#e65d70', '#55e4d3', '#e8b34e', '#ffc86b', '#ef9d4c', '#9bd7a3'];
+const ITEMS = ['WOOD', 'STONE', 'BERRIES', 'GLOWCAP', 'RESIN', 'LANTERN', 'STEW', 'LIGHT_BOMB'];
+const COLORS = ['#d68a5e', '#9bada0', '#e65d70', '#55e4d3', '#e8b34e', '#ffc86b', '#ef9d4c', '#fff0b5'];
 
 function drawIcon(canvas, item, color) {
   const context = canvas.getContext('2d');
@@ -20,7 +20,7 @@ function drawIcon(canvas, item, color) {
   } else {
     context.beginPath(); context.arc(19, 18, 11, 0, Math.PI * 2); context.fill(); context.stroke();
     context.fillStyle = '#fff0d3'; context.font = 'bold 12px Arial'; context.textAlign = 'center';
-    context.fillText(item === 'RESIN' ? 'R' : item === 'LANTERN' ? 'L' : 'S', 19, 22);
+    context.fillText(item === 'RESIN' ? 'R' : item === 'LANTERN' ? 'L' : item === 'LIGHT_BOMB' ? 'B' : 'S', 19, 22);
   }
 }
 

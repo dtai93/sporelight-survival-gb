@@ -76,3 +76,12 @@ V2 phase A
 - Added projected speech bubbles for the staged cover, gathering quest, and victory moments.
 - Refined the build camera and made the night-three Spore Storm visible in both rain particles and the weather HUD.
 - Recaptured and inspected four 1280x800 screenshots; all remain below 256 KiB with no browser console errors.
+- Added fixed-step event dialogue for dusk, boss arrival, low health, glowcap pickups, and completed quests; bubbles time out and stay on-screen.
+- Added Old Pell's five tracked quests, a compact HUD tracker, and a J-key progress panel with rewards.
+- Added oversized outlined story captions for gathering, the advancing tide, the Sporemother, wall breaches, and victory.
+- Added a Glowcap-and-Resin Light Bomb craft, right-click projectile, area damage, and a short tide pushback.
+- Added the Great Lamp as a sixth costly structure with a bright 14-unit safe-light ring and the final quest milestone.
+- Updated the controls and feature guide for dialogue, quests, bombs, and the Great Lamp.
+- Recaptured and inspected all four 1280x800 story shots; each stays below 256 KiB and Chrome reported no errors.
+- Verified every source module stays below 300 lines and the hand-in dossier is byte-identical across output runs.
+- Exercised Start, B, J, and right-click in headless Chrome; the expected missing-bomb toast appeared with no browser exceptions.
