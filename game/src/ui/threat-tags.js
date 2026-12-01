@@ -12,8 +12,17 @@ export function createThreatTags(nodes) {
   return {
     update(camera) {
       for (const { node, tag, point } of entries) {
+        const intent = node.kind === 'SPOREMOTHER'
+          ? node.coreExposed ? 'CORE EXPOSED' : node.surgeTime > 0 ? 'SPORE SURGE' : 'CORE SEALED'
+          : node.kind === 'THORNBACK'
+            ? node.windup > 0 ? 'WALL CHARGE' : 'BREAKING WALL'
+            : node.kind === 'MOTHWING'
+              ? node.mesh.userData.dimming > 0 ? 'LAMP DIM' : 'CIRCLING LIGHT'
+              : 'HUNTING EXPOSED';
+        tag.textContent = `${node.kind} · ${intent}`;
         point.copy(node.position);
-        point.y += node.kind === 'MOTHWING' ? 3.2 : node.kind === 'SPOREWIGHT' ? 3.4 : 2;
+        point.y += node.kind === 'MOTHWING' ? 3.2 : node.kind === 'SPOREWIGHT' ? 3.4
+          : node.kind === 'SPOREMOTHER' ? 5.2 : 2;
         point.project(camera);
         const x = (point.x * 0.5 + 0.5) * innerWidth;
         const y = (-point.y * 0.5 + 0.5) * innerHeight;

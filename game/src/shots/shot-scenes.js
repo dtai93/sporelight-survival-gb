@@ -117,6 +117,8 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
     if (name === 'siege') boss.mesh.scale.setScalar(2);
     boss.health = name === 'siege' ? 298 : boss.maxHealth;
     boss.surgeTime = name === 'siege' ? 1 : 0;
+    boss.coreExposed = name === 'siege';
+    boss.coreExposeTime = name === 'siege' ? 3 : 0;
     boss.mesh.visible = name === 'cover' || name === 'siege' || name === 'ledger';
     if (name === 'ledger') {
       boss.health = 0;
@@ -159,7 +161,6 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
     buildMenu.render(inventory);
     buildPreview.show(new THREE.Vector3(-3, 0, 0.5), true, 0, 'great-lamp');
     choiceCard.show(true);
-    craftingTree.show(inventory);
   } else if (name === 'siege') {
     stats.health = 28;
     const wight = nodes.find(node => node.kind === 'SPOREWIGHT');

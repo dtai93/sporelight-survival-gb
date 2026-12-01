@@ -106,6 +106,7 @@ export function bootstrapGame() {
     for (const node of nodes) {
       if (!node.threat || !node.mesh.visible || node.position.distanceTo(position) > 4.5) continue;
       node.health = (node.health ?? 24) - (node.kind === 'SPOREMOTHER' ? 48 : 24);
+      if (node.kind === 'SPOREMOTHER') node.coreExposeTime = 3;
       effects.hit(node.position);
       hits++;
       if (node.health <= 0) {

@@ -14,11 +14,27 @@ export function createHud() {
       <section class="plate clock"><div class="tide-compass"><i class="radar-needle">▲</i></div><b id="dayPhase">DAY 1 · MORNING</b><span id="clock">06:00</span><small id="tideClock">SPORE TIDE IN 03:30</small><small id="lightClock">NEAREST LIGHT --</small><small id="weatherLabel">WIND ↗ · CLEAR SKIES</small></section>
       <section class="plate threat"><b>FOREST WATCH</b><span id="threatLabel">THORNBACK · 12 m</span><small class="threat-roster"><i>✦ MOTH</i> · <strong>◈ THORN</strong> · <em>✧ WIGHT</em></small></section>
     </header>
+    <div class="plate lamp-pressure" id="lampPressure">LAMP RESERVE -- · FOG PRESSURE --</div>
+    <section class="plate dusk-decision" id="duskDecision" hidden><b>DUSK DECISION</b>
+      <button data-plan="HOLD CAMP" title="The outer wall takes the hit">HOLD CAMP · WALL</button>
+      <button data-plan="FALL BACK" title="The Great Lamp burns hotter">FALL BACK · LAMP</button>
+    </section>
     <div id="worldTag" class="world-tag">IN LIGHT</div>
     <div class="objective plate">OBJECTIVE <b id="objective">Gather supplies · build a lantern</b></div>
     <footer class="plate inventory"><b>INVENTORY</b><div id="slots"></div><small>WASD MOVE · SHIFT SPRINT · CLICK GATHER · B BUILD · C CRAFT · H COOK · E EAT · M MUTE</small></footer>
     <div id="toast" class="toast"></div>`;
   document.body.append(root);
+  let campPlan = 'HOLD CAMP';
+  const decision = root.querySelector('#duskDecision');
+  for (const button of decision.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      campPlan = button.dataset.plan;
+      for (const option of decision.querySelectorAll('button')) {
+        option.classList.toggle('chosen', option === button);
+      }
+    });
+  }
+  decision.querySelector('[data-plan="HOLD CAMP"]').classList.add('chosen');
   const inventoryBar = createInventoryBar(root);
   const get = id => root.querySelector(`#${id}`);
   return {
@@ -44,8 +60,12 @@ export function createHud() {
       get('worldTag').textContent = state.safe ? 'IN LIGHT' : 'IN SPORES · −2 HP/s';
       get('worldTag').className = `world-tag ${state.safe ? 'safe' : 'danger'}`;
       get('objective').textContent = state.objective;
+      decision.hidden = !state.decisionVisible;
+      const fogRate = state.pressureRate ? `-${state.pressureRate} m/min` : 'STABLE';
+      get('lampPressure').textContent = `LAMP RESERVE ${Math.floor(state.lightSeconds / 60)}:${String(Math.floor(state.lightSeconds % 60)).padStart(2, '0')} · FOG PRESSURE ${state.pressureMeters}m · ${fogRate}`;
       inventoryBar.render({ counts: state.inventory, selected: state.selectedSlot ?? 0 });
     },
+    getCampPlan() { return campPlan; },
     toast(message) {
       const el = get('toast');
       el.textContent = message;

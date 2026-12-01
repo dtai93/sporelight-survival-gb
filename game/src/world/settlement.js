@@ -52,5 +52,34 @@ export function createSettlement(scene) {
   palisade.add(crossbar);
   palisade.position.set(1.7, 0, -3.5);
   scene.add(palisade);
-  return { stores, palisade };
+  const almanac = new THREE.Group();
+  const frame = new THREE.Mesh(
+    new THREE.BoxGeometry(2.5, 1.8, 0.18),
+    new THREE.MeshStandardMaterial({ color: '#76513d', flatShading: true }),
+  );
+  almanac.add(frame);
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 360;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#d7bd83';
+  ctx.fillRect(0, 0, 512, 360);
+  ctx.fillStyle = '#392d36';
+  ctx.font = 'bold 42px Georgia';
+  ctx.fillText('TIDE ALMANAC', 24, 55);
+  ctx.font = 'bold 36px Arial';
+  ['1  CLEAR · GATHER', '2  RAIN · FEED LAMPS', '3  SPORE SURGE', '4  HARD TIDE', '5  TITAN TIDE'].forEach((line, index) => {
+    ctx.fillText(line, 28, 112 + index * 47);
+  });
+  const face = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.25, 1.58),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(canvas) }),
+  );
+  face.position.z = 0.1;
+  almanac.add(face);
+  almanac.position.set(0.9, 1.25, -2.7);
+  almanac.scale.setScalar(1.12);
+  almanac.rotation.y = -0.22;
+  scene.add(almanac);
+  return { stores, palisade, almanac };
 }

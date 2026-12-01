@@ -66,7 +66,7 @@ export function createSporemother(scene, position = [11, 0, -9]) {
   return {
     kind: 'SPOREMOTHER', amount: 0, mesh, position: mesh.position, threat: true,
     health: 480, maxHealth: 480, core, gills, surgeRing, surgeCooldown: 7, surgeTime: 0,
-    bob: Math.PI / 3, surgeHit: false,
+    bob: Math.PI / 3, surgeHit: false, coreExposed: false, coreExposeTime: 0,
   };
 }
 
@@ -74,6 +74,8 @@ export function updateSporemother(boss, player, lights, stats, time, dt) {
   const active = time.phase === 'DUSK' || time.phase === 'NIGHT';
   if (!active || boss.health <= 0) return;
   boss.bob += dt * 1.8;
+  boss.coreExposeTime = Math.max(0, boss.coreExposeTime - dt);
+  boss.coreExposed = boss.coreExposeTime > 0;
   boss.mesh.position.y = Math.sin(boss.bob) * 0.24;
   boss.core.material.emissiveIntensity = 1.3 + (Math.sin(boss.bob * 2) + 1) * 0.45;
   boss.surgeCooldown -= dt;

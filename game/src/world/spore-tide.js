@@ -102,6 +102,7 @@ export function createSporeTide(scene) {
   }
   const patches = [];
   let pushTime = 0;
+  let frontX = 15;
   for (let index = 0; index < 12; index++) {
     const patch = new THREE.Mesh(
       new THREE.PlaneGeometry(7.5, 6.5),
@@ -136,7 +137,7 @@ export function createSporeTide(scene) {
       const fade = 1 - dawnProgress;
       const surgePush = surgeTime > 0 ? (1.5 - surgeTime) * 4 : 0;
       const stormPush = weatherEvent === 'SPORE_STORM' ? 5 : 0;
-      const frontX = (15 - duskProgress * 24 + dawnProgress * 24)
+      frontX = (15 - duskProgress * 24 + dawnProgress * 24)
         - surgePush - stormPush + Math.min(8, pushTime * 2.7);
       group.position.x = 0;
       for (let layer = 0; layer < curtains.length; layer++) {
@@ -174,6 +175,7 @@ export function createSporeTide(scene) {
         patch.material.opacity = fade * (0.22 + (Math.sin(time.seconds * 1.7 + patch.position.z) + 1) * 0.07);
       }
     },
+    get frontX() { return frontX; },
     push(seconds = 3) { pushTime = Math.max(pushTime, seconds); },
   };
 }

@@ -54,6 +54,13 @@ export function startGameLoop(context) {
     sporeTide.update(timeState, lights, sporemother?.surgeTime ?? 0, STEP, weatherEvent);
     raining = weather.update(timeState, STEP, weatherEvent);
     territory.update(STEP, timeState.phase, raining);
+    const fallBack = hud.getCampPlan() === 'FALL BACK'
+      && (timeState.phase === 'DUSK' || timeState.phase === 'NIGHT');
+    const greatLamp = lights.find(light => light.kind === 'great-lamp');
+    if (greatLamp) {
+      greatLamp.radius = greatLamp.baseRadius + (fallBack ? 2 : 0);
+      if (fallBack && greatLamp.fuelSeconds > 0) greatLamp.fuelSeconds = Math.max(0, greatLamp.fuelSeconds - STEP * 0.45);
+    }
     const wheelSteps = input.consumeWheel();
     if (wheelSteps) inventory.cycle(wheelSteps);
     for (let slot = 0; slot < 8; slot++) {
@@ -224,6 +231,10 @@ export function startGameLoop(context) {
       objective,
       inventory: inventory.counts,
       selectedSlot: inventory.selected,
+      decisionVisible: shotName === 'build'
+        || (!shotName && (timeState.phase === 'DUSK' || timeState.phase === 'NIGHT')),
+      pressureMeters: Math.max(0, Math.round(sporeTide.frontX - wren.position.x)),
+      pressureRate: timeState.phase === 'DUSK' ? 32 : 0,
     });
     if (shotName) window.__shotReady = true;
   }

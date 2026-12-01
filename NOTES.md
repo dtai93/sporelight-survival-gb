@@ -141,3 +141,13 @@ V3 phase A
 - Refreshed and inspected all four deterministic 1280x800 JPEG scenes; each is below 256 KiB and Chrome reported no errors.
 - Confirmed all 54 source modules pass syntax checks and remain below 300 lines.
 - Rebuilt `out/` and verified the game entry, dossier, and exactly four screenshots.
+
+V3 phase B
+- Added a compact lamp-reserve versus live fog-front pressure plate using the advancing tide's actual X coordinate.
+- Added behavior-based intent tags for Thornback wall attacks, Mothwing lantern pressure, Sporewight exposure hunts, and the Sporemother's core/surge states.
+- Light Bomb hits now expose the Sporemother's core for three seconds, matching the intent telegraph.
+- Added an interactive HOLD CAMP / FALL BACK choice; fallback expands the Great Lamp radius while consuming extra fuel at dusk/night.
+- Built a physical, five-night tide almanac board into the settlement and framed it in the noon showcase.
+- Refined the staged noon UI to show the chosen camp plan and almanac without the redundant crafting-tree overlay.
+- Recaptured and inspected all four deterministic 1280x800 renders; each is under 256 KiB and Chrome reported no console errors.
+- Rechecked all 54 game modules with `node --check` and confirmed `git diff --check` passes.
