@@ -105,11 +105,12 @@ const choiceCard = createChoiceCard(choice => {
   hud.toast('GLOWCAP BURNED · +90s LIGHT · +2 RADIUS');
 });
 let timeState = { phase: 'DAY', day: 1, hour: 6, minute: 0 };
+let raining = false;
 if (shotName) {
   stageShot(shotName, { scene, wren, inventory, stats, nodes, lights, buildMenu, buildPreview, choiceCard });
   timeState = cycle.update(0);
   sporeTide.update(timeState, lights);
-  weather.update(timeState, 0);
+  raining = weather.update(timeState, 0);
   cameraRig.update(wren, 1, timeState.phase);
 }
 const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
@@ -137,7 +138,7 @@ function update() {
   elapsed += STEP;
   timeState = cycle.update(STEP);
   sporeTide.update(timeState, lights);
-  const raining = weather.update(timeState, STEP);
+  raining = weather.update(timeState, STEP);
   territory.update(STEP, timeState.phase, raining);
   const wheelSteps = input.consumeWheel();
   if (wheelSteps) inventory.cycle(wheelSteps);
@@ -246,6 +247,7 @@ function frame(now) {
     seconds: timeState.seconds,
     safe: timeState.phase === 'DAY' || timeState.phase === 'DAWN' || territory.isLit(wren.position),
     lightSeconds: stats.lightSeconds,
+    raining,
     threat: `THORNBACK · ${wren.position.distanceTo(threat.position).toFixed(0)} m`,
     objective: inventory.counts.LANTERN > 0 ? 'Hold the lantern · keep hunger above zero' : 'Gather wood + glowcap · press B to build',
     inventory: inventory.counts,

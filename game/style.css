@@ -14,6 +14,7 @@ body.critical::after { content: ""; position: fixed; z-index: 2; inset: 0; point
 .clock { position: relative; min-width: 220px; text-align: center; padding: 11px 20px; }
 .clock b { display: block; color: #ffe2aa; font-size: 22px; }
 .clock span { display: block; font-size: 32px; color: #fff4d8; }
+.clock #weatherLabel { color: #a9e3ce; }
 .threat { min-width: 220px; padding: 11px 13px; text-align: right; }
 .threat b { color: #ff8090; font-size: 18px; }.threat span { display: block; font-size: 22px; }
 .world-tag { position: absolute; left: 50%; top: 54%; transform: translate(-50%,-50%); padding: 8px 14px; border-radius: 18px; font-size: 15px; background: #461e62dd; border: 2px solid #e08bff; }
