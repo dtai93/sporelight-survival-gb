@@ -16,7 +16,7 @@ import { createSporeTide } from './world/spore-tide.js';
 import { shotSeconds, stageShot } from './shots/shot-scenes.js';
 import { createThreatTags } from './ui/threat-tags.js';
 import { updateCreatures } from './actors/creature-director.js';
-import { strikeNearestThreat } from './systems/combat.js';
+import { createCombatSystem } from './systems/combat.js';
 import { createWeather } from './world/weather.js';
 import { createBuildMenu } from './ui/build-menu.js';
 import { createChoiceCard } from './ui/choice-card.js';
@@ -52,6 +52,7 @@ const nodes = createProps(scene, random);
 
 const wren = createPlayer(scene);
 const cameraRig = createCameraRig(camera);
+const combat = createCombatSystem(scene, camera);
 const input = createInput(canvas);
 const hud = createHud();
 const buildMenu = createBuildMenu();
@@ -97,6 +98,11 @@ let accumulator = 0;
 let previous = performance.now();
 
 function update() {
+  if (combat.consumeHitStop()) {
+    combat.update(STEP);
+    return;
+  }
+  combat.update(STEP);
   elapsed += STEP;
   timeState = cycle.update(STEP);
   sporeTide.update(timeState, lights);
@@ -142,7 +148,9 @@ function update() {
         buildMenu.render(inventory);
       } else hud.toast('INVALID SITE OR MISSING MATERIALS');
     } else {
-      const message = strikeNearestThreat(nodes, wren.position, inventory) || gathering.gather(nodes, wren.position, inventory);
+      const combatMessage = combat.strike(nodes, wren, inventory);
+      if (combatMessage) cameraRig.shake(0.35);
+      const message = combatMessage || gathering.gather(nodes, wren.position, inventory);
       if (message) {
         hud.toast(message);
         if (message.includes('GLOWCAP')) choiceCard.show();
@@ -180,6 +188,7 @@ function frame(now) {
   }
   renderer.render(scene, camera);
   threatTags.update(camera);
+  combat.render();
   const threat = nodes.find(node => node.threat);
   hud.render({
     health: stats.health,

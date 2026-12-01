@@ -64,3 +64,4 @@ body.critical::after { content: ""; position: fixed; z-index: 2; inset: 0; point
 .threat-tag { position: fixed; z-index: 5; transform: translate(-50%,-100%); padding: 3px 7px; border-radius: 6px; background: #271a29dd; border: 2px solid #f06b80; color: #ff9aa8; font: 800 13px "Trebuchet MS", Arial, sans-serif; letter-spacing: .4px; white-space: nowrap; text-shadow: 0 1px 2px #130e18; pointer-events: none; }
 .threat-tag.sporewight { border-color: #d188f2; color: #e3b2ff; }
 .threat-tag.mothwing { border-color: #f0df9e; color: #fff0b5; }
+.damage-pop { position: fixed; z-index: 7; transform: translate(-50%,-50%); color: #fff7da; font: 900 28px "Trebuchet MS", Arial, sans-serif; text-shadow: 0 2px 3px #671f46, 0 0 12px #fff3cf; pointer-events: none; }
