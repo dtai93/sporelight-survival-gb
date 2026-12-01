@@ -17,12 +17,13 @@ export function createSpeechBubbles() {
     bubble.hidden = true;
     bubble.style.display = 'none';
     document.body.append(bubble);
-    const entry = { bubble, line, actor: null, height: 3.2, point: new THREE.Vector3() };
+    const entry = { bubble, line, actor: null, height: 3.2, remaining: 0, point: new THREE.Vector3() };
     entries.push(entry);
     return {
-      show(actor, text, height = 3.2) {
+      show(actor, text, height = 3.2, duration = Infinity) {
         entry.actor = actor;
         entry.height = height;
+        entry.remaining = duration;
         line.textContent = text;
         bubble.hidden = false;
         bubble.style.display = 'block';
@@ -40,11 +41,21 @@ export function createSpeechBubbles() {
         entry.point.copy(entry.actor.position);
         entry.point.y += entry.height;
         entry.point.project(camera);
-        const x = (entry.point.x * 0.5 + 0.5) * innerWidth;
-        const y = (-entry.point.y * 0.5 + 0.5) * innerHeight;
+        const x = THREE.MathUtils.clamp((entry.point.x * 0.5 + 0.5) * innerWidth, 150, innerWidth - 150);
+        const y = THREE.MathUtils.clamp((-entry.point.y * 0.5 + 0.5) * innerHeight, 92, innerHeight - 28);
         entry.bubble.style.left = `${x}px`;
         entry.bubble.style.top = `${y}px`;
         entry.bubble.style.display = entry.point.z < 1 ? 'block' : 'none';
+      }
+    },
+    update(dt) {
+      for (const entry of entries) {
+        if (entry.remaining === Infinity || entry.bubble.hidden) continue;
+        entry.remaining -= dt;
+        if (entry.remaining <= 0) {
+          entry.bubble.hidden = true;
+          entry.bubble.style.display = 'none';
+        }
       }
     },
   };

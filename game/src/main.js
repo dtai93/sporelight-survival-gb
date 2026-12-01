@@ -33,6 +33,7 @@ import { createSynth } from './audio/synth.js';
 import { createBossBar } from './ui/boss-bar.js';
 import { createOldPell, updateOldPell } from './actors/old-pell.js';
 import { createSpeechBubbles } from './ui/speech-bubbles.js';
+import { createDialogue } from './systems/dialogue.js';
 
 const query = new URLSearchParams(location.search);
 const shotName = query.get('shot');
@@ -74,6 +75,7 @@ const input = createInput(canvas);
 const hud = createHud();
 const bossBar = createBossBar();
 const speechBubbles = createSpeechBubbles();
+const dialogue = createDialogue(speechBubbles, wren, pell);
 const buildMenu = createBuildMenu();
 const buildPreview = createBuildPreview(scene);
 const threatTags = createThreatTags(nodes);
@@ -155,7 +157,9 @@ function update() {
   elapsed += STEP;
   timeState = cycle.update(STEP);
   if (timeState.phase === 'DAWN' && previousPhase !== 'DAWN') audio.play('dawn');
+  if (timeState.phase === 'DUSK' && previousPhase !== 'DUSK') dialogue.trigger('dusk');
   previousPhase = timeState.phase;
+  if ((timeState.day === 3 || timeState.day === 5) && timeState.phase === 'DUSK') dialogue.trigger('boss');
   const tideStrength = timeState.phase === 'DUSK'
     ? (timeState.seconds - 210) / 45
     : timeState.phase === 'NIGHT' ? 1
@@ -224,7 +228,10 @@ function update() {
         else if (message.startsWith('MINE')) audio.play('mine');
         else if (message.startsWith('GATHER')) audio.play('flutter');
         hud.toast(message);
-        if (message.includes('GLOWCAP')) choiceCard.show();
+        if (message.includes('GLOWCAP')) {
+          dialogue.trigger('glowcap');
+          choiceCard.show();
+        }
       }
     }
   }
@@ -247,6 +254,8 @@ function update() {
   effects.update(STEP);
   const safe = timeState.phase === 'DAY' || timeState.phase === 'DAWN' || territory.isLit(wren.position);
   stats.update(STEP, safe, sprinting, territory.nearestSeconds(wren.position));
+  if (stats.health <= 30) dialogue.trigger('lowHealth');
+  speechBubbles.update(STEP);
   const transition = gameState.update(STEP, timeState, safe, stats, inventory);
   if (transition?.type === 'failed') {
     screens.showFailure(transition.night, transition.time);
