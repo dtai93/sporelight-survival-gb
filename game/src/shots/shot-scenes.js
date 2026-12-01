@@ -76,7 +76,7 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
     boss.mesh.visible = name === 'cover' || name === 'siege';
   }
   at('THORNBACK', name === 'cover' ? [5, 0, -1] : name === 'siege' ? [5, 0, -3] : [2, 0, -2]);
-  at('SPOREWIGHT', name === 'cover' ? [8, 0, -2] : name === 'siege' ? [-3, 0, 2] : [-2, 0, -2]);
+  at('SPOREWIGHT', name === 'cover' ? [8, 0, -2] : name === 'siege' ? [-3, 0, 2] : [-2, 0, -2], name !== 'build');
   at('MOTHWING', name === 'siege' ? [4, 2, 4] : [3, 2, -3]);
   if (name === 'cover') {
     placeLantern(scene, new THREE.Vector3(8, 0, 4));
@@ -108,7 +108,7 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
   }
   if (name === 'cover') speechBubbles.wren(wren, 'Back to the light — NOW!', 3.5);
   if (name === 'cover') speechBubbles.pell(pell, 'Hold the line, child!', 3.8);
-  if (name === 'build') speechBubbles.pell(pell, 'Bring me 3 glowcaps · 1/3', 2.5);
+  if (name === 'build') speechBubbles.pell(pell, 'Bring me 3 glowcaps · 1/3', 2.9);
   if (name === 'ledger') speechBubbles.pell(pell, 'The Great Lamp burns again.', 3.8);
   applyShotCamera(camera, wren, name);
 }
