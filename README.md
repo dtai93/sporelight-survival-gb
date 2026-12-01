@@ -27,7 +27,8 @@ Gather wood, stone, berries, and glowcaps during daylight, then choose which str
 - Seeded 3D terrain, giant mushroom groves, rocky clearings, and a winding creek.
 - A fixed-step day-night cycle, drifting clouds, weather events, and a towering spore wall that recedes at dawn.
 - Multi-hit harvesting, resource costs, six build recipes, a glowcap choice, and a survival HUD.
-- Old Pell's five quests, event dialogue and captions, a craftable Light Bomb, and the far-reaching Great Lamp.
+- Old Pell's five quests and speech bubbles; the Sporemother rises on nights three and five, with a core vulnerable to Light Bombs.
+- A craftable Light Bomb, the far-reaching Great Lamp, event captions, and a five-night victory ledger.
 - Light territory with fuel timers, lantern rings, hearth cooking, and three distinct forest threats.
 - A tide compass, off-screen threat arrows, hit-stop combat feedback, and dawn ledgers up to a five-night victory.
 - A live minimap and five-night threat forecast, plus a resource-to-defense crafting tree with clickable recipes.

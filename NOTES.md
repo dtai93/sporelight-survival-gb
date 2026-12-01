@@ -113,3 +113,14 @@ V2 phase E final review
 - Verified all 53 game source modules have one-line purpose headers and remain below 300 lines.
 - Confirmed the single local three.js import map, required MIT license, ignore rules, and unchanged protected dossier builder and owner metadata.
 - Reviewed input and loop paths for movement, gathering, building, crafting, quests, bombs, failure/retry, and five-night victory.
+
+V2 phase E top-gap shot pass
+- Reframed the cover as a low-angle dusk poster, staged the Great Lamp tower, compacted edge HUD, and labeled the +2 glowcap and built lamp.
+- Lowered and pulled back the siege camera, separated Wren and Pell from the boss silhouette, and kept the core, 62% bar, crit, chitin drop, and breached wall readable.
+- Recaptured all four required 1280x800 JPEGs; all remain below 256 KiB. Repeated the final siege render and confirmed identical SHA-256 hashes.
+- Thumbnail review: A, titan/core scale, is prominent though its crown partly meets the cover caption; B, horizon and tower, reads in cover/siege/ledger; C, vertical fog and warm safe rings, reads in cover/siege.
+- D, action-poster hierarchy, leaves the cover world dominant with compact corner HUD, while the build showcase remains intentionally panel-heavy; E, low-angle siege, shows the core hit with Wren/Pell near the hotbar; F, all four scenes differ in time, camera, and story beat.
+- Headless Chrome exercised title start, WASD, three-click wood harvest (+3), B/C/J panels, T/right-click feedback, pause/resume, and mute with no console errors; build placement and a full five-night run were not exercised end-to-end.
+- README now names the Sporemother and her night-three/night-five Light Bomb weakness.
+- Enlarged and shifted Wren in the dawn ledger shot, and moved the staged Thornback label left so the survivor reads more clearly beside the victory card.
+- Re-rendered and inspected the final ledger JPEG at full size; the caption, dawn state, inventory, quest completion, and victory receipt remain visible.

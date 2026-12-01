@@ -97,9 +97,11 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
     questLog.set('glowcap', 3); questLog.set('wall', 3);
     questLog.set('sporemother', 1); questLog.set('greatLamp', 1);
   }
-  wren.position.set(name === 'build' ? -1 : 0, 0, name === 'siege' ? 2 : 1);
+  wren.position.set(name === 'build' ? -1 : name === 'siege' ? -5 : name === 'ledger' ? 2 : 0, 0,
+    name === 'siege' ? 2 : name === 'ledger' ? 3 : 1);
+  if (name === 'ledger') wren.scale.setScalar(1.7);
   wren.rotation.y = Math.PI;
-  const pellPosition = name === 'siege' ? [-4, 0, -2] : name === 'build' ? [-1, 0, -2] : name === 'cover' ? [-2.5, 0, -2] : [-4, 0, -1];
+  const pellPosition = name === 'siege' ? [-8, 0, -2] : name === 'build' ? [-1, 0, -2] : name === 'cover' ? [-2.5, 0, -2] : [-4, 0, -1];
   pell.position.set(...pellPosition);
   pell.light.radius = name === 'cover' || name === 'siege' ? 2.2 : 0;
   pell.ring.visible = pell.light.radius > 0;
@@ -109,9 +111,9 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
   };
   const boss = nodes.find(node => node.kind === 'SPOREMOTHER');
   if (boss) {
-    boss.position.set(name === 'siege' ? -4.5 : 2.6, 0, name === 'siege' ? -4.5 : -11);
-    if (name === 'cover') boss.mesh.scale.setScalar(1.7);
-    if (name === 'siege') boss.mesh.scale.setScalar(2.2);
+    boss.position.set(name === 'siege' ? -4 : 3.8, 0, name === 'siege' ? -4.5 : -8);
+    if (name === 'cover') boss.mesh.scale.setScalar(2);
+    if (name === 'siege') boss.mesh.scale.setScalar(2);
     boss.health = name === 'siege' ? 298 : boss.maxHealth;
     boss.surgeTime = name === 'siege' ? 1 : 0;
     boss.mesh.visible = name === 'cover' || name === 'siege' || name === 'ledger';
@@ -121,7 +123,8 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
       boss.mesh.rotation.z = Math.PI / 2;
     }
   }
-  at('THORNBACK', name === 'cover' ? [7, 0, -4.8] : name === 'siege' ? [4, 0, -2.5] : [2, 0, -2]);
+  at('THORNBACK', name === 'cover' ? [7, 0, -4.8] : name === 'siege' ? [4, 0, -2.5]
+    : name === 'ledger' ? [-1, 0, -2] : [2, 0, -2]);
   at('SPOREWIGHT', name === 'cover' ? [4.8, 0, -6.5] : name === 'siege' ? [-3, 0, 2] : [-2, 0, -2], name !== 'build');
   for (const [kind, scale] of [['THORNBACK', 1.45], ['SPOREWIGHT', 1.35]]) {
     const threat = nodes.find(node => node.kind === kind);
@@ -134,9 +137,13 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
   }
   if (name === 'cover') {
     placeLantern(scene, new THREE.Vector3(8, 0, 4));
+    const greatLamp = buildStructure(scene, 'great-lamp', new THREE.Vector3(-6, 0, -4));
+    greatLamp.group.scale.setScalar(1.45);
+    lights.push(greatLamp);
     addWall(scene, -1, -3);
     addHearthEmbers(scene);
-    card('cover-note', 'SPORE TIDE IN 0:18', 'Light is the last safe ground.');
+    card('gather-pop', '+2 GLOWCAP', 'FORAGED · BURN OR EAT');
+    card('cover-note', 'GREAT LAMP · BUILT', 'Safe light holds the camp.');
   } else if (name === 'build') {
     at('WOOD', [-2, 0, 1], true);
     const wood = nodes.find(node => node.kind === 'WOOD');
@@ -157,6 +164,9 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
     const wight = nodes.find(node => node.kind === 'SPOREWIGHT');
     if (wight) addStrikePose(scene, wren, wight);
     addWall(scene, 3, -2);
+    const greatLamp = buildStructure(scene, 'great-lamp', new THREE.Vector3(5, 0, -7));
+    greatLamp.group.scale.setScalar(1.45);
+    lights.push(greatLamp);
     const bomb = new THREE.Mesh(new THREE.IcosahedronGeometry(0.38, 1),
       new THREE.MeshStandardMaterial({ color: '#fff2b0', emissive: '#ffb636', emissiveIntensity: 3 }));
     bomb.position.set(wren.position.x + 1.5, 1.9, wren.position.z - 0.2);
@@ -168,12 +178,12 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
       burst.position.y += 4;
       scene.add(burst);
     }
-    card('rain-note', 'SPORE STORM', 'VIOLET RAIN · WALL BREACHED!');
+    card('rain-note', 'SPORE STORM', '+2 CHITIN · WALL BREACHED!');
     card('hit-pop', '-48 CRIT', 'LIGHT BOMB · SPOREMOTHER CORE');
   } else {
     addHearthEmbers(scene);
     const lamp = buildStructure(scene, 'great-lamp', new THREE.Vector3(-5, 0, -3));
-    lamp.group.scale.setScalar(1.35);
+    lamp.group.scale.setScalar(1.55);
     lights.push(lamp);
     card('ledger-card', 'NIGHT LEDGER · VICTORY', '<strong>5 NIGHTS SURVIVED</strong><span>LIGHT HELD · 84%</span><span>GLOWCAPS EATEN 2 · BURNED 5</span><span>WALLS BROKEN 1 · CREATURES DRIVEN OFF 8</span><span>FOOD LEFT 3 · SEED SPL-7-N5</span><span class="night-strip">N1 ✓　N2 ✓　N3 ✓　N4 ✓　N5 ★</span>');
   }

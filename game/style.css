@@ -130,7 +130,6 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .event-caption span { display: inline-block; margin-top: 8px; padding: 5px 13px; border: 2px solid #f0c873; border-radius: 8px; background: #211a2be8; color: #fff1d2; font: 900 22px/1.1 "Trebuchet MS", Arial, sans-serif; text-shadow: 0 2px 3px #17121c; }
 .event-caption.caption-live { animation: caption-arrive .28s cubic-bezier(.2,1.4,.4,1) forwards; }
 @keyframes caption-arrive { to { transform: translate(-50%,0) scale(1); } }
-.shot-cover .boss-bar, .shot-cover .cover-note { display: none; }
 .shot-cover .gather-pop { top: 33%; left: 18px; }
 .shot-cover .speech-bubble.wren { transform: translate(-95%,-100%); }
 .shot-cover .speech-bubble.wren:after { left: auto; right: 24px; }
@@ -204,3 +203,36 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .shot-frozen .weather-event.spore-storm { animation: none; }
 .weather-event.spore-storm b { color: #f0b5ff; text-shadow: 0 0 8px #c34dff; }
 @keyframes storm-pulse { to { box-shadow: 0 0 24px #c151efbb, inset 0 0 20px #9d51cd88; } }
+
+.shot-cover .status { width: 230px; padding: 7px 10px; }
+.shot-cover .brand { font-size: 17px; margin-bottom: 2px; }
+.shot-cover .meter { grid-template-columns: 105px 34px 1fr; height: 26px; font-size: 18px; }
+.shot-cover .meter b,.shot-cover .meter span { font-size: 18px; }
+.shot-cover .clock { min-width: 175px; padding: 8px 12px; }
+.shot-cover .clock b { font-size: 18px; }.shot-cover .clock span { font-size: 26px; }
+.shot-cover .threat { min-width: 175px; padding: 8px 10px; }
+.shot-cover .threat b { font-size: 15px; }.shot-cover .threat span { font-size: 18px; }
+.shot-cover .threat-roster { display: none; }
+.shot-cover .quest-tracker { top: 154px; left: 18px; width: 210px; padding: 5px 8px; }
+.shot-cover .minimap,.shot-siege .minimap { transform: scale(.62); transform-origin: top right; right: 10px; }
+.shot-cover .tide-forecast,.shot-siege .tide-forecast { transform: scale(.62); transform-origin: top right; right: 10px; }
+.shot-cover .speech-bubble { max-width: 205px; padding: 7px 10px 8px 36px; font-size: 15px; }
+.shot-cover .speech-portrait { top: 6px; left: 6px; width: 22px; height: 22px; font-size: 14px; }
+.shot-cover .objective { display: none; }
+.shot-cover .inventory { bottom: 8px; padding: 6px 9px; }
+.shot-cover .slot { width: 52px; height: 47px; }
+.shot-siege .rain-note { top: auto; bottom: 150px; left: 18px; width: 230px; padding: 8px; font-size: 15px; }
+.shot-siege .hit-pop { top: auto; bottom: 150px; left: auto; right: 18px; width: 250px; padding: 8px 10px; transform: none; font-size: 18px; }
+.shot-siege .hit-pop b { font-size: 24px; }
+.shot-cover .minimap { top: 210px; }
+.shot-cover .boss-bar { display: block; top: 84px; right: 12px; left: auto; transform: none; width: 184px; padding: 5px 8px; }
+.shot-cover .boss-bar b { font-size: 14px; }.shot-cover .boss-bar span { font-size: 10px; margin: 2px 0 4px; }
+.shot-cover .boss-bar i { height: 8px; }
+.shot-cover .weather-event { top: 164px; right: 10px; width: 180px; padding: 4px 6px; }
+.shot-cover .tide-forecast { top: 350px; }
+.shot-cover .gather-pop { top: 214px; left: 18px; width: 175px; padding: 8px; font-size: 14px; }
+.shot-cover .gather-pop b { font-size: 17px; }
+.shot-cover .cover-note { display: block; top: auto; bottom: 144px; left: 18px; width: 195px; padding: 8px; transform: none; font-size: 14px; }
+.shot-cover .cover-note b { font-size: 16px; }
+.shot-siege .boss-bar { top: 280px; right: auto; left: 18px; width: 240px; transform: none; }
+.shot-siege .objective { display: none; }
