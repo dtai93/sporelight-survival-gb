@@ -85,7 +85,7 @@ let timeState = { phase: 'DAY', day: 1, hour: 6, minute: 0 };
 if (shotName) {
   stageShot(shotName, { scene, wren, inventory, stats, nodes, lights, buildMenu, buildPreview, choiceCard });
   timeState = cycle.update(0);
-  sporeTide.update(timeState);
+  sporeTide.update(timeState, lights);
   weather.update(timeState, 0);
   cameraRig.update(wren, 1);
 }
@@ -99,7 +99,7 @@ let previous = performance.now();
 function update() {
   elapsed += STEP;
   timeState = cycle.update(STEP);
-  sporeTide.update(timeState);
+  sporeTide.update(timeState, lights);
   const raining = weather.update(timeState, STEP);
   territory.update(STEP, timeState.phase, raining);
   const wheelSteps = input.consumeWheel();
