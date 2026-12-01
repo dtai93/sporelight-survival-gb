@@ -68,7 +68,7 @@ export function createWeather(scene, random) {
 
   const shafts = [];
   const shaftMaterial = new THREE.MeshBasicMaterial({
-    color: '#ffd899', transparent: true, opacity: 0.09, depthWrite: false, side: THREE.DoubleSide,
+    color: '#ffe0aa', transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide,
   });
   for (let i = 0; i < 5; i++) {
     const shaft = new THREE.Mesh(new THREE.PlaneGeometry(3 + i * 0.35, 18), shaftMaterial);

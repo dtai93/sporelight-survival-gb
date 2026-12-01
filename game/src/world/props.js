@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createGlowSprite } from '../render/materials.js';
 
 function mesh(scene, geometry, color, position, scale = [1, 1, 1], emissive = '#000000') {
   const object = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({
@@ -33,13 +34,21 @@ export function createProps(scene, random) {
   for (const [kind, x, z, color] of items) {
     const geo = kind === 'STONE' ? new THREE.DodecahedronGeometry(0.7) : new THREE.SphereGeometry(0.55, 7, 5);
     const node = mesh(scene, geo, color, [x, 0.5, z], kind === 'STONE' ? [1.2,0.8,1] : [0.8,1.3,0.8], kind === 'GLOWCAP' ? color : '#000000');
+    if (kind === 'GLOWCAP') {
+      const aura = createGlowSprite('#55e4d3', 2.8, 0.42);
+      aura.position.set(x, 0.58, z);
+      scene.add(aura);
+    }
     nodes.push({ kind, amount: kind === 'WOOD' ? 3 : 1, mesh: node, position: new THREE.Vector3(x, 0, z) });
   }
   const beetle = new THREE.Group();
-  mesh(beetle, new THREE.SphereGeometry(0.9, 8, 6), '#b83c79', [0,0.65,0], [1.4,0.75,1.1]);
+  mesh(beetle, new THREE.SphereGeometry(0.9, 8, 6), '#b83c79', [0,0.65,0], [1.4,0.75,1.1], '#8f2456');
   mesh(beetle, new THREE.ConeGeometry(0.4, 0.8, 5), '#ed6b99', [0,0.85,-0.75], [1.2,0.7,1]);
   beetle.position.set(5, 0, -8);
   scene.add(beetle);
+  const beetleRim = createGlowSprite('#ed6399', 3.2, 0.24);
+  beetleRim.position.set(5, 0.9, -8);
+  scene.add(beetleRim);
   nodes.push({ kind: 'THORNBACK', amount: 0, mesh: beetle, position: beetle.position, threat: true });
   const ghost = new THREE.Group();
   mesh(ghost, new THREE.ConeGeometry(0.75, 2.7, 6), '#7845a5', [0,1.45,0], [1,1,0.8], '#7d45bb');
@@ -56,6 +65,9 @@ export function createProps(scene, random) {
   }
   swarm.position.set(8, 2.6, -4);
   scene.add(swarm);
+  const mothRim = createGlowSprite('#fff0ae', 3.5, 0.24);
+  mothRim.position.set(8, 2.6, -4);
+  scene.add(mothRim);
   nodes.push({ kind: 'MOTHWING', amount: 0, mesh: swarm, position: swarm.position, threat: true });
   return nodes;
 }

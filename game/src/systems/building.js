@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createGlowSprite } from '../render/materials.js';
 
 export function placeLantern(scene, position) {
   const group = new THREE.Group();
@@ -11,6 +12,9 @@ export function placeLantern(scene, position) {
   const lantern = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), glow);
   lantern.position.y = 2.25;
   group.add(lantern);
+  const halo = createGlowSprite('#ffbd63', 3.8, 0.58);
+  halo.position.y = 2.25;
+  group.add(halo);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(6, 0.055, 5, 48), new THREE.MeshBasicMaterial({ color: '#ffc86b', transparent: true, opacity: 0.75 }));
   ring.rotation.x = -Math.PI / 2;
   ring.position.y = 0.03;
@@ -29,6 +33,9 @@ export function placeHearth(scene, position) {
   base.position.y = 0.2;
   base.castShadow = true;
   scene.add(base);
+  const halo = createGlowSprite('#ff9b50', 5.2, 0.5);
+  halo.position.set(position.x, 1.3, position.z);
+  scene.add(halo);
   const fire = new THREE.Mesh(new THREE.ConeGeometry(0.58, 1.4, 6), new THREE.MeshStandardMaterial({ color: '#ffab53', emissive: '#ff641f', emissiveIntensity: 2.8, flatShading: true }));
   fire.position.copy(position);
   fire.position.y = 1.1;

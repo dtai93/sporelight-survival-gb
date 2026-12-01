@@ -44,12 +44,13 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-scene.add(new THREE.HemisphereLight('#e5f5e2', '#32424c', 2.1));
+const ambient = new THREE.HemisphereLight('#e5f5e2', '#32424c', 2.1);
+scene.add(ambient);
 const sun = new THREE.DirectionalLight('#fff0c9', 3.2);
 sun.position.set(-7, 15, 9);
 sun.castShadow = true;
 scene.add(sun);
-const cycle = createDayNightCycle(scene, sun, shotSeconds(shotName));
+const cycle = createDayNightCycle(scene, sun, shotSeconds(shotName), ambient);
 const sporeTide = createSporeTide(scene);
 const weather = createWeather(scene, random);
 
