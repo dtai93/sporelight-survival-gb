@@ -47,7 +47,7 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .rain-note { top: 170px; left: 22px; width: 350px; text-align: center; }
 .hit-pop { top: 62%; left: 36%; border-color: #fff3d4; color: #fff5dd; font-size: 24px; }
 .hit-pop b { color: #fff5dd; }
-.ledger-card { right: 24px; top: auto; bottom: 142px; width: 420px; font-size: 17px; }
+.ledger-card { right: 24px; top: auto; bottom: 151px; width: 420px; font-size: 17px; }
 .ledger-card > strong { display: block; font-size: 24px; color: #a9f29a; margin: 8px 0; }
 .night-strip { border-top: 1px solid #b28a56; margin-top: 7px; color: #a7ef9b; font-size: 16px; }
 .build-menu { position: fixed; z-index: 8; top: 165px; right: 22px; width: 320px; padding: 12px; pointer-events: auto; }
@@ -133,16 +133,24 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .shot-cover .boss-bar, .shot-cover .cover-note { display: none; }
 .shot-cover .gather-pop { top: 33%; left: 18px; }
 .shot-build .gather-pop { left: 16px; }
+.shot-build .event-caption { left: 28%; width: 55%; top: 20%; }
+.shot-build .event-caption strong { font-size: 48px; }
+.shot-build .event-caption span { font-size: 18px; }
 .shot-siege .rain-note { top: 305px; width: 330px; }
 .shot-siege .boss-bar { top: 238px; }
-.shot-build .crafting-tree { inset: 18% 2% 22% 51%; padding: 12px; }
+.shot-ledger .tide-forecast { display: none; }
+.shot-build .crafting-tree { inset: 18% 2% 20% 51%; padding: 12px; }
 .shot-build .crafting-tree header > span { display: none; }
 .shot-build .crafting-tree header > b { font-size: 19px; }
-.shot-build .tree-columns { grid-template-columns: .8fr .95fr 1.5fr; gap: 18px; height: calc(100% - 66px); padding: 8px 0; }
-.shot-build .tree-lane { gap: 4px; }
-.shot-build .tree-node { min-height: 30px; padding: 3px 6px; gap: 1px; }
-.shot-build .tree-node b { font-size: 13px; line-height: 1; }
-.shot-build .tree-node span,.shot-build .tree-node small { font-size: 10px; line-height: 1; white-space: nowrap; }
+.shot-build .tree-columns { grid-template-columns: .7fr .8fr 1.7fr; gap: 12px; height: calc(100% - 66px); padding: 8px 0; }
+.shot-build .tree-lane { gap: 3px; }
+.shot-build .tree-node { min-height: 34px; padding: 3px 6px; gap: 2px; }
+.shot-build .tree-node b { font-size: 14px; line-height: 1.05; }
+.shot-build .tree-node span,.shot-build .tree-node small { font-size: 11px; line-height: 1.05; white-space: nowrap; }
+.shot-build .tree-node:not(.resource) { display: grid; grid-template-columns: max-content minmax(0,1fr); align-items: center; column-gap: 6px; min-height: 28px; padding: 3px 6px; }
+.shot-build .tree-node:not(.resource) b { font-size: 13px; }
+.shot-build .tree-node:not(.resource) span { font-size: 11px; text-align: right; }
+.shot-build .tree-node:not(.resource) small { grid-column: 1 / -1; font-size: 10px; }
 .shot-build .crafting-tree footer { display: none; }
 .shot-build .build-card { right: auto; left: 408px; bottom: 154px; width: 218px; padding: 8px; font-size: 13px; z-index: 12; }
 .crafting-tree { position: fixed; z-index: 16; inset: 7% 5%; padding: 18px 22px; pointer-events: auto; color: #fff0d3; }
@@ -173,7 +181,8 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .minimap small { display: block; color: #c6d6c6; font-size: 10px; white-space: nowrap; }
 .boss-bar { top: 166px; right: auto; left: 50%; transform: translateX(-50%); }
 .shot-siege .boss-bar { top: 278px; right: auto; left: 50%; transform: translateX(-50%); }
-.shot-siege .event-caption { left: 38%; width: 70%; }
+.shot-siege .event-caption { left: 50%; width: 60%; }
+.shot-siege .event-caption strong { font-size: 54px; }
 .tide-forecast { position: fixed; z-index: 4; top: 405px; right: 22px; width: 194px; padding: 8px; color: #fff0d3; }
 .tide-forecast > b { display: block; margin-bottom: 5px; color: #ffd17a; font-size: 13px; letter-spacing: .5px; text-align: center; }
 .forecast-list { display: grid; gap: 3px; }
