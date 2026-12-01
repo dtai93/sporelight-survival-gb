@@ -17,7 +17,11 @@ export function createChoiceCard(onChoose) {
     button.addEventListener('click', () => choose(button.dataset.choice));
   }
   return {
-    show() { active = true; card.hidden = false; },
+    show(shotPosition = false) {
+      active = true;
+      card.classList.toggle('shot-position', shotPosition);
+      card.hidden = false;
+    },
     isOpen() { return active; },
     choose,
   };

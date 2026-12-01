@@ -83,7 +83,7 @@ const choiceCard = createChoiceCard(choice => {
 });
 let timeState = { phase: 'DAY', day: 1, hour: 6, minute: 0 };
 if (shotName) {
-  stageShot(shotName, { scene, wren, inventory, stats, nodes, lights });
+  stageShot(shotName, { scene, wren, inventory, stats, nodes, lights, buildMenu, buildPreview, choiceCard });
   timeState = cycle.update(0);
   sporeTide.update(timeState);
   weather.update(timeState, 0);

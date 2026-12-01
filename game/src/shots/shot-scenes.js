@@ -10,15 +10,14 @@ function card(className, title, body) {
   document.body.append(el);
 }
 
-function addGhost(scene, position) {
-  const material = new THREE.MeshStandardMaterial({ color: '#78f0a3', emissive: '#32bc75', emissiveIntensity: 0.8, transparent: true, opacity: 0.48, flatShading: true });
-  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 2.2, 6), material);
-  post.position.copy(position);
-  post.position.y = 1.1;
-  const lamp = new THREE.Mesh(new THREE.OctahedronGeometry(0.42), material);
-  lamp.position.copy(position);
-  lamp.position.y = 2.25;
-  scene.add(post, lamp);
+function addChopChips(scene, position) {
+  const material = new THREE.MeshStandardMaterial({ color: '#d68a5e', flatShading: true });
+  for (let index = 0; index < 7; index++) {
+    const chip = new THREE.Mesh(new THREE.IcosahedronGeometry(0.12 + (index % 2) * 0.05, 0), material);
+    chip.position.set(position.x + (index - 3) * 0.18, 0.55 + (index % 3) * 0.16, position.z + (index % 2) * 0.24);
+    chip.rotation.set(index * 0.4, index * 0.7, index * 0.3);
+    scene.add(chip);
+  }
 }
 
 function addWall(scene, x, z) {
@@ -32,10 +31,11 @@ function addWall(scene, x, z) {
   }
 }
 
-export function stageShot(name, { scene, wren, inventory, stats, nodes, lights }) {
+export function stageShot(name, { scene, wren, inventory, stats, nodes, lights, buildMenu, buildPreview, choiceCard }) {
   if (!TIMES[name]) return;
   stats.health = name === 'siege' ? 28 : name === 'cover' ? 64 : 82;
   stats.hunger = name === 'cover' ? 41 : 68;
+  stats.lightSeconds = name === 'build' ? 90 : name === 'siege' ? 24 : 65;
   Object.assign(inventory.counts, { WOOD: 7, STONE: 5, BERRIES: 2, GLOWCAP: 2, RESIN: 1, LANTERN: 2, STEW: 1, CHITIN: 0 });
   wren.position.set(name === 'build' ? -1 : 0, 0, name === 'siege' ? 2 : 1);
   wren.rotation.y = Math.PI;
@@ -50,9 +50,14 @@ export function stageShot(name, { scene, wren, inventory, stats, nodes, lights }
     card('cover-note', 'SPORE TIDE IN 0:18', 'Light is the last safe ground.');
   } else if (name === 'build') {
     at('WOOD', [-2, 0, 1], true);
-    addGhost(scene, new THREE.Vector3(3, 0, 1));
-    card('choice-card', 'GLOWCAP · CHOOSE', '<span>EAT IT <strong>+30 HUNGER</strong></span><span>BURN IT <strong>+90s LIGHT</strong></span>');
-    card('build-card', 'BUILD MENU · B', '<span>Lantern Post <strong>3 wood + 1 glowcap</strong></span><span>Hearth <strong>5 stone + 4 wood</strong></span><span>Thorn Wall <strong>2 wood</strong></span>');
+    const wood = nodes.find(node => node.kind === 'WOOD');
+    if (wood) wood.hitsTaken = 2;
+    addChopChips(scene, new THREE.Vector3(-1.7, 0, 1));
+    card('gather-pop', '+3 WOOD', 'CHOP · PICKUP INTO SATCHEL');
+    buildMenu.toggle();
+    buildMenu.render(inventory);
+    buildPreview.show(new THREE.Vector3(3, 0, 1), true, 0, 'lantern');
+    choiceCard.show(true);
   } else if (name === 'siege') {
     stats.health = 28;
     addWall(scene, 1, -1);

@@ -34,7 +34,7 @@ body.critical::after { content: ""; position: fixed; z-index: 2; inset: 0; point
 .shot-card b { display: block; color: #ffd47c; font-size: 22px; margin-bottom: 6px; letter-spacing: 1px; }
 .shot-card span { display: block; padding: 4px 0; }
 .shot-card strong { color: #9ff0d4; }
-.cover-note { top: 125px; left: 50%; transform: translateX(-50%); }
+.cover-note { top: 155px; left: 50%; transform: translateX(-50%); }
 .choice-card { left: 22px; top: 430px; }
 .build-card { right: 22px; bottom: 160px; }
 .rain-note { top: 125px; left: 50%; width: 420px; text-align: center; transform: translateX(-50%); }
@@ -56,6 +56,9 @@ body.critical::after { content: ""; position: fixed; z-index: 2; inset: 0; point
 .glowcap-choice button { position: relative; display: block; width: 100%; margin-top: 7px; padding: 9px 36px 9px 10px; border: 1px solid #8a795f; border-radius: 7px; background: #19242a; color: #fff0d3; font: 800 17px "Trebuchet MS", Arial, sans-serif; text-align: left; }
 .glowcap-choice button strong { display: block; color: #9ff0d4; font-size: 15px; }
 .glowcap-choice button small { position: absolute; right: 9px; top: 12px; color: #ffd17a; font-size: 17px; }
+.glowcap-choice.shot-position { left: 22px; top: 390px; transform: none; width: 340px; }
+.gather-pop { position: fixed; left: 15%; top: 35%; border-color: #9cde89; color: #a9f29a; font-size: 22px; }
+.gather-pop b { color: #a9f29a; }
 .threat-tag { position: fixed; z-index: 5; transform: translate(-50%,-100%); padding: 3px 7px; border-radius: 6px; background: #271a29dd; border: 2px solid #f06b80; color: #ff9aa8; font: 800 13px "Trebuchet MS", Arial, sans-serif; letter-spacing: .4px; white-space: nowrap; text-shadow: 0 1px 2px #130e18; pointer-events: none; }
 .threat-tag.sporewight { border-color: #d188f2; color: #e3b2ff; }
 .threat-tag.mothwing { border-color: #f0df9e; color: #fff0b5; }
