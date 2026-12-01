@@ -151,3 +151,4 @@ V3 phase B
 - Refined the staged noon UI to show the chosen camp plan and almanac without the redundant crafting-tree overlay.
 - Recaptured and inspected all four deterministic 1280x800 renders; each is under 256 KiB and Chrome reported no console errors.
 - Rechecked all 54 game modules with `node --check` and confirmed `git diff --check` passes.
+- Pinned screenshot-only UI projection after its first render; repeated captures of all four shots are byte-identical.

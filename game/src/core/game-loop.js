@@ -22,6 +22,7 @@ export function startGameLoop(context) {
   let previousPhase = timeState.phase;
   let accumulator = 0;
   let previous = performance.now();
+  let shotUiUpdated = false;
 
   function update() {
     if (input.consumeKey('KeyP') && (gameState.mode === 'playing' || gameState.mode === 'paused')) {
@@ -198,13 +199,14 @@ export function startGameLoop(context) {
       }
     }
     renderer.render(scene, camera);
-    threatTags.update(camera);
-    tideRadar.update(camera, wren, timeState);
-    minimap.update(wren, lights, pell, timeState);
-    tideForecast.update(timeState.day, timeState.phase);
-    bossBar.render(sporemother);
-    speechBubbles.render(camera);
-    combat.render();
+    if (!shotName || !shotUiUpdated) {
+      threatTags.update(camera);
+      tideRadar.update(camera, wren, timeState);
+      minimap.update(wren, lights, pell, timeState);
+      tideForecast.update(timeState.day, timeState.phase);
+      bossBar.render(sporemother);
+      speechBubbles.render(camera);
+      combat.render();
     const threat = nodes.find(node => node.threat);
     const shotReadouts = {
       cover: ['THORNBACK · 8 m', 'Race home · raise the thorn wall 2/3'],
@@ -216,7 +218,7 @@ export function startGameLoop(context) {
       `THORNBACK · ${wren.position.distanceTo(threat.position).toFixed(0)} m`,
       inventory.counts.LANTERN > 0 ? 'Hold the lantern · keep hunger above zero' : 'Gather wood + glowcap · press B to build',
     ];
-    hud.render({
+      hud.render({
       health: stats.health,
       hunger: stats.hunger,
       day: timeState.day,
@@ -235,7 +237,9 @@ export function startGameLoop(context) {
         || (!shotName && (timeState.phase === 'DUSK' || timeState.phase === 'NIGHT')),
       pressureMeters: Math.max(0, Math.round(sporeTide.frontX - wren.position.x)),
       pressureRate: timeState.phase === 'DUSK' ? 32 : 0,
-    });
+      });
+      shotUiUpdated = Boolean(shotName);
+    }
     if (shotName) window.__shotReady = true;
   }
   addEventListener('resize', () => {
