@@ -73,6 +73,7 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .damage-pop { position: fixed; z-index: 7; transform: translate(-50%,-50%); color: #fff7da; font: 900 28px "Trebuchet MS", Arial, sans-serif; text-shadow: 0 2px 3px #671f46, 0 0 12px #fff3cf; pointer-events: none; }
 .pickup-fly { position: fixed; z-index: 11; transform: translate(-50%,-50%); padding: 6px 9px; border: 2px solid #a9ed9c; border-radius: 18px; background: #1b3028ee; color: #ddffb0; font: 900 16px "Trebuchet MS", Arial, sans-serif; text-shadow: 0 1px 3px #14211a; white-space: nowrap; pointer-events: none; box-shadow: 0 0 14px #b4f38b88; }
 .screen-overlay { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; background: #10172599; }
+.title-screen { background: radial-gradient(ellipse at center, #161d2d88 0%, #09121de8 100%); backdrop-filter: blur(2px); }
 .screen-overlay[hidden] { display: none; }
 .screen-panel { width: min(520px, calc(100vw - 48px)); padding: 26px 30px; text-align: center; }
 .screen-panel h1 { margin: 0 0 18px; color: #ffd17a; font-size: 34px; letter-spacing: 3px; }

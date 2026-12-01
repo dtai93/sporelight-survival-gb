@@ -67,13 +67,35 @@ export function createWeather(scene, random) {
   }
 
   const shafts = [];
+  const rayCanvas = document.createElement('canvas');
+  rayCanvas.width = 64;
+  rayCanvas.height = 256;
+  const rayContext = rayCanvas.getContext('2d');
+  const rayWidth = rayContext.createLinearGradient(0, 0, 64, 0);
+  rayWidth.addColorStop(0, 'rgba(255,255,255,0)');
+  rayWidth.addColorStop(0.35, 'rgba(255,255,255,0.45)');
+  rayWidth.addColorStop(0.5, 'rgba(255,255,255,0.7)');
+  rayWidth.addColorStop(0.65, 'rgba(255,255,255,0.45)');
+  rayWidth.addColorStop(1, 'rgba(255,255,255,0)');
+  rayContext.fillStyle = rayWidth;
+  rayContext.fillRect(0, 0, 64, 256);
+  rayContext.globalCompositeOperation = 'destination-in';
+  const rayLength = rayContext.createLinearGradient(0, 0, 0, 256);
+  rayLength.addColorStop(0, 'rgba(255,255,255,0)');
+  rayLength.addColorStop(0.25, 'rgba(255,255,255,0.6)');
+  rayLength.addColorStop(0.72, 'rgba(255,255,255,0.45)');
+  rayLength.addColorStop(1, 'rgba(255,255,255,0)');
+  rayContext.fillStyle = rayLength;
+  rayContext.fillRect(0, 0, 64, 256);
+  const rayTexture = new THREE.CanvasTexture(rayCanvas);
   const shaftMaterial = new THREE.MeshBasicMaterial({
-    color: '#ffe0aa', transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide,
+    map: rayTexture, color: '#ffe0aa', transparent: true, opacity: 0.7,
+    depthWrite: false, depthTest: true, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
   });
   for (let i = 0; i < 5; i++) {
-    const shaft = new THREE.Mesh(new THREE.PlaneGeometry(3 + i * 0.35, 18), shaftMaterial);
-    shaft.position.set(-9 + i * 4.5, 8, -8 - (i % 2) * 4);
-    shaft.rotation.y = -0.35;
+    const shaft = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 18), shaftMaterial);
+    shaft.position.set(-8 + i * 4, 8, -8 - (i % 2) * 4);
+    shaft.rotation.y = -0.3;
     scene.add(shaft);
     shafts.push(shaft);
   }
