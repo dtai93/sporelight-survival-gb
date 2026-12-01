@@ -16,3 +16,11 @@ Phase 2 survival systems
 - Added fuel-driven light territory and weather-aware lantern burn rates.
 - Refreshed all four 1280x800 screenshots and updated the README controls and survival guide.
 - Verified the browser-rendered shots and live gameplay loop without console errors.
+
+Phase 3 threats and progression
+- Rebuilt the spore tide as layered advancing curtains and drifting motes, with ground haze carved around lit territory.
+- Added night-gated mothwing, thornback, and sporewight behaviors with light attraction, charges, and distinct hunting rules.
+- Added melee swing arcs, four-frame hit-stop, white hit flashes, damage pops, knockback, drops, and deterministic camera shake.
+- Added the tide compass, countdown, off-screen threat arrows, and a camera pullback at dusk.
+- Added title, pause, defeat, five-night victory, dawn ledger, and reproducible daily seed flows.
+- Recaptured and inspected all four 1280x800 JPEG scenes; each is below 256 KiB and Chrome reported no errors.

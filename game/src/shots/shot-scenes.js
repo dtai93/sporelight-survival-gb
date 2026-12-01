@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { placeLantern } from '../systems/building.js';
 
 const TIMES = { cover: 2 * 360 + 250, build: 360 + 207, siege: 3 * 360 + 323, ledger: 4 * 360 + 342 };
 export function shotSeconds(name) { return TIMES[name] ?? 0; }
@@ -66,6 +67,9 @@ export function stageShot(name, { scene, wren, inventory, stats, nodes, lights, 
   at('SPOREWIGHT', name === 'cover' ? [8, 0, -2] : name === 'siege' ? [-2, 0, 0] : [-2, 0, -2]);
   at('MOTHWING', name === 'siege' ? [4, 2, 0] : [3, 2, -3]);
   if (name === 'cover') {
+    placeLantern(scene, new THREE.Vector3(8, 0, 4));
+    addWall(scene, -1, -3);
+    card('gather-pop', '+2 GLOWCAP', 'PICKED UP · INTO SATCHEL');
     card('cover-note', 'SPORE TIDE IN 0:18', 'Light is the last safe ground.');
   } else if (name === 'build') {
     at('WOOD', [-2, 0, 1], true);

@@ -1,4 +1,4 @@
-export function updateThornback(node, player, stats, time, dt) {
+export function updateThornback(node, player, stats, time, dt, walls = [], onWallBroken = () => {}) {
   const night = time.phase === 'DUSK' || time.phase === 'NIGHT';
   node.cooldown = Math.max(0, (node.cooldown || 0) - dt);
   node.windup = Math.max(0, (node.windup || 0) - dt);
@@ -11,6 +11,19 @@ export function updateThornback(node, player, stats, time, dt) {
   const dz = player.position.z - node.position.z;
   const distance = Math.hypot(dx, dz);
   if (distance > 8) return;
+  const wall = walls.find(item => item.health > 0 && item.position.distanceTo(node.position) < 1.35);
+  if (wall) {
+    if (node.cooldown === 0) {
+      wall.health--;
+      node.cooldown = 1.5;
+      node.mesh.rotation.z = 0.18;
+      if (wall.health <= 0) {
+        wall.group.visible = false;
+        onWallBroken();
+      }
+    }
+    return;
+  }
   if (node.windup > 0) {
     if (node.windup <= dt) {
       node.burst = 0.34;

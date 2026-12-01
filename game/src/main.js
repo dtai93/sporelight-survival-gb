@@ -74,6 +74,7 @@ const lights = [
   placeHearth(scene, new THREE.Vector3(-3, 0, 0)),
   placeLantern(scene, new THREE.Vector3(2.5, 0, 1.2)),
 ];
+const walls = [];
 const territory = createLightTerritory(lights);
 let screens;
 const ledgerCard = createLedgerCard(() => {
@@ -143,7 +144,7 @@ function update() {
   }
   const sprinting = movePlayer(wren, input, camera, STEP);
   cameraRig.update(wren, STEP, timeState.phase);
-  updateCreatures(nodes, wren, lights, stats, timeState, STEP);
+  updateCreatures(nodes, wren, lights, stats, timeState, STEP, walls, () => ledger.recordWallBroken());
   gathering.update(STEP, nodes);
   if (input.consumeKey('KeyB')) buildMenu.toggle();
   if (input.consumeKey('KeyR') && buildMenu.isOpen()) buildMenu.rotate();
@@ -171,6 +172,10 @@ function update() {
       if (placeable && inventory.spend(recipe.cost)) {
         const structure = buildStructure(scene, recipe.id, placementPoint, buildMenu.angle());
         lights.push(structure);
+        if (recipe.id === 'thorn-wall') {
+          structure.health = 3;
+          walls.push(structure);
+        }
         if (recipe.id === 'lantern') inventory.add('LANTERN', 1);
         hud.toast(`${recipe.name.toUpperCase()} BUILT`);
         buildMenu.render(inventory);
