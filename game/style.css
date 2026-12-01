@@ -163,3 +163,13 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .minimap small { display: block; color: #c6d6c6; font-size: 10px; white-space: nowrap; }
 .boss-bar { top: 166px; right: auto; left: 50%; transform: translateX(-50%); }
 .shot-siege .boss-bar { top: 238px; right: auto; left: 50%; transform: translateX(-50%); }
+.tide-forecast { position: fixed; z-index: 4; top: 405px; right: 22px; width: 194px; padding: 8px; color: #fff0d3; }
+.tide-forecast > b { display: block; margin-bottom: 5px; color: #ffd17a; font-size: 13px; letter-spacing: .5px; text-align: center; }
+.forecast-list { display: grid; gap: 3px; }
+.forecast-list article { display: grid; grid-template-columns: 31px 1fr; column-gap: 5px; padding: 3px 5px; border-left: 2px solid #6f6a62; background: #111b20bb; color: #c6d6c6; }
+.forecast-list article strong { grid-row: span 2; align-self: center; color: #d3b58a; font-size: 12px; }
+.forecast-list article span { font-size: 12px; font-weight: 900; }
+.forecast-list article small { color: #b6aaa0; font-size: 10px; }
+.forecast-list article.tonight { border-color: #efbf63; background: #553d2499; box-shadow: inset 0 0 10px #f4c65e33; }
+.forecast-list article.tonight span { color: #ffe09a; }
+.forecast-list article.passed { opacity: .46; }

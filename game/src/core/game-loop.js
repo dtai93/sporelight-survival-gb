@@ -10,7 +10,7 @@ export function startGameLoop(context) {
   const {
     shotName, scene, camera, renderer, wren, cameraRig, effects, combat, audio, input, hud,
     bossBar, speechBubbles, dialogue, questLog, questPanel, captions, buildMenu, craftingTree, buildPreview,
-    threatTags, tideRadar, minimap, inventory, stats, ledger, gameState, gathering, lightBombs,
+    threatTags, tideRadar, minimap, tideForecast, inventory, stats, ledger, gameState, gathering, lightBombs,
     lights, walls, territory, screens, ledgerCard, choiceCard, sporeTide, weather,
     nodes, pell, sporemother, timeState: initialTimeState, raining: initialRaining,
   } = context;
@@ -193,6 +193,7 @@ export function startGameLoop(context) {
     threatTags.update(camera);
     tideRadar.update(camera, wren, timeState);
     minimap.update(wren, lights, pell, timeState);
+    tideForecast.update(timeState.day, timeState.phase);
     bossBar.render(sporemother);
     speechBubbles.render(camera);
     combat.render();
