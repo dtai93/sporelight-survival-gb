@@ -31,6 +31,8 @@ import { createTideRadar } from './ui/tide-radar.js';
 import { createEffects } from './render/effects.js';
 import { createSynth } from './audio/synth.js';
 import { createBossBar } from './ui/boss-bar.js';
+import { createOldPell, updateOldPell } from './actors/old-pell.js';
+import { createSpeechBubbles } from './ui/speech-bubbles.js';
 
 const query = new URLSearchParams(location.search);
 const shotName = query.get('shot');
@@ -61,6 +63,7 @@ const weather = createWeather(scene, random);
 createTerrain(scene);
 const nodes = createProps(scene, random);
 const sporemother = nodes.find(node => node.kind === 'SPOREMOTHER');
+const pell = createOldPell(scene);
 
 const wren = createPlayer(scene);
 const cameraRig = createCameraRig(camera);
@@ -70,6 +73,7 @@ const audio = createSynth();
 const input = createInput(canvas);
 const hud = createHud();
 const bossBar = createBossBar();
+const speechBubbles = createSpeechBubbles();
 const buildMenu = createBuildMenu();
 const buildPreview = createBuildPreview(scene);
 const threatTags = createThreatTags(nodes);
@@ -82,6 +86,7 @@ const gathering = createGatheringSystem(scene);
 const lights = [
   placeHearth(scene, new THREE.Vector3(-3, 0, 0)),
   placeLantern(scene, new THREE.Vector3(2.5, 0, 1.2)),
+  pell.light,
 ];
 const walls = [];
 const territory = createLightTerritory(lights);
@@ -119,7 +124,7 @@ let timeState = { phase: 'DAY', day: 1, hour: 6, minute: 0 };
 let raining = false;
 let previousPhase = timeState.phase;
 if (shotName) {
-  stageShot(shotName, { scene, camera, wren, inventory, stats, nodes, lights, buildMenu, buildPreview, choiceCard });
+  stageShot(shotName, { scene, camera, wren, inventory, stats, nodes, lights, pell, speechBubbles, buildMenu, buildPreview, choiceCard });
   timeState = cycle.update(0);
   sporeTide.update(timeState, lights, sporemother?.surgeTime ?? 0);
   raining = weather.update(timeState, 0);
@@ -167,6 +172,7 @@ function update() {
   const sprinting = movePlayer(wren, input, camera, STEP);
   cameraRig.update(wren, STEP, timeState.phase);
   updateCreatures(nodes, wren, lights, stats, timeState, STEP, walls, () => ledger.recordWallBroken());
+  updateOldPell(pell, timeState, STEP, walls);
   gathering.update(STEP, nodes);
   if (input.consumeKey('KeyB')) buildMenu.toggle();
   if (input.consumeKey('KeyR') && buildMenu.isOpen()) buildMenu.rotate();
@@ -267,6 +273,7 @@ function frame(now) {
   threatTags.update(camera);
   tideRadar.update(camera, wren, timeState);
   bossBar.render(sporemother);
+  speechBubbles.render(camera);
   combat.render();
   const threat = nodes.find(node => node.threat);
   hud.render({

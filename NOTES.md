@@ -65,3 +65,13 @@ Phase 6 final review
 - Confirmed the plain title page renders and the README includes Controls, How to survive, Features, and the required run instructions.
 - Ran main.ts twice into out/ and confirmed both dossier.json files had the same SHA-256; the output contains the game and all four screenshots.
 - Confirmed LICENSE, .gitignore, shots.json, and the protected owner metadata and dossier-builder source are intact.
+
+V2 phase A
+- Added distinct deterministic cinematic camera presets for cover, build, siege, and ledger scenes.
+- Refined Wren's hood, face, satchel strap, carried axe, and overall silhouette.
+- Rebuilt the Thornback, Sporewight, and Mothwing models; moth wings flap from fixed-step time.
+- Added the Sporemother boss with glowing gills, health phases, core damage, and timed spore surges.
+- Boss encounters activate on nights 3 and 5; surges push the tide inward and damage unsheltered players.
+- Added Old Pell with a mossy hood, lantern staff, green light territory, idle motion, and night wall repairs.
+- Added projected speech bubbles for the staged cover, gathering quest, and victory moments.
+- Recaptured and inspected four 1280x800 screenshots; all remain below 256 KiB with no browser console errors.

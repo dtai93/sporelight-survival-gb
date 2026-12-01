@@ -53,7 +53,7 @@ function addWall(scene, x, z) {
   }
 }
 
-export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, lights, buildMenu, buildPreview, choiceCard }) {
+export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, lights, pell, speechBubbles, buildMenu, buildPreview, choiceCard }) {
   if (!TIMES[name]) return;
   stats.health = name === 'siege' ? 28 : name === 'cover' ? 64 : 82;
   stats.hunger = name === 'cover' ? 41 : 68;
@@ -61,6 +61,10 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
   Object.assign(inventory.counts, { WOOD: 7, STONE: 5, BERRIES: 2, GLOWCAP: 2, RESIN: 1, LANTERN: 2, STEW: 1, CHITIN: 0 });
   wren.position.set(name === 'build' ? -1 : 0, 0, name === 'siege' ? 2 : 1);
   wren.rotation.y = Math.PI;
+  const pellPosition = name === 'siege' ? [-4, 0, -2] : name === 'build' ? [-1, 0, -2] : [-4, 0, -1];
+  pell.position.set(...pellPosition);
+  pell.light.radius = name === 'cover' || name === 'siege' ? 2.2 : 0;
+  pell.ring.visible = pell.light.radius > 0;
   const at = (kind, position, visible = true) => {
     const node = nodes.find(item => item.kind === kind);
     if (node) { node.position.set(...position); node.mesh.visible = visible; }
@@ -102,5 +106,9 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
   } else {
     card('ledger-card', 'NIGHT LEDGER · VICTORY', '<strong>5 NIGHTS SURVIVED</strong><span>LIGHT HELD · 84%</span><span>GLOWCAPS EATEN 2 · BURNED 5</span><span>WALLS BROKEN 1 · CREATURES DRIVEN OFF 8</span><span>FOOD LEFT 3 · SEED SPL-7-N5</span><span class="night-strip">N1 ✓　N2 ✓　N3 ✓　N4 ✓　N5 ★</span>');
   }
+  if (name === 'cover') speechBubbles.wren(wren, 'Back to the light — NOW!', 3.5);
+  if (name === 'cover') speechBubbles.pell(pell, 'Hold the line, child!', 3.8);
+  if (name === 'build') speechBubbles.pell(pell, 'Bring me 3 glowcaps · 1/3', 2.5);
+  if (name === 'ledger') speechBubbles.pell(pell, 'The Great Lamp burns again.', 3.8);
   applyShotCamera(camera, wren, name);
 }
