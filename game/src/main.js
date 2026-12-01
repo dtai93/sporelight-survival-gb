@@ -21,11 +21,16 @@ import { createWeather } from './world/weather.js';
 import { createBuildMenu } from './ui/build-menu.js';
 import { createChoiceCard } from './ui/choice-card.js';
 import { createLightTerritory } from './world/light-territory.js';
+import { createNightLedger } from './systems/night-ledger.js';
+import { createGameState } from './systems/game-state.js';
+import { readSeed, dailySeed, openSeed } from './systems/save-seed.js';
+import { createScreens } from './ui/screens.js';
+import { createLedgerCard } from './ui/ledger-card.js';
 
 const query = new URLSearchParams(location.search);
 const shotName = query.get('shot');
-const seedValue = Number.parseInt(query.get('seed') ?? '7', 10);
-const random = createRandom(Number.isFinite(seedValue) ? seedValue : 7);
+const seedValue = readSeed(location.search);
+const random = createRandom(seedValue);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#a5bdad');
 scene.fog = new THREE.Fog('#a5bdad', 23, 58);
@@ -60,12 +65,26 @@ const buildPreview = createBuildPreview(scene);
 const threatTags = createThreatTags(nodes);
 const inventory = createInventory();
 const stats = createSurvivalStats();
+const ledger = createNightLedger(seedValue);
+const gameState = createGameState(ledger);
 const gathering = createGatheringSystem(scene);
 const lights = [
   placeHearth(scene, new THREE.Vector3(-3, 0, 0)),
   placeLantern(scene, new THREE.Vector3(2.5, 0, 1.2)),
 ];
 const territory = createLightTerritory(lights);
+let screens;
+const ledgerCard = createLedgerCard(() => {
+  gameState.continueLedger();
+  screens.hide();
+});
+screens = createScreens({
+  onStart: () => { gameState.start(); screens.hide(); },
+  onDailySeed: () => openSeed(dailySeed()),
+  onRetry: () => openSeed(seedValue),
+  onResume: () => { gameState.togglePause(); screens.hide(); },
+});
+if (!shotName) screens.showTitle(seedValue);
 const choiceCard = createChoiceCard(choice => {
   if (!inventory.spend({ GLOWCAP: 1 })) { hud.toast('GLOWCAP NO LONGER IN SATCHEL'); return; }
   if (choice === 'eat') {
@@ -98,6 +117,13 @@ let accumulator = 0;
 let previous = performance.now();
 
 function update() {
+  if (input.consumeKey('KeyP')) {
+    gameState.togglePause();
+    if (gameState.mode === 'paused') screens.showPause();
+    else screens.hide();
+    return;
+  }
+  if (!gameState.playing) return;
   if (combat.consumeHitStop()) {
     combat.update(STEP);
     return;
@@ -150,6 +176,7 @@ function update() {
     } else {
       const combatMessage = combat.strike(nodes, wren, inventory);
       if (combatMessage) cameraRig.shake(0.35);
+      if (combatMessage?.includes('DRIVEN OFF')) ledger.recordCreatureDrivenOff();
       const message = combatMessage || gathering.gather(nodes, wren.position, inventory);
       if (message) {
         hud.toast(message);
@@ -173,6 +200,15 @@ function update() {
   buildMenu.render(inventory);
   const safe = timeState.phase === 'DAY' || timeState.phase === 'DAWN' || territory.isLit(wren.position);
   stats.update(STEP, safe, sprinting, territory.nearestSeconds(wren.position));
+  const transition = gameState.update(STEP, timeState, safe, stats, inventory);
+  if (transition?.type === 'failed') {
+    screens.showFailure(transition.night, transition.time);
+  } else if (transition?.type === 'ledger') {
+    ledgerCard.show(transition.report);
+  } else if (transition?.type === 'victory') {
+    ledgerCard.show(transition.report);
+    screens.showVictory(transition.report.seed);
+  }
 }
 
 function frame(now) {
