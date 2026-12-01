@@ -53,12 +53,20 @@ function addWall(scene, x, z) {
   }
 }
 
-export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, lights, pell, speechBubbles, buildMenu, buildPreview, choiceCard }) {
+export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, lights, pell, speechBubbles, buildMenu, buildPreview, choiceCard, questLog }) {
   if (!TIMES[name]) return;
   stats.health = name === 'siege' ? 28 : name === 'cover' ? 64 : 82;
   stats.hunger = name === 'cover' ? 41 : 68;
   stats.lightSeconds = name === 'build' ? 90 : name === 'siege' ? 24 : 65;
   Object.assign(inventory.counts, { WOOD: 7, STONE: 5, BERRIES: 2, GLOWCAP: 2, RESIN: 1, LANTERN: 2, STEW: 1, CHITIN: 0 });
+  questLog.set('lantern', 1);
+  if (name === 'cover') questLog.set('wall', 2);
+  if (name === 'build') questLog.set('glowcap', 1);
+  if (name === 'siege') { questLog.set('wall', 2); questLog.set('sporemother', 0); }
+  if (name === 'ledger') {
+    questLog.set('glowcap', 3); questLog.set('wall', 3);
+    questLog.set('sporemother', 1); questLog.set('greatLamp', 1);
+  }
   wren.position.set(name === 'build' ? -1 : 0, 0, name === 'siege' ? 2 : 1);
   wren.rotation.y = Math.PI;
   const pellPosition = name === 'siege' ? [-4, 0, -2] : name === 'build' ? [-1, 0, -2] : [-4, 0, -1];

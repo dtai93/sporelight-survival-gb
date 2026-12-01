@@ -34,6 +34,8 @@ import { createBossBar } from './ui/boss-bar.js';
 import { createOldPell, updateOldPell } from './actors/old-pell.js';
 import { createSpeechBubbles } from './ui/speech-bubbles.js';
 import { createDialogue } from './systems/dialogue.js';
+import { createQuestLog } from './systems/quest-log.js';
+import { createQuestPanel } from './ui/quest-panel.js';
 
 const query = new URLSearchParams(location.search);
 const shotName = query.get('shot');
@@ -76,6 +78,8 @@ const hud = createHud();
 const bossBar = createBossBar();
 const speechBubbles = createSpeechBubbles();
 const dialogue = createDialogue(speechBubbles, wren, pell);
+const questLog = createQuestLog();
+const questPanel = createQuestPanel(questLog);
 const buildMenu = createBuildMenu();
 const buildPreview = createBuildPreview(scene);
 const threatTags = createThreatTags(nodes);
@@ -126,7 +130,8 @@ let timeState = { phase: 'DAY', day: 1, hour: 6, minute: 0 };
 let raining = false;
 let previousPhase = timeState.phase;
 if (shotName) {
-  stageShot(shotName, { scene, camera, wren, inventory, stats, nodes, lights, pell, speechBubbles, buildMenu, buildPreview, choiceCard });
+  stageShot(shotName, { scene, camera, wren, inventory, stats, nodes, lights, pell, speechBubbles, buildMenu, buildPreview, choiceCard, questLog });
+  questPanel.render();
   timeState = cycle.update(0);
   sporeTide.update(timeState, lights, sporemother?.surgeTime ?? 0);
   raining = weather.update(timeState, 0, shotName === 'siege' ? 'SPORE_STORM' : null);
@@ -179,6 +184,7 @@ function update() {
   updateOldPell(pell, timeState, STEP, walls);
   gathering.update(STEP, nodes);
   if (input.consumeKey('KeyB')) buildMenu.toggle();
+  if (input.consumeKey('KeyJ')) questPanel.toggle();
   if (input.consumeKey('KeyR') && buildMenu.isOpen()) buildMenu.rotate();
   if (input.consumeKey('Escape')) buildMenu.close();
   if (choiceCard.isOpen()) {
@@ -210,6 +216,8 @@ function update() {
           walls.push(structure);
         }
         if (recipe.id === 'lantern') inventory.add('LANTERN', 1);
+        const questId = recipe.id === 'lantern' ? 'lantern' : recipe.id === 'thorn-wall' ? 'wall' : null;
+        if (questId && questLog.record(questId)) dialogue.trigger('quest');
         hud.toast(`${recipe.name.toUpperCase()} BUILT`);
         buildMenu.render(inventory);
       } else hud.toast('INVALID SITE OR MISSING MATERIALS');
@@ -229,6 +237,7 @@ function update() {
         else if (message.startsWith('GATHER')) audio.play('flutter');
         hud.toast(message);
         if (message.includes('GLOWCAP')) {
+          if (questLog.record('glowcap', Number(pickup?.[1] ?? 1))) dialogue.trigger('quest');
           dialogue.trigger('glowcap');
           choiceCard.show();
         }
@@ -257,6 +266,8 @@ function update() {
   if (stats.health <= 30) dialogue.trigger('lowHealth');
   speechBubbles.update(STEP);
   const transition = gameState.update(STEP, timeState, safe, stats, inventory);
+  if (sporemother?.health <= 0 && questLog.record('sporemother')) dialogue.trigger('quest');
+  questPanel.render();
   if (transition?.type === 'failed') {
     screens.showFailure(transition.night, transition.time);
   } else if (transition?.type === 'ledger') {

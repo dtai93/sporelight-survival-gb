@@ -108,3 +108,19 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .edge-arrow.sporewight i { color: #d188f2; }
 .edge-arrow.mothwing { border-color: #f0df9e; color: #fff0b5; }
 .edge-arrow.mothwing i { color: #f0df9e; }
+.quest-tracker { position: fixed; z-index: 4; left: 22px; top: 192px; width: 250px; padding: 8px 11px; color: #fff0d3; }
+.quest-tracker b { display: block; color: #a9ed9c; font-size: 15px; letter-spacing: 1px; }
+.quest-tracker span { display: inline-block; max-width: 195px; font-size: 15px; }
+.quest-tracker strong { float: right; color: #ffd17a; font-size: 17px; }
+.quest-full { position: fixed; z-index: 15; left: 50%; top: 50%; transform: translate(-50%,-50%); width: min(540px, calc(100vw - 44px)); padding: 18px; color: #fff0d3; pointer-events: auto; }
+.quest-full[hidden] { display: none; }
+.quest-full header { display: flex; justify-content: space-between; border-bottom: 1px solid #d5a35b; padding-bottom: 10px; color: #ffd17a; font-size: 20px; }
+.quest-full header span { font-size: 14px; color: #c6d6c6; }
+.quest-full article { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: 1px solid #5b5146; }
+.quest-full article i { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid #a68a62; border-radius: 50%; color: #ffd17a; font-style: normal; font-size: 17px; }
+.quest-full article div { flex: 1; }
+.quest-full article b { display: block; font-size: 17px; }
+.quest-full article small { color: #c6d6c6; font-size: 14px; }
+.quest-full article > strong { color: #ffd17a; font-size: 17px; }
+.quest-full article.done i { border-color: #9cde89; color: #a9f29a; }
+.quest-full article.done b { color: #a9f29a; }
