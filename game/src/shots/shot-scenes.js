@@ -99,11 +99,12 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
   }
   wren.position.set(name === 'build' ? -1 : name === 'siege' ? -5 : name === 'ledger' ? 2 : 0, 0,
     name === 'siege' ? 2 : name === 'ledger' ? 3 : 1);
+  if (name === 'siege') wren.scale.setScalar(1.8);
   if (name === 'ledger') wren.scale.setScalar(1.7);
   wren.rotation.y = Math.PI;
-  const pellPosition = name === 'siege' ? [-8, 0, -4.5] : name === 'build' ? [-1, 0, -2] : name === 'cover' ? [-2.5, 0, -2] : [-4, 0, -1];
+  const pellPosition = name === 'siege' ? [2, 0, -1.5] : name === 'build' ? [-1, 0, -2] : name === 'cover' ? [-2.5, 0, -2] : [-4, 0, -1];
   pell.position.set(...pellPosition);
-  pell.mesh.scale.setScalar(name === 'cover' ? 1.25 : name === 'siege' ? 1.4 : name === 'ledger' ? 1.2 : 1);
+  pell.mesh.scale.setScalar(name === 'cover' ? 1.25 : name === 'siege' ? 1.6 : name === 'ledger' ? 1.2 : 1);
   pell.light.radius = name === 'cover' || name === 'siege' ? 2.2 : 0;
   pell.ring.visible = pell.light.radius > 0;
   const at = (kind, position, visible = true) => {
@@ -166,7 +167,7 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
     const wight = nodes.find(node => node.kind === 'SPOREWIGHT');
     if (wight) addStrikePose(scene, wren, wight);
     addWall(scene, 3, -2);
-    addWall(scene, -8, -2);
+    addWall(scene, -3, -3);
     const greatLamp = buildStructure(scene, 'great-lamp', new THREE.Vector3(5, 0, -7));
     greatLamp.group.scale.setScalar(1.45);
     lights.push(greatLamp);

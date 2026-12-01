@@ -152,3 +152,13 @@ V3 phase B
 - Recaptured and inspected all four deterministic 1280x800 renders; each is under 256 KiB and Chrome reported no console errors.
 - Rechecked all 54 game modules with `node --check` and confirmed `git diff --check` passes.
 - Pinned screenshot-only UI projection after its first render; repeated captures of all four shots are byte-identical.
+
+V3 phase C final review
+- Removed redundant map, forecast, and duplicate boss overlays from the cinematic shots while preserving required HUD and threat proof.
+- Reframed the siege with a larger Wren, a visible Pell at the wall, and distinct moth and Thornback intent plates.
+- Updated the README with the spore cliff, Great Lamp, Pell, dusk decision, reserve-versus-pressure tradeoff, and almanac.
+- Recaptured and inspected all four 1280x800 JPEGs; each is below 256 KiB and every render reported no browser console errors.
+- Inspected the title screen and smoke-tested start, movement, gather click, build, crafting, quests, bomb, right-click, and pause/resume in headless Chrome.
+- Confirmed all 54 source modules parse, stay below 300 lines, and retain their purpose headers.
+- Verified screenshot order, dimensions, and size caps; two main.ts runs produced identical dossier.json hashes.
+- Confirmed git diff checks pass and the protected owner metadata and dossier-builder source are unchanged.

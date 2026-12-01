@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/best-survival-game-20261130-2200/dtai93/sporelight-survival-gb/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
 [![reward](https://make.fun/badge/best-survival-game-20261130-2200/dtai93/sporelight-survival-gb/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
 
-Sporelight is a low-poly survival adventure in the Mycel Wood, where a violet spore tide advances after dusk. Gather wood, stone, berries, and glowcaps, then trade supplies for lanterns that carve safe circles from the fog. Keep Wren fed, watch the Thornback, Mothwing, and Sporewight, and use light to hold the camp through the night. Every day offers a brief chance to forage before the tide returns.
+Sporelight is a low-poly survival adventure in the Mycel Wood, where a violet spore tide advances after dusk. Gather wood, stone, berries, and glowcaps, then trade supplies for lanterns that carve safe circles from the fog. Keep Wren fed, fight beside Old Pell, and survive the Sporemother as the tide turns the forest edge into a towering cliff of spores. Each dusk asks whether to hold the outer wall or fall back to the Great Lamp, balancing lamp reserve against the fog's approach.
 
 ## Controls
 
@@ -25,12 +25,12 @@ Gather wood, stone, berries, and glowcaps during daylight, then choose which str
 ## Features
 
 - Seeded 3D terrain, giant mushroom groves, rocky clearings, and a winding creek.
-- A fixed-step day-night cycle, drifting clouds, weather events, and a towering spore wall that recedes at dawn.
+- A fixed-step day-night cycle, drifting clouds, weather events, and a towering spore cliff that recedes at dawn and is carved back by light.
 - Multi-hit harvesting, resource costs, six build recipes, a glowcap choice, and a survival HUD.
-- Old Pell's five quests and speech bubbles; the Sporemother rises on nights three and five, with a core vulnerable to Light Bombs.
+- Old Pell's five quests, speech bubbles, and wall repairs; the Sporemother rises on nights three and five, with a core vulnerable to Light Bombs.
 - A craftable Light Bomb, the far-reaching Great Lamp, event captions, and a five-night victory ledger.
 - Light territory with fuel timers, lantern rings, hearth cooking, and three distinct forest threats.
-- A tide compass, off-screen threat arrows, hit-stop combat feedback, and dawn ledgers up to a five-night victory.
+- A lamp-reserve versus fog-pressure readout, dusk hold-or-fall-back decision, tide almanac, intent telegraphs, and dawn ledgers up to a five-night victory.
 - A live minimap and five-night threat forecast, plus a resource-to-defense crafting tree with clickable recipes.
 - Four deterministic browser-rendered scenes for cover, gathering, siege, and dawn.
 

@@ -247,3 +247,13 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .shot-cover .cover-note b { font-size: 16px; }
 .shot-siege .boss-bar { top: 280px; right: auto; left: 18px; width: 240px; transform: none; }
 .shot-siege .objective { display: none; }
+.shot-cover .minimap,.shot-cover .tide-forecast,.shot-cover .weather-event { display: none; }
+.shot-cover .quest-tracker { display: none; }
+.shot-cover .speech-bubble.wren { display: none !important; }
+.shot-build .minimap,.shot-build .tide-forecast,.shot-build .weather-event { display: none; }
+.shot-siege .minimap,.shot-siege .tide-forecast,.shot-siege .quest-tracker { display: none; }
+.shot-siege .boss-bar { top: 165px; }
+.shot-ledger .minimap,.shot-ledger .quest-tracker { display: none; }
+.shot-cover .threat-tag.sporemother,.shot-siege .threat-tag.sporemother { display: none !important; }
+.shot-ledger .threat-tag { display: none !important; }
+.shot-siege .speech-bubble.pell,.shot-siege .threat-tag.sporewight { display: none !important; }
