@@ -27,6 +27,8 @@ import { readSeed, dailySeed, openSeed } from './systems/save-seed.js';
 import { createScreens } from './ui/screens.js';
 import { createLedgerCard } from './ui/ledger-card.js';
 import { createTideRadar } from './ui/tide-radar.js';
+import { createEffects } from './render/effects.js';
+import { createSynth } from './audio/synth.js';
 
 const query = new URLSearchParams(location.search);
 const shotName = query.get('shot');
@@ -59,7 +61,9 @@ const nodes = createProps(scene, random);
 
 const wren = createPlayer(scene);
 const cameraRig = createCameraRig(camera);
-const combat = createCombatSystem(scene, camera);
+const effects = createEffects(scene, camera);
+const combat = createCombatSystem(scene, camera, position => effects.hit(position));
+const audio = createSynth();
 const input = createInput(canvas);
 const hud = createHud();
 const buildMenu = createBuildMenu();
@@ -90,6 +94,7 @@ screens = createScreens({
 });
 if (!shotName) screens.showTitle(seedValue);
 const choiceCard = createChoiceCard(choice => {
+  audio.play(choice === 'eat' ? 'eat' : 'light');
   if (!inventory.spend({ GLOWCAP: 1 })) { hud.toast('GLOWCAP NO LONGER IN SATCHEL'); return; }
   if (choice === 'eat') {
     stats.eat(30, 8);
@@ -107,6 +112,7 @@ const choiceCard = createChoiceCard(choice => {
 });
 let timeState = { phase: 'DAY', day: 1, hour: 6, minute: 0 };
 let raining = false;
+let previousPhase = timeState.phase;
 if (shotName) {
   stageShot(shotName, { scene, wren, inventory, stats, nodes, lights, buildMenu, buildPreview, choiceCard });
   timeState = cycle.update(0);
@@ -129,6 +135,9 @@ function update() {
       else screens.hide();
       return;
     }
+    if (input.consumeKey('KeyM')) {
+      hud.toast(audio.toggleMuted() ? 'AUDIO MUTED' : 'AUDIO RESTORED');
+    }
   }
   if (!gameState.playing) return;
   if (combat.consumeHitStop()) {
@@ -138,6 +147,13 @@ function update() {
   combat.update(STEP);
   elapsed += STEP;
   timeState = cycle.update(STEP);
+  if (timeState.phase === 'DAWN' && previousPhase !== 'DAWN') audio.play('dawn');
+  previousPhase = timeState.phase;
+  const tideStrength = timeState.phase === 'DUSK'
+    ? (timeState.seconds - 210) / 45
+    : timeState.phase === 'NIGHT' ? 1
+      : timeState.phase === 'DAWN' ? 1 - (timeState.seconds - 330) / 30 : 0;
+  audio.setTide(timeState.phase === 'DUSK' || timeState.phase === 'NIGHT' || timeState.phase === 'DAWN', tideStrength);
   sporeTide.update(timeState, lights);
   raining = weather.update(timeState, STEP);
   territory.update(STEP, timeState.phase, raining);
@@ -174,6 +190,7 @@ function update() {
   if (input.consumePress()) {
     if (buildMenu.isOpen()) {
       if (placeable && inventory.spend(recipe.cost)) {
+        audio.play('build');
         const structure = buildStructure(scene, recipe.id, placementPoint, buildMenu.angle());
         lights.push(structure);
         if (recipe.id === 'thorn-wall') {
@@ -186,10 +203,18 @@ function update() {
       } else hud.toast('INVALID SITE OR MISSING MATERIALS');
     } else {
       const combatMessage = combat.strike(nodes, wren, inventory);
+      if (combatMessage) audio.play('hit');
       if (combatMessage) cameraRig.shake(0.35);
       if (combatMessage?.includes('DRIVEN OFF')) ledger.recordCreatureDrivenOff();
       const message = combatMessage || gathering.gather(nodes, wren.position, inventory);
       if (message) {
+        const pickup = message.match(/^\+(\d+) ([A-Z]+)/);
+        if (pickup) {
+          effects.pickup(wren.position, pickup[2], Number(pickup[1]), inventory.selected);
+          audio.play('pickup');
+        } else if (message.startsWith('CHOP')) audio.play('chop');
+        else if (message.startsWith('MINE')) audio.play('mine');
+        else if (message.startsWith('GATHER')) audio.play('flutter');
         hud.toast(message);
         if (message.includes('GLOWCAP')) choiceCard.show();
       }
@@ -197,8 +222,10 @@ function update() {
   }
   if (!choiceCard.isOpen() && input.consumeKey('KeyE')) {
     if (inventory.counts.STEW > 0) {
+      audio.play('eat');
       inventory.spend({ STEW: 1 }); stats.eat(40, 12); hud.toast('STEW · +40 HUNGER · +12 HEALTH');
     } else if (inventory.counts.BERRIES > 0) {
+      audio.play('eat');
       inventory.spend({ BERRIES: 1 }); stats.eat(24); hud.toast('+24 HUNGER');
     } else hud.toast('NO FOOD IN SATCHEL');
   }
@@ -209,6 +236,7 @@ function update() {
     } else hud.toast(hearth ? 'COOKING COST · 2 BERRIES' : 'STAND BESIDE A HEARTH TO COOK');
   }
   buildMenu.render(inventory);
+  effects.update(STEP);
   const safe = timeState.phase === 'DAY' || timeState.phase === 'DAWN' || territory.isLit(wren.position);
   stats.update(STEP, safe, sprinting, territory.nearestSeconds(wren.position));
   const transition = gameState.update(STEP, timeState, safe, stats, inventory);

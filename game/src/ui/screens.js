@@ -44,6 +44,7 @@ export function createScreens({ onStart, onDailySeed, onRetry, onResume }) {
       show('pause-screen', 'PAUSED', ['The tide waits beyond the light.'], [['RESUME', onResume]]);
     },
     showFailure(night, time) {
+      document.body.classList.add('dead');
       show('failure-screen', 'THE TIDE TOOK YOU', [`Night ${night} · ${time}`, 'Your trail ends in the Mycel Wood.'], [['RETRY', onRetry]]);
     },
     showVictory(seed) {

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-export function createCombatSystem(scene, camera) {
+export function createCombatSystem(scene, camera, onHit = () => {}) {
   const swing = new THREE.Mesh(
     new THREE.TorusGeometry(1.35, 0.075, 5, 18, Math.PI * 0.82),
     new THREE.MeshBasicMaterial({ color: '#ffe6a0', transparent: true, opacity: 0.9, depthWrite: false }),
@@ -61,6 +61,7 @@ export function createCombatSystem(scene, camera) {
       flash.position.copy(target.position);
       flash.position.y += 1.35;
       scene.add(flash);
+      onHit(target.position);
       showDamage(target.position, 12);
       if (target.health <= 0) {
         target.mesh.visible = false;
