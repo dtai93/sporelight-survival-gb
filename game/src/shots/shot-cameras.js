@@ -2,10 +2,10 @@
 import * as THREE from 'three';
 
 const SHOTS = {
-  cover: { offset: [-4, 1.8, 13], target: [1.4, 3.5, -5], fov: 45 },
+  cover: { offset: [-3.6, 1.7, 10], target: [1.1, 4.1, -4.5], fov: 50 },
   build: { offset: [1.8, 3.2, 8.5], target: [0.2, 1.5, -3.2], fov: 43 },
-  siege: { offset: [2, 25, 10], target: [3, 0, -1], fov: 57 },
-  ledger: { offset: [0, 2.4, 9], target: [0, 2.5, -6], fov: 58 },
+  siege: { offset: [2, 25, 10], target: [2.5, 0, -1], fov: 61 },
+  ledger: { offset: [8, 3, 13], target: [-1, 2.7, -4], fov: 68 },
 };
 
 export function applyShotCamera(camera, wren, name) {

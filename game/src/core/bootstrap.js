@@ -168,6 +168,7 @@ export function bootstrapGame() {
     if (shotCaptions[shotName]) captions.show(...shotCaptions[shotName], Infinity);
     timeState = cycle.update(0);
     const event = weatherEvents.update(timeState, shotName === 'siege' ? 'SPORE_STORM' : null);
+    if (shotName === 'cover') sporeTide.push(2.5);
     sporeTide.update(timeState, lights, sporemother?.surgeTime ?? 0, 0, event);
     raining = weather.update(timeState, 0, event);
   }

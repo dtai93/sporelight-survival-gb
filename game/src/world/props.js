@@ -111,8 +111,8 @@ export function createProps(scene, random) {
   beetle.position.set(5, 0, -8);
   scene.add(beetle);
   const beetleRim = createGlowSprite('#ed6399', 3.2, 0.24);
-  beetleRim.position.set(5, 0.9, -8);
-  scene.add(beetleRim);
+  beetleRim.position.set(0, 0.9, 0.28);
+  beetle.add(beetleRim);
   nodes.push({ kind: 'THORNBACK', amount: 0, mesh: beetle, position: beetle.position, threat: true });
   const ghost = new THREE.Group();
   mesh(ghost, new THREE.CylinderGeometry(0.12,0.88,2.5,7), '#573478', [0,1.35,0], [1,1,0.72], '#48265f');
@@ -152,8 +152,8 @@ export function createProps(scene, random) {
   swarm.position.set(8, 2.6, -4);
   scene.add(swarm);
   const mothRim = createGlowSprite('#fff0ae', 3.5, 0.24);
-  mothRim.position.set(8, 2.6, -4);
-  scene.add(mothRim);
+  mothRim.position.set(0, 0, 0);
+  swarm.add(mothRim);
   nodes.push({ kind: 'MOTHWING', amount: 0, mesh: swarm, position: swarm.position, threat: true });
   nodes.push(createSporemother(scene));
   return nodes;

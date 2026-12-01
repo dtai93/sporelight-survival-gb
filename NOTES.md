@@ -94,3 +94,14 @@ V2 phase C
 - Reframed all four shots with distinct cinematic cameras and varied survival readouts, objectives, inventory, and threat focus.
 - Refined the boss and build showcases, corrected C/H controls in the README, and recaptured all four 1280x800 JPEGs.
 - Inspected each final render at full size and thumbnail scale; all remain below 256 KiB with no Chrome console errors.
+
+V2 phase D
+- Cover critique: the giant titan and Wren read immediately, while the Thornback still relies too much on its Forest Watch label.
+- Build critique: the close player silhouette and gather-to-build crafting tree are clear, though the proof panels compete for space.
+- Siege critique: the titan, spore storm, night state, and hit feedback separate from the other scenes at thumbnail size.
+- Ledger critique: sunrise, Pell, and the five-night receipt read clearly, but the Great Lamp and survivors remain small in the wide frame.
+- Reframed cover, build, siege, and ledger with distinct cinematic cameras; staged the cover tide wall and boss to keep the silhouette in frame.
+- Increased the Sporemother's cyan gill readability, parented threat halos to their creatures, retained warm point-lit camp structures, and removed the redundant cover pickup plate.
+- Captured and inspected four deterministic 1280x800 JPEGs in three complete rounds plus final composition and halo passes; each is below 256 KiB.
+- Froze the Spore Storm badge animation in shot mode and confirmed all four JPEGs are byte-identical across repeat captures.
+- Re-ran main.ts twice; output contains the game, dossier, and four source-identical screenshots, with protected metadata unchanged.

@@ -1,6 +1,7 @@
 // Stages fixed-step showcase states using the same game objects as play.
 import * as THREE from 'three';
 import { buildStructure, placeLantern } from '../systems/building.js';
+import { createGlowSprite } from '../render/materials.js';
 import { applyShotCamera } from './shot-cameras.js';
 
 const TIMES = { cover: 2 * 360 + 237, build: 360 + 207, siege: 2 * 360 + 323, ledger: 4 * 360 + 342 };
@@ -53,6 +54,26 @@ function addWall(scene, x, z) {
   }
 }
 
+function addHearthEmbers(scene) {
+  const emberMaterial = new THREE.MeshBasicMaterial({
+    color: '#ffb34e', transparent: true, opacity: 0.9,
+    blending: THREE.AdditiveBlending, depthWrite: false,
+  });
+  const emberGeometry = new THREE.TetrahedronGeometry(0.11, 0);
+  for (let index = 0; index < 12; index++) {
+    const ember = new THREE.Mesh(emberGeometry, emberMaterial);
+    const angle = index * 2.399;
+    const radius = 0.2 + (index % 4) * 0.16;
+    ember.position.set(-3 + Math.cos(angle) * radius, 0.9 + (index % 5) * 0.26,
+      Math.sin(angle) * radius);
+    ember.rotation.set(index * 0.4, index * 0.7, index * 0.2);
+    scene.add(ember);
+  }
+  const glow = createGlowSprite('#ff9348', 3.6, 0.42);
+  glow.position.set(-3, 1.15, 0);
+  scene.add(glow);
+}
+
 export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, lights, pell, speechBubbles, buildMenu, buildPreview, choiceCard, questLog, craftingTree }) {
   if (!TIMES[name]) return;
   stats.health = { cover: 64, build: 91, siege: 28, ledger: 100 }[name];
@@ -88,9 +109,9 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
   };
   const boss = nodes.find(node => node.kind === 'SPOREMOTHER');
   if (boss) {
-    boss.position.set(name === 'siege' ? 10 : 5, 0, name === 'siege' ? -3 : -8.5);
-    if (name === 'cover') boss.mesh.scale.setScalar(1.2);
-    if (name === 'siege') boss.mesh.scale.setScalar(1.35);
+    boss.position.set(name === 'siege' ? -4.5 : 2.6, 0, name === 'siege' ? -4.5 : -11);
+    if (name === 'cover') boss.mesh.scale.setScalar(1.7);
+    if (name === 'siege') boss.mesh.scale.setScalar(2.2);
     boss.health = name === 'siege' ? 298 : boss.maxHealth;
     boss.surgeTime = name === 'siege' ? 1 : 0;
     boss.mesh.visible = name === 'cover' || name === 'siege' || name === 'ledger';
@@ -100,8 +121,12 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
       boss.mesh.rotation.z = Math.PI / 2;
     }
   }
-  at('THORNBACK', name === 'cover' ? [3.8, 0, -5.8] : name === 'siege' ? [5, 0, -3] : [2, 0, -2]);
-  at('SPOREWIGHT', name === 'cover' ? [5.8, 0, -3.2] : name === 'siege' ? [-3, 0, 2] : [-2, 0, -2], name !== 'build');
+  at('THORNBACK', name === 'cover' ? [7, 0, -4.8] : name === 'siege' ? [4, 0, -2.5] : [2, 0, -2]);
+  at('SPOREWIGHT', name === 'cover' ? [4.8, 0, -6.5] : name === 'siege' ? [-3, 0, 2] : [-2, 0, -2], name !== 'build');
+  for (const [kind, scale] of [['THORNBACK', 1.45], ['SPOREWIGHT', 1.35]]) {
+    const threat = nodes.find(node => node.kind === kind);
+    if (threat && name === 'cover') threat.mesh.scale.setScalar(scale);
+  }
   at('MOTHWING', name === 'siege' ? [4, 2, 4] : [3, 2, -3]);
   if (name === 'cover') {
     const swarm = nodes.find(node => node.kind === 'MOTHWING');
@@ -110,7 +135,7 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
   if (name === 'cover') {
     placeLantern(scene, new THREE.Vector3(8, 0, 4));
     addWall(scene, -1, -3);
-    card('gather-pop', '+2 GLOWCAP', 'PICKED UP · INTO SATCHEL');
+    addHearthEmbers(scene);
     card('cover-note', 'SPORE TIDE IN 0:18', 'Light is the last safe ground.');
   } else if (name === 'build') {
     at('WOOD', [-2, 0, 1], true);
@@ -146,6 +171,7 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
     card('rain-note', 'SPORE STORM', 'VIOLET RAIN · WALL BREACHED!');
     card('hit-pop', '-48 CRIT', 'LIGHT BOMB · SPOREMOTHER CORE');
   } else {
+    addHearthEmbers(scene);
     const lamp = buildStructure(scene, 'great-lamp', new THREE.Vector3(-5, 0, -3));
     lamp.group.scale.setScalar(1.35);
     lights.push(lamp);
