@@ -121,10 +121,12 @@ let previous = performance.now();
 
 function update() {
   if (input.consumeKey('KeyP')) {
-    gameState.togglePause();
-    if (gameState.mode === 'paused') screens.showPause();
-    else screens.hide();
-    return;
+    if (gameState.mode === 'playing' || gameState.mode === 'paused') {
+      gameState.togglePause();
+      if (gameState.mode === 'paused') screens.showPause();
+      else screens.hide();
+      return;
+    }
   }
   if (!gameState.playing) return;
   if (combat.consumeHitStop()) {
