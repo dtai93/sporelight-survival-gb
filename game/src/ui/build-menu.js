@@ -19,9 +19,14 @@ export function createBuildMenu() {
   }
   return {
     toggle() { panel.hidden = !panel.hidden; },
+    open() { panel.hidden = false; },
     close() { panel.hidden = true; },
     isOpen() { return !panel.hidden; },
     recipe() { return RECIPES.find(item => item.id === selected); },
+    select(id) {
+      if (RECIPES.some(item => item.id === id)) selected = id;
+      panel.hidden = false;
+    },
     rotate() { rotation = (rotation + Math.PI / 4) % (Math.PI * 2); },
     angle() { return rotation; },
     render(inventory) {

@@ -16,7 +16,7 @@ export function createHud() {
     </header>
     <div id="worldTag" class="world-tag">IN LIGHT</div>
     <div class="objective plate">OBJECTIVE <b id="objective">Gather supplies · build a lantern</b></div>
-    <footer class="plate inventory"><b>INVENTORY</b><div id="slots"></div><small>WASD MOVE · SHIFT SPRINT · CLICK GATHER · B BUILD · E EAT · M MUTE</small></footer>
+    <footer class="plate inventory"><b>INVENTORY</b><div id="slots"></div><small>WASD MOVE · SHIFT SPRINT · CLICK GATHER · B BUILD · C CRAFT · H COOK · E EAT · M MUTE</small></footer>
     <div id="toast" class="toast"></div>`;
   document.body.append(root);
   const inventoryBar = createInventoryBar(root);

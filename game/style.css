@@ -135,3 +135,25 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .shot-build .gather-pop { left: 16px; }
 .shot-siege .rain-note { top: 305px; width: 330px; }
 .shot-siege .boss-bar { top: 238px; }
+.crafting-tree { position: fixed; z-index: 16; inset: 7% 5%; padding: 18px 22px; pointer-events: auto; color: #fff0d3; }
+.crafting-tree[hidden] { display: none; }
+.crafting-tree header { display: flex; align-items: center; gap: 18px; border-bottom: 2px solid #d5a35b; padding-bottom: 12px; }
+.crafting-tree header > b { color: #ffd17a; font-size: 24px; letter-spacing: 1px; }
+.crafting-tree header > span { flex: 1; color: #b7f0db; font-size: 16px; }
+.crafting-tree button { cursor: pointer; font-family: inherit; }
+.crafting-tree .tree-close { padding: 8px 12px; border: 2px solid #d5a35b; border-radius: 7px; background: #19242a; color: #fff0d3; font-weight: 900; }
+.tree-columns { display: grid; grid-template-columns: .8fr 1fr 1.8fr; gap: 30px; height: calc(100% - 115px); padding: 12px 0; }
+.tree-lane { position: relative; display: flex; flex-direction: column; gap: 8px; overflow: auto; }
+.tree-lane:not(:last-child)::after { content: "➜"; position: absolute; z-index: 1; right: -24px; top: 48%; color: #ffd17a; font-size: 28px; text-shadow: 0 0 10px #f0bf5a; }
+.tree-lane h3 { margin: 0 0 4px; color: #a9ed9c; font-size: 17px; letter-spacing: 2px; }
+.tree-node { display: flex; flex-direction: column; gap: 3px; min-height: 53px; padding: 8px 10px; border: 1px solid #836b53; border-radius: 8px; background: linear-gradient(145deg,#293b35ee,#172128f5); color: #a7b0a7; text-align: left; text-shadow: 0 1px 2px #151b20; }
+.tree-node b { color: #fff0d3; font-size: 17px; }
+.tree-node span,.tree-node small { color: #d3b58a; font-size: 13px; font-weight: 800; }
+.tree-node small { color: #e8aa9c; }
+.tree-node.resource { display: flex; flex-direction: row; align-items: center; justify-content: space-between; min-height: 38px; }
+.tree-node.resource b { font-size: 16px; }
+.tree-node.resource span { color: #ffd17a; font-size: 20px; }
+.tree-node.ready { border-color: #9cde89; box-shadow: inset 0 0 12px #9cde8933; }
+.tree-node.ready b { color: #caffb1; }
+.tree-node.locked { opacity: .8; }
+.crafting-tree footer { border-top: 1px solid #92714d; padding-top: 8px; color: #b7f0db; font-size: 14px; letter-spacing: .5px; }

@@ -37,6 +37,7 @@ import { createQuestLog } from '../systems/quest-log.js';
 import { createQuestPanel } from '../ui/quest-panel.js';
 import { createEventCaptions } from '../ui/event-captions.js';
 import { createLightBombs } from '../systems/light-bomb.js';
+import { createCraftingTree } from '../ui/crafting-tree.js';
 
 export function bootstrapGame() {
   const query = new URLSearchParams(location.search);
@@ -82,6 +83,7 @@ export function bootstrapGame() {
   const questPanel = createQuestPanel(questLog);
   const captions = createEventCaptions();
   const buildMenu = createBuildMenu();
+  const craftingTree = createCraftingTree(buildMenu, hud);
   const buildPreview = createBuildPreview(scene);
   const threatTags = createThreatTags(nodes);
   const tideRadar = createTideRadar(nodes);
@@ -163,7 +165,7 @@ export function bootstrapGame() {
   }
   return {
     shotName, scene, camera, renderer, wren, cameraRig, effects, combat, audio, input, hud,
-    bossBar, speechBubbles, dialogue, questLog, questPanel, captions, buildMenu, buildPreview,
+    bossBar, speechBubbles, dialogue, questLog, questPanel, captions, buildMenu, craftingTree, buildPreview,
     threatTags, tideRadar, inventory, stats, ledger, gameState, gathering, lightBombs,
     lights, walls, territory, screens, ledgerCard, choiceCard, sporeTide, weather,
     nodes, pell, sporemother, timeState, raining, cycle, buildStructure,

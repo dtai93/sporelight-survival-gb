@@ -9,7 +9,7 @@ import { LIGHT_BOMB_RECIPE } from '../systems/crafting-recipes.js';
 export function startGameLoop(context) {
   const {
     shotName, scene, camera, renderer, wren, cameraRig, effects, combat, audio, input, hud,
-    bossBar, speechBubbles, dialogue, questLog, questPanel, captions, buildMenu, buildPreview,
+    bossBar, speechBubbles, dialogue, questLog, questPanel, captions, buildMenu, craftingTree, buildPreview,
     threatTags, tideRadar, inventory, stats, ledger, gameState, gathering, lightBombs,
     lights, walls, territory, screens, ledgerCard, choiceCard, sporeTide, weather,
     nodes, pell, sporemother, timeState: initialTimeState, raining: initialRaining,
@@ -67,6 +67,7 @@ export function startGameLoop(context) {
     updateOldPell(pell, timeState, STEP, walls);
     gathering.update(STEP, nodes);
     if (input.consumeKey('KeyB')) buildMenu.toggle();
+    if (input.consumeKey('KeyC')) craftingTree.toggle(inventory);
     if (input.consumeKey('KeyJ')) questPanel.toggle();
     if (input.consumeKey('KeyT')) {
       if (inventory.spend(LIGHT_BOMB_RECIPE.cost)) {
@@ -150,13 +151,14 @@ export function startGameLoop(context) {
         audio.play('eat'); inventory.spend({ BERRIES: 1 }); stats.eat(24); hud.toast('+24 HUNGER');
       } else hud.toast('NO FOOD IN SATCHEL');
     }
-    if (input.consumeKey('KeyC')) {
+    if (input.consumeKey('KeyH')) {
       const hearth = lights.find(light => light.kind === 'hearth' && light.position.distanceTo(wren.position) < 3);
       if (hearth && inventory.spend({ BERRIES: 2 })) {
         inventory.add('STEW', 1); hud.toast('HEARTH COOKED · +1 STEW');
       } else hud.toast(hearth ? 'COOKING COST · 2 BERRIES' : 'STAND BESIDE A HEARTH TO COOK');
     }
     buildMenu.render(inventory);
+    craftingTree.render(inventory);
     effects.update(STEP);
     lightBombs.update(STEP);
     const safe = timeState.phase === 'DAY' || timeState.phase === 'DAWN' || territory.isLit(wren.position);
