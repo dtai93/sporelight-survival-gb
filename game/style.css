@@ -157,3 +157,9 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .tree-node.ready b { color: #caffb1; }
 .tree-node.locked { opacity: .8; }
 .crafting-tree footer { border-top: 1px solid #92714d; padding-top: 8px; color: #b7f0db; font-size: 14px; letter-spacing: .5px; }
+.minimap { position: fixed; z-index: 4; top: 174px; right: 22px; width: 194px; padding: 8px; text-align: center; color: #fff0d3; }
+.minimap > b { display: block; color: #ffd17a; font-size: 14px; letter-spacing: .8px; }
+.minimap canvas { display: block; width: 174px; height: 174px; margin: 3px auto 0; }
+.minimap small { display: block; color: #c6d6c6; font-size: 10px; white-space: nowrap; }
+.boss-bar { top: 166px; right: auto; left: 50%; transform: translateX(-50%); }
+.shot-siege .boss-bar { top: 238px; right: auto; left: 50%; transform: translateX(-50%); }

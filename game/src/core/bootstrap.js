@@ -38,6 +38,7 @@ import { createQuestPanel } from '../ui/quest-panel.js';
 import { createEventCaptions } from '../ui/event-captions.js';
 import { createLightBombs } from '../systems/light-bomb.js';
 import { createCraftingTree } from '../ui/crafting-tree.js';
+import { createMinimap } from '../ui/minimap.js';
 
 export function bootstrapGame() {
   const query = new URLSearchParams(location.search);
@@ -87,6 +88,7 @@ export function bootstrapGame() {
   const buildPreview = createBuildPreview(scene);
   const threatTags = createThreatTags(nodes);
   const tideRadar = createTideRadar(nodes);
+  const minimap = createMinimap(nodes);
   const inventory = createInventory();
   const stats = createSurvivalStats();
   const ledger = createNightLedger(seedValue);
@@ -166,7 +168,7 @@ export function bootstrapGame() {
   return {
     shotName, scene, camera, renderer, wren, cameraRig, effects, combat, audio, input, hud,
     bossBar, speechBubbles, dialogue, questLog, questPanel, captions, buildMenu, craftingTree, buildPreview,
-    threatTags, tideRadar, inventory, stats, ledger, gameState, gathering, lightBombs,
+    threatTags, tideRadar, minimap, inventory, stats, ledger, gameState, gathering, lightBombs,
     lights, walls, territory, screens, ledgerCard, choiceCard, sporeTide, weather,
     nodes, pell, sporemother, timeState, raining, cycle, buildStructure,
   };
