@@ -1,3 +1,4 @@
+// Synthesizes gameplay sound effects and the reactive tide drone.
 const SOUNDS = {
   chop: [180, 92, 0.12, 'triangle'],
   mine: [260, 120, 0.15, 'triangle'],

@@ -1,3 +1,4 @@
+// Displays the nightly report and five-night victory receipt.
 export function createLedgerCard(onContinue) {
   const card = document.createElement('section');
   card.className = 'runtime-ledger plate';

@@ -1,3 +1,4 @@
+// Advances hunger, health, light exposure, and glowcap choices.
 export function createSurvivalStats() {
   return {
     health: 100,

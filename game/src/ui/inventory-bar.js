@@ -1,3 +1,4 @@
+// Draws resource icons, counts, and the selected hotbar slot.
 const ITEMS = ['WOOD', 'STONE', 'BERRIES', 'GLOWCAP', 'RESIN', 'LANTERN', 'STEW', 'CHITIN'];
 const COLORS = ['#d68a5e', '#9bada0', '#e65d70', '#55e4d3', '#e8b34e', '#ffc86b', '#ef9d4c', '#9bd7a3'];
 

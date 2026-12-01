@@ -1,3 +1,4 @@
+// Builds Wren and applies responsive keyboard movement and dodging.
 import * as THREE from 'three';
 
 function part(parent, geometry, color, position, scale = [1, 1, 1]) {

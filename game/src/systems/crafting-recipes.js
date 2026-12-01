@@ -1,3 +1,4 @@
+// Defines structure recipes and their readable material costs.
 export const RECIPES = [
   { id: 'lantern', name: 'Lantern Post', cost: { WOOD: 3, GLOWCAP: 1 }, light: 6 },
   { id: 'hearth', name: 'Hearth', cost: { STONE: 5, WOOD: 4 }, light: 9 },

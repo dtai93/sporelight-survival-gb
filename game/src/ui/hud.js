@@ -1,3 +1,4 @@
+// Renders the survival readouts, objectives, weather, and toast messages.
 import { createInventoryBar } from './inventory-bar.js';
 
 export function createHud() {

@@ -1,3 +1,4 @@
+// Burns light fuel and tests whether positions are sheltered from spores.
 const DARK_PHASES = new Set(['DUSK', 'NIGHT']);
 
 export function createLightTerritory(lights) {

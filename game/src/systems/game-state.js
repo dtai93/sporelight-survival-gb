@@ -1,3 +1,4 @@
+// Tracks title, play, pause, failure, ledger, and victory transitions.
 export function createGameState(ledger) {
   let mode = 'title';
 

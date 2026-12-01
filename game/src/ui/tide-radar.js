@@ -1,3 +1,4 @@
+// Shows tide timing and directional markers for off-screen threats.
 import * as THREE from 'three';
 
 export function createTideRadar(nodes) {

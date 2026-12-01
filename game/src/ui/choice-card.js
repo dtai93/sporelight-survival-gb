@@ -1,3 +1,4 @@
+// Lets the player eat a glowcap or burn it for extra light.
 export function createChoiceCard(onChoose) {
   const card = document.createElement('section');
   card.id = 'glowcapChoice';

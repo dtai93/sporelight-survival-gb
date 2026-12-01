@@ -1,3 +1,4 @@
+// Animates the advancing fog front and lets light carve safe ground.
 import * as THREE from 'three';
 
 function makeMistTexture() {

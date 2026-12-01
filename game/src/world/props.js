@@ -1,3 +1,4 @@
+// Seeds harvestable props, ruins, and forest threats across the world.
 import * as THREE from 'three';
 import { createGlowSprite } from '../render/materials.js';
 

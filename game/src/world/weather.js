@@ -1,3 +1,4 @@
+// Animates cloud shadows, rain, fireflies, dawn rays, and wind.
 import * as THREE from 'three';
 
 export function createWeather(scene, random) {

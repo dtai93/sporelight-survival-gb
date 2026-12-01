@@ -1,3 +1,4 @@
+// Harvests nearby resources and animates the remaining world props.
 import * as THREE from 'three';
 
 const HITS = { WOOD: 3, STONE: 2, RESIN: 2, BERRIES: 1, GLOWCAP: 1 };

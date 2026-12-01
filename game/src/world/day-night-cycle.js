@@ -1,3 +1,4 @@
+// Advances daylight phases and blends the sky and lighting palette.
 import * as THREE from 'three';
 import { DAY_LENGTH } from '../core/config.js';
 

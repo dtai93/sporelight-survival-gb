@@ -1,3 +1,4 @@
+// Defines the shared low-poly world materials and colors.
 import * as THREE from 'three';
 
 let glowTexture;

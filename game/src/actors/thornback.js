@@ -1,3 +1,4 @@
+// Charges Wren and damages palisade segments in its path.
 export function updateThornback(node, player, stats, time, dt, walls = [], onWallBroken = () => {}) {
   const night = time.phase === 'DUSK' || time.phase === 'NIGHT';
   node.cooldown = Math.max(0, (node.cooldown || 0) - dt);

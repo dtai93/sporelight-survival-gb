@@ -1,3 +1,4 @@
+// Records each night's safety, supplies, and threat outcomes.
 import { seedCode } from './save-seed.js';
 
 export function createNightLedger(seed) {

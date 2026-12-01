@@ -1,3 +1,4 @@
+// Circles nearby lights and dims them while the swarm is active.
 export function updateMothwingSwarm(node, player, lights, time, dt) {
   const night = time.phase === 'DUSK' || time.phase === 'NIGHT';
   node.cooldown = Math.max(0, (node.cooldown || 0) - dt);

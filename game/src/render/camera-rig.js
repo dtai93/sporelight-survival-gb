@@ -1,3 +1,4 @@
+// Follows Wren and widens the view as danger approaches at dusk.
 import * as THREE from 'three';
 
 export function createCameraRig(camera) {

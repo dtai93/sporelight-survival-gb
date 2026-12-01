@@ -57,3 +57,11 @@ Phase 5 final review
 - Kept three labelled threat silhouettes distinct in the siege shot and uncovered IN LIGHT.
 - Moved the victory ledger below the threat lane while keeping it above the inventory bar.
 - All inspected frames retain the health, hunger, clock, inventory, gathering/building proof, and a threat.
+
+Phase 6 final review
+- Fixed the M-key mute control so it works independently of pause.
+- Added a one-line purpose header to each of the 37 source modules; all remain under 300 lines and reachable from the entry point.
+- Recaptured and inspected the four deterministic 1280x800 screenshots; each is below 256 KiB and Chrome reported no errors.
+- Confirmed the plain title page renders and the README includes Controls, How to survive, Features, and the required run instructions.
+- Ran main.ts twice into out/ and confirmed both dossier.json files had the same SHA-256; the output contains the game and all four screenshots.
+- Confirmed LICENSE, .gitignore, shots.json, and the protected owner metadata and dossier-builder source are intact.

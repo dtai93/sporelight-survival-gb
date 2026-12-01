@@ -1,3 +1,4 @@
+// Creates deterministic hit, pickup, and damage feedback.
 import * as THREE from 'three';
 
 const ITEM_GLYPHS = {

@@ -1,3 +1,4 @@
+// Presents structure choices, costs, and rotation controls.
 import { RECIPES, recipeCostText } from '../systems/crafting-recipes.js';
 
 export function createBuildMenu() {

@@ -1,3 +1,4 @@
+// Provides a small seeded random generator for repeatable worlds.
 export function createRandom(seed = 7) {
   let state = seed >>> 0;
   return () => {

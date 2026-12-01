@@ -1,3 +1,4 @@
+// Stages fixed-step showcase states using the same game objects as play.
 import * as THREE from 'three';
 import { placeLantern } from '../systems/building.js';
 

@@ -1,3 +1,4 @@
+// Boots the world, connects gameplay systems, and advances the fixed-step loop.
 import * as THREE from 'three';
 import { STEP } from './core/config.js';
 import { createRandom } from './core/random.js';
@@ -129,16 +130,14 @@ let accumulator = 0;
 let previous = performance.now();
 
 function update() {
-  if (input.consumeKey('KeyP')) {
-    if (gameState.mode === 'playing' || gameState.mode === 'paused') {
-      gameState.togglePause();
-      if (gameState.mode === 'paused') screens.showPause();
-      else screens.hide();
-      return;
-    }
-    if (input.consumeKey('KeyM')) {
-      hud.toast(audio.toggleMuted() ? 'AUDIO MUTED' : 'AUDIO RESTORED');
-    }
+  if (input.consumeKey('KeyP') && (gameState.mode === 'playing' || gameState.mode === 'paused')) {
+    gameState.togglePause();
+    if (gameState.mode === 'paused') screens.showPause();
+    else screens.hide();
+    return;
+  }
+  if (input.consumeKey('KeyM')) {
+    hud.toast(audio.toggleMuted() ? 'AUDIO MUTED' : 'AUDIO RESTORED');
   }
   if (!gameState.playing) return;
   if (combat.consumeHitStop()) {

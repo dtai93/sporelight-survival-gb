@@ -1,3 +1,4 @@
+// Updates each forest threat with its distinct movement behavior.
 import { updateMothwingSwarm } from './mothwing-swarm.js';
 import { updateThornback } from './thornback.js';
 import { updateSporewight } from './sporewight.js';

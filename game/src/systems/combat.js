@@ -1,3 +1,4 @@
+// Resolves melee strikes, creature damage, hit-stop, and combat feedback.
 import * as THREE from 'three';
 
 export function createCombatSystem(scene, camera, onHit = () => {}) {

@@ -1,3 +1,4 @@
+// Creates light structures, build previews, and placed defenses.
 import * as THREE from 'three';
 import { createGlowSprite } from '../render/materials.js';
 

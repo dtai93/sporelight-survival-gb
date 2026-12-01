@@ -1,3 +1,4 @@
+// Builds the title, pause, failure, and victory overlays.
 export function createScreens({ onStart, onDailySeed, onRetry, onResume }) {
   const overlay = document.createElement('div');
   overlay.className = 'screen-overlay';

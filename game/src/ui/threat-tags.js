@@ -1,3 +1,4 @@
+// Places readable name labels over visible creatures.
 import * as THREE from 'three';
 
 export function createThreatTags(nodes) {

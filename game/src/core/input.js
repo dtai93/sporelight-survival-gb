@@ -1,3 +1,4 @@
+// Collects keyboard, pointer, and wheel input for deterministic game updates.
 export function createInput(canvas) {
   const keys = new Set();
   const pressedKeys = new Set();

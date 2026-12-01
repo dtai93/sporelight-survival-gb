@@ -1,3 +1,4 @@
+// Reads, creates, and reloads reproducible world seeds.
 export function readSeed(search = location.search) {
   const parsed = Number.parseInt(new URLSearchParams(search).get('seed') ?? '7', 10);
   return Number.isFinite(parsed) ? Math.abs(parsed) : 7;

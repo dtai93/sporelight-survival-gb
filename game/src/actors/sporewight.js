@@ -1,3 +1,4 @@
+// Hunts exposed players and retreats from safe light territory.
 export function updateSporewight(node, player, lights, stats, time, dt) {
   const night = time.phase === 'DUSK' || time.phase === 'NIGHT';
   node.cooldown = Math.max(0, (node.cooldown || 0) - dt);

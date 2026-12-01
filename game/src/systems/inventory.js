@@ -1,3 +1,4 @@
+// Stores stack counts and selection state for Wren's eight-slot satchel.
 const ITEMS = ['WOOD', 'STONE', 'BERRIES', 'GLOWCAP', 'RESIN', 'LANTERN', 'STEW', 'CHITIN'];
 
 export function createInventory() {

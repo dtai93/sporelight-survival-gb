@@ -1,3 +1,4 @@
+// Builds the walkable Mycel Wood floor, paths, and creek.
 import * as THREE from 'three';
 
 export function createTerrain(scene) {
