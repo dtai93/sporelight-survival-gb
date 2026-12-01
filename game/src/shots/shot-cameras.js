@@ -2,8 +2,8 @@
 import * as THREE from 'three';
 
 const SHOTS = {
-  cover: { offset: [8, 6.5, 11], target: [1.5, 1.1, -1.5], fov: 47 },
-  build: { offset: [3.7, 4.1, 6.2], target: [0.2, 1.2, -0.5], fov: 43 },
+  cover: { offset: [8, 8, 18], target: [0, 1.3, 0], fov: 47 },
+  build: { offset: [3.7, 4.1, 6.2], target: [0, 1.2, 0], fov: 43 },
   siege: { offset: [4, 17, 15], target: [1, 0, -1], fov: 53 },
   ledger: { offset: [13, 12, 16], target: [0, 0, -1], fov: 48 },
 };

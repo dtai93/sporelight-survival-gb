@@ -13,20 +13,27 @@ function part(parent, geometry, color, position, scale = [1, 1, 1]) {
 export function createPlayer(scene) {
   const wren = new THREE.Group();
   const coat = part(wren, new THREE.ConeGeometry(0.72, 1.65, 7), '#e67838', [0, 0.95, 0]);
-  part(wren, new THREE.SphereGeometry(0.47, 8, 6), '#e8b888', [0, 1.95, 0]);
-  part(wren, new THREE.ConeGeometry(0.58, 0.85, 6), '#633e42', [0, 2.45, 0.02], [1.2, 0.8, 1.1]);
-  part(wren, new THREE.BoxGeometry(0.55, 0.58, 0.35), '#6f4939', [-0.62, 1.12, 0.1]);
+  part(wren, new THREE.SphereGeometry(0.4, 8, 6), '#e8b888', [0, 1.96, -0.06]);
+  part(wren, new THREE.ConeGeometry(0.6, 0.9, 6), '#633e42', [0, 2.42, 0.08], [1.2, 0.8, 1.1]);
+  part(wren, new THREE.TorusGeometry(0.42, 0.09, 5, 8), '#b75c39', [0, 2.18, -0.04]).rotation.x = Math.PI / 2;
+  part(wren, new THREE.BoxGeometry(0.55, 0.58, 0.38), '#6f4939', [-0.62, 1.12, 0.14]);
+  const strap = part(wren, new THREE.BoxGeometry(0.13, 1.15, 0.1), '#f1bb6b', [-0.34, 1.35, -0.3]);
+  strap.rotation.z = -0.35;
+  part(wren, new THREE.BoxGeometry(0.3, 0.12, 0.08), '#e6c27a', [0, 1.18, -0.67]);
   const leftArm = part(wren, new THREE.CylinderGeometry(0.12, 0.16, 0.92, 5), '#e67838', [-0.58, 1.18, 0]);
   leftArm.rotation.z = -0.35;
   const rightArm = part(wren, new THREE.CylinderGeometry(0.12, 0.16, 0.92, 5), '#e67838', [0.58, 1.18, 0]);
   rightArm.rotation.z = 0.35;
-  part(wren, new THREE.SphereGeometry(0.075, 6, 4), '#283440', [-0.19, 2, -0.42]);
-  part(wren, new THREE.SphereGeometry(0.075, 6, 4), '#283440', [0.19, 2, -0.42]);
+  part(wren, new THREE.SphereGeometry(0.07, 6, 4), '#27313c', [-0.16, 2, -0.43]);
+  part(wren, new THREE.SphereGeometry(0.07, 6, 4), '#27313c', [0.16, 2, -0.43]);
+  part(wren, new THREE.ConeGeometry(0.09, 0.24, 5), '#d78a64', [0, 1.91, -0.49], [1, 1, 0.8]).rotation.x = -Math.PI / 2;
+  part(wren, new THREE.CylinderGeometry(0.045, 0.06, 1.25, 5), '#76513d', [0.76, 1.05, -0.04]).rotation.z = -0.2;
+  part(wren, new THREE.BoxGeometry(0.36, 0.3, 0.12), '#c9d7c5', [0.78, 1.61, -0.05]).rotation.z = -0.2;
   const legs = [
     part(wren, new THREE.CylinderGeometry(0.12, 0.15, 0.58, 5), '#4a3c3a', [-0.24, 0.3, 0]),
     part(wren, new THREE.CylinderGeometry(0.12, 0.15, 0.58, 5), '#4a3c3a', [0.24, 0.3, 0]),
   ];
-  wren.scale.setScalar(1.25);
+  wren.scale.setScalar(1.4);
   scene.add(wren);
   wren.userData = { coat, legs, leftArm, rightArm, cooldown: 0, dash: 0, walk: 0 };
   return wren;

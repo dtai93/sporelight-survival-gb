@@ -120,7 +120,6 @@ if (shotName) {
   timeState = cycle.update(0);
   sporeTide.update(timeState, lights);
   raining = weather.update(timeState, 0);
-  cameraRig.update(wren, 1, timeState.phase);
 }
 const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const raycaster = new THREE.Raycaster();
