@@ -132,3 +132,12 @@ Repair: driver checks
 - Both runs produced the same `dossier.json` SHA-256: `205B9A2C3676FDCBAF6A57B400CE5E132BC98FF4DBE0CFA54C73E7F3C71EB5AB`.
 - Confirmed the output root contains only `dossier.json`, `game/`, and `screenshots/`.
 - Confirmed the bundle has exactly four JPEG screenshots, all below 256 KiB.
+
+V3 phase A
+- Raised the Great Lamp into a clear camp landmark and added a fuel-fading amber canopy with four architectural ribs at dusk and night.
+- Hid canopy geometry at dawn/day while preserving the existing light rings and safe-territory gameplay.
+- Added a permanent hanging supply rack and west palisade dressing to the live settlement.
+- Enlarged Old Pell in the cover, siege, and ledger scenes; staged him by the west wall with a repair callout during siege.
+- Refreshed and inspected all four deterministic 1280x800 JPEG scenes; each is below 256 KiB and Chrome reported no errors.
+- Confirmed all 54 source modules pass syntax checks and remain below 300 lines.
+- Rebuilt `out/` and verified the game entry, dossier, and exactly four screenshots.

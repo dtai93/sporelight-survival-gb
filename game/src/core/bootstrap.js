@@ -41,6 +41,7 @@ import { createCraftingTree } from '../ui/crafting-tree.js';
 import { createMinimap } from '../ui/minimap.js';
 import { createTideForecast } from '../ui/tide-forecast.js';
 import { createWeatherEvents } from '../world/weather-events.js';
+import { createSettlement } from '../world/settlement.js';
 
 export function bootstrapGame() {
   const query = new URLSearchParams(location.search);
@@ -71,6 +72,7 @@ export function bootstrapGame() {
   const weatherEvents = createWeatherEvents();
   createTerrain(scene);
   const nodes = createProps(scene, random);
+  const settlement = createSettlement(scene);
   const sporemother = nodes.find(node => node.kind === 'SPOREMOTHER');
   const pell = createOldPell(scene);
   const wren = createPlayer(scene);
@@ -177,6 +179,6 @@ export function bootstrapGame() {
     bossBar, speechBubbles, dialogue, questLog, questPanel, captions, buildMenu, craftingTree, buildPreview,
     threatTags, tideRadar, minimap, tideForecast, inventory, stats, ledger, gameState, gathering, lightBombs,
     lights, walls, territory, screens, ledgerCard, choiceCard, sporeTide, weather, weatherEvents,
-    nodes, pell, sporemother, timeState, raining, cycle, buildStructure,
+    nodes, pell, sporemother, timeState, raining, cycle, buildStructure, settlement,
   };
 }

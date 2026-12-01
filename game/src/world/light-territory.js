@@ -19,7 +19,13 @@ export function createLightTerritory(lights) {
       return light ? light.fuelSeconds : 0;
     },
     update(dt, phase, raining = false) {
-      if (!DARK_PHASES.has(phase)) return;
+      if (!DARK_PHASES.has(phase)) {
+        for (const light of lights) {
+          if (light.dome) light.dome.visible = false;
+          for (const rib of light.domeRibs ?? []) rib.visible = false;
+        }
+        return;
+      }
       const burnRate = raining ? 1.25 : 1;
       for (const light of lights) {
         if (!light.radius || light.fuelSeconds <= 0) continue;
@@ -31,6 +37,15 @@ export function createLightTerritory(lights) {
           light.ring.material.opacity = light.baseOpacity * strength;
           const scale = light.radius / light.baseRadius;
           light.ring.scale.set(scale, scale, scale);
+        }
+        if (light.dome) {
+          light.dome.visible = light.fuelSeconds > 0;
+          light.dome.material.opacity = 0.07 * strength;
+          light.dome.scale.set(light.radius / light.baseRadius, 0.62, light.radius / light.baseRadius);
+        }
+        for (const rib of light.domeRibs ?? []) {
+          rib.visible = light.fuelSeconds > 0;
+          rib.material.opacity = 0.44 * strength;
         }
       }
     },

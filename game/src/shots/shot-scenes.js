@@ -101,8 +101,9 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
     name === 'siege' ? 2 : name === 'ledger' ? 3 : 1);
   if (name === 'ledger') wren.scale.setScalar(1.7);
   wren.rotation.y = Math.PI;
-  const pellPosition = name === 'siege' ? [-8, 0, -2] : name === 'build' ? [-1, 0, -2] : name === 'cover' ? [-2.5, 0, -2] : [-4, 0, -1];
+  const pellPosition = name === 'siege' ? [-8, 0, -4.5] : name === 'build' ? [-1, 0, -2] : name === 'cover' ? [-2.5, 0, -2] : [-4, 0, -1];
   pell.position.set(...pellPosition);
+  pell.mesh.scale.setScalar(name === 'cover' ? 1.25 : name === 'siege' ? 1.4 : name === 'ledger' ? 1.2 : 1);
   pell.light.radius = name === 'cover' || name === 'siege' ? 2.2 : 0;
   pell.ring.visible = pell.light.radius > 0;
   const at = (kind, position, visible = true) => {
@@ -137,7 +138,7 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
   }
   if (name === 'cover') {
     placeLantern(scene, new THREE.Vector3(8, 0, 4));
-    const greatLamp = buildStructure(scene, 'great-lamp', new THREE.Vector3(-6, 0, -4));
+    const greatLamp = buildStructure(scene, 'great-lamp', new THREE.Vector3(-4.8, 0, -4));
     greatLamp.group.scale.setScalar(1.45);
     lights.push(greatLamp);
     addWall(scene, -1, -3);
@@ -164,6 +165,7 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
     const wight = nodes.find(node => node.kind === 'SPOREWIGHT');
     if (wight) addStrikePose(scene, wren, wight);
     addWall(scene, 3, -2);
+    addWall(scene, -8, -2);
     const greatLamp = buildStructure(scene, 'great-lamp', new THREE.Vector3(5, 0, -7));
     greatLamp.group.scale.setScalar(1.45);
     lights.push(greatLamp);
@@ -184,12 +186,15 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
     addHearthEmbers(scene);
     const lamp = buildStructure(scene, 'great-lamp', new THREE.Vector3(-5, 0, -3));
     lamp.group.scale.setScalar(1.55);
+    lamp.dome.visible = false;
+    for (const rib of lamp.domeRibs) rib.visible = false;
     lights.push(lamp);
     card('ledger-card', 'NIGHT LEDGER · VICTORY', '<strong>5 NIGHTS SURVIVED</strong><span>LIGHT HELD · 84%</span><span>GLOWCAPS EATEN 2 · BURNED 5</span><span>WALLS BROKEN 1 · CREATURES DRIVEN OFF 8</span><span>FOOD LEFT 3 · SEED SPL-7-N5</span><span class="night-strip">N1 ✓　N2 ✓　N3 ✓　N4 ✓　N5 ★</span>');
   }
   if (name === 'cover') speechBubbles.wren(wren, 'Back to the light — NOW!', 1.9);
   if (name === 'cover') speechBubbles.pell(pell, 'Hold the line, child!', 1.8);
   if (name === 'build') speechBubbles.pell(pell, 'Bring me 3 glowcaps · 1/3', 1.4);
+  if (name === 'siege') speechBubbles.pell(pell, 'West wall — I am on it!', 1.5);
   if (name === 'ledger') speechBubbles.pell(pell, 'The Great Lamp burns again.', 1.1);
   applyShotCamera(camera, wren, name);
   if (name === 'build') {

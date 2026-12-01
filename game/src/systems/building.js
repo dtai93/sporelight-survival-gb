@@ -62,35 +62,66 @@ export function buildStructure(scene, id, position, rotation = 0) {
     const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 2.1, 0.8, 8), stone);
     plinth.position.y = 0.4;
     group.add(plinth);
-    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.75, 4.8, 7), bronze);
-    pillar.position.y = 3;
+    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.75, 6.2, 7), bronze);
+    pillar.position.y = 3.7;
     pillar.castShadow = true;
     group.add(pillar);
-    for (let height = 4.25; height <= 5.2; height += 0.45) {
+    for (let height = 5.25; height <= 6.6; height += 0.45) {
       const brace = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.12, 5, 8), stone);
       brace.position.y = height;
       brace.rotation.x = Math.PI / 2;
       group.add(brace);
     }
     const crown = new THREE.Mesh(new THREE.OctahedronGeometry(0.92, 1), glow);
-    crown.position.y = 5.8;
+    crown.position.y = 7.35;
     crown.castShadow = true;
     group.add(crown);
     const halo = createGlowSprite('#ffd06e', 7, 0.8);
-    halo.position.y = 5.8;
+    halo.position.y = 7.35;
     group.add(halo);
+    const dome = new THREE.Mesh(
+      new THREE.SphereGeometry(14, 32, 14, 0, Math.PI * 2, 0, Math.PI / 2),
+      new THREE.MeshBasicMaterial({
+        color: '#ffc86b', transparent: true, opacity: 0.07,
+        side: THREE.DoubleSide, depthWrite: false,
+      }),
+    );
+    dome.scale.y = 0.62;
+    dome.position.y = 0.05;
+    dome.renderOrder = 2;
+    group.add(dome);
+    const ribMaterial = new THREE.MeshBasicMaterial({
+      color: '#ffb84d', transparent: true, opacity: 0.44, depthWrite: false,
+    });
+    const domeRibs = [];
+    for (let rib = 0; rib < 4; rib++) {
+      const angle = rib * Math.PI / 4;
+      const points = [];
+      for (let step = 0; step <= 16; step++) {
+        const arc = step / 16 * Math.PI / 2;
+        points.push(new THREE.Vector3(
+          Math.cos(angle) * Math.cos(arc) * 14,
+          0.05 + Math.sin(arc) * 14 * 0.62,
+          Math.sin(angle) * Math.cos(arc) * 14,
+        ));
+      }
+      const curve = new THREE.CatmullRomCurve3(points);
+      const ribArch = new THREE.Mesh(new THREE.TubeGeometry(curve, 32, 0.04, 4, false), ribMaterial);
+      group.add(ribArch);
+      domeRibs.push(ribArch);
+    }
     const ring = new THREE.Mesh(new THREE.TorusGeometry(14, 0.09, 6, 64),
       new THREE.MeshBasicMaterial({ color: '#ffd06e', transparent: true, opacity: 0.88 }));
     ring.rotation.x = -Math.PI / 2;
     ring.position.y = 0.05;
     group.add(ring);
     const light = new THREE.PointLight('#ffd06e', 90, 30, 1.4);
-    light.position.y = 5.5;
+    light.position.y = 7;
     group.add(light);
     group.position.copy(position);
     group.rotation.y = rotation;
     scene.add(group);
-    return { kind: 'great-lamp', position: group.position, radius: 14, baseRadius: 14, fuelSeconds: 300, baseIntensity: 90, baseOpacity: 0.88, ring, pointLight: light, group };
+    return { kind: 'great-lamp', position: group.position, radius: 14, baseRadius: 14, fuelSeconds: 300, baseIntensity: 90, baseOpacity: 0.88, ring, pointLight: light, dome, domeRibs, group };
   }
   const group = new THREE.Group();
   const wood = new THREE.MeshStandardMaterial({ color: '#87533c', flatShading: true });
