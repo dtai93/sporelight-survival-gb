@@ -26,6 +26,51 @@ export function createProps(scene, random) {
   for (const [x, z] of [[-3,4],[4,-3],[-7,-1],[9,4],[-11,8],[2,11],[13,5]]) {
     mesh(scene, new THREE.DodecahedronGeometry(0.8), '#7b8980', [x, 0.45, z], [1.4, 0.9, 1.15]);
   }
+  const grassGeometry = new THREE.ConeGeometry(0.13, 0.58, 4);
+  const grassMaterial = new THREE.MeshStandardMaterial({ color: '#78a36f', flatShading: true });
+  for (let i = 0; i < 54; i++) {
+    const x = (random() - 0.5) * 38;
+    const z = (random() - 0.5) * 34;
+    if (Math.hypot(x, z) < 5) continue;
+    const tuft = new THREE.Group();
+    for (let blade = 0; blade < 3; blade++) {
+      const leaf = new THREE.Mesh(grassGeometry, grassMaterial);
+      leaf.position.set((blade - 1) * 0.15, 0.28, (random() - 0.5) * 0.2);
+      leaf.rotation.z = (blade - 1) * 0.32;
+      tuft.add(leaf);
+    }
+    tuft.position.set(x, 0, z);
+    scene.add(tuft);
+  }
+  const smallStem = new THREE.CylinderGeometry(0.08, 0.11, 0.42, 5);
+  const smallCap = new THREE.IcosahedronGeometry(0.27, 0);
+  for (let i = 0; i < 17; i++) {
+    const x = (random() - 0.5) * 36;
+    const z = (random() - 0.5) * 32;
+    if (Math.hypot(x, z) < 5.5) continue;
+    const tint = i % 3 === 0 ? '#e37a60' : i % 3 === 1 ? '#dfc98b' : '#82c7a2';
+    mesh(scene, smallStem, '#e8d2a7', [x, 0.21, z]);
+    mesh(scene, smallCap, tint, [x, 0.49, z], [1.2, 0.72, 1.1]);
+  }
+  const fallenLog = new THREE.CylinderGeometry(0.25, 0.32, 2.8, 6);
+  for (const [x, z, angle] of [[-17,4,0.2],[17,-3,1.1],[-5,18,-0.6],[12,16,0.8],[-18,-14,0.4],[19,12,-0.3]]) {
+    const log = mesh(scene, fallenLog, '#8a5942', [x, 0.3, z], [1, 1, 1]);
+    log.rotation.z = Math.PI / 2;
+    log.rotation.y = angle;
+  }
+  const ruinStone = new THREE.MeshStandardMaterial({ color: '#8f9585', flatShading: true });
+  for (const [x, z] of [[-19,-5],[18,6],[-14,17],[16,-15],[-21,9],[9,20]]) {
+    const ruin = new THREE.Group();
+    const column = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.38, 2.2, 5), ruinStone);
+    column.position.y = 0.55;
+    column.rotation.z = 0.25;
+    const capstone = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.24, 0.72), ruinStone);
+    capstone.position.set(0, 1.65, 0);
+    ruin.add(column, capstone);
+    ruin.position.set(x, 0, z);
+    ruin.rotation.y = random() * Math.PI;
+    scene.add(ruin);
+  }
   const items = [
     ['WOOD',-2,2,'#d68a5e'],['WOOD',-8,-8,'#d68a5e'],['STONE',-4,-1,'#9bada0'],
     ['BERRIES',3,5,'#e65d70'],['GLOWCAP',-1,-5,'#55e4d3'],['RESIN',8,-3,'#e8b34e'],
