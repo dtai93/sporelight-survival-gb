@@ -5,6 +5,7 @@ export function createThreatTags(nodes) {
   const entries = nodes.filter(node => node.threat).map(node => {
     const tag = document.createElement('div');
     tag.className = `threat-tag ${node.kind.toLowerCase()}`;
+    if (node.kind === 'SPOREMOTHER') tag.style.transform = 'translate(-110%,-100%)';
     tag.textContent = node.kind;
     document.body.append(tag);
     return { node, tag, point: new THREE.Vector3() };

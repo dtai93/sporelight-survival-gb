@@ -71,6 +71,7 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .threat-tag { position: fixed; z-index: 5; transform: translate(-50%,-100%); padding: 3px 7px; border-radius: 6px; background: #271a29dd; border: 2px solid #f06b80; color: #ff9aa8; font: 800 13px "Trebuchet MS", Arial, sans-serif; letter-spacing: .4px; white-space: nowrap; text-shadow: 0 1px 2px #130e18; pointer-events: none; }
 .threat-tag.sporewight { border-color: #d188f2; color: #e3b2ff; }
 .threat-tag.mothwing { border-color: #f0df9e; color: #fff0b5; }
+.threat-tag.sporemother { border-color: #ff5968; color: #ff929c; background: #421927ed; font-size: 18px; }
 .dusk-decision { position: fixed; z-index: 12; top: 125px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 7px; padding: 6px 9px; pointer-events: auto; }
 .dusk-decision[hidden] { display: none; }
 .dusk-decision > b { color: #ffd17a; font-size: 15px; margin-right: 4px; white-space: nowrap; }
@@ -254,7 +255,6 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .shot-siege .minimap,.shot-siege .tide-forecast,.shot-siege .quest-tracker { display: none; }
 .shot-siege .boss-bar { top: 165px; }
 .shot-ledger .minimap,.shot-ledger .quest-tracker { display: none; }
-.shot-cover .threat-tag.sporemother,.shot-siege .threat-tag.sporemother { display: none !important; }
 .shot-ledger .threat-tag { display: none !important; }
 .shot-siege .speech-bubble.pell,.shot-siege .threat-tag.sporewight { display: none !important; }
 .shot-build .dusk-decision { top: auto; right: 22px; bottom: 160px; left: auto; transform: none; }

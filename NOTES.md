@@ -163,3 +163,11 @@ V3 phase C final review
 - Verified screenshot order, dimensions, and size caps; two main.ts runs produced identical dossier.json hashes.
 - Confirmed git diff checks pass and the protected owner metadata and dossier-builder source are unchanged.
 - Moved the noon dusk-choice plate clear of the clock and verified the repeated fixed-seed capture is byte-identical.
+
+V4 phase A
+- Rebuilt the Sporemother silhouette as a distinct trunk, broad cap-crown, hanging tendrils, glowing gills, and one front-facing core.
+- Reframed cover and siege renders to retain the giant scale while keeping the cap fully in view; the exposed-core and boss-bar telegraphs remain visible.
+- Restored the existing projected Sporemother name tag in both hero scenes and styled it red without adding HUD panels.
+- Updated only the README feature line for the Sporemother anatomy fix.
+- Recaptured all four deterministic 1280x800 JPEG scenes; each stayed below 256 KiB and Chrome reported no errors.
+- Headless Chrome exercised title start, B/C/J panel open-close, Light Bomb feedback, five ledger transitions to victory, defeat, and same-seed retry.

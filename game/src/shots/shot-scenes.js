@@ -114,8 +114,7 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
   const boss = nodes.find(node => node.kind === 'SPOREMOTHER');
   if (boss) {
     boss.position.set(name === 'siege' ? -4 : 3.8, 0, name === 'siege' ? -4.5 : -8);
-    if (name === 'cover') boss.mesh.scale.setScalar(2);
-    if (name === 'siege') boss.mesh.scale.setScalar(2);
+    if (name === 'cover' || name === 'siege') boss.mesh.scale.set(1.9, 1.5, 1.65);
     boss.health = name === 'siege' ? 298 : boss.maxHealth;
     boss.surgeTime = name === 'siege' ? 1 : 0;
     boss.coreExposed = name === 'siege';
