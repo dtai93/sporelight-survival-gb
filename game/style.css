@@ -124,3 +124,9 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .quest-full article > strong { color: #ffd17a; font-size: 17px; }
 .quest-full article.done i { border-color: #9cde89; color: #a9f29a; }
 .quest-full article.done b { color: #a9f29a; }
+.event-caption { position: fixed; z-index: 8; top: 27%; left: 50%; width: 96%; transform: translate(-50%,-12px) scale(.96); text-align: center; pointer-events: none; }
+.event-caption[hidden] { display: none; }
+.event-caption strong { display: block; color: #fff3bd; font: 1000 clamp(42px, 6vw, 78px)/1 "Trebuchet MS", Arial, sans-serif; letter-spacing: 1px; -webkit-text-stroke: 3px #311b34; paint-order: stroke fill; text-shadow: 0 5px 0 #29152a, 0 0 24px #ffb95cbb; }
+.event-caption span { display: inline-block; margin-top: 8px; padding: 5px 13px; border: 2px solid #f0c873; border-radius: 8px; background: #211a2be8; color: #fff1d2; font: 900 22px/1.1 "Trebuchet MS", Arial, sans-serif; text-shadow: 0 2px 3px #17121c; }
+.event-caption.caption-live { animation: caption-arrive .28s cubic-bezier(.2,1.4,.4,1) forwards; }
+@keyframes caption-arrive { to { transform: translate(-50%,0) scale(1); } }

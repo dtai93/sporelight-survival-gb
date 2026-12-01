@@ -36,6 +36,7 @@ import { createSpeechBubbles } from './ui/speech-bubbles.js';
 import { createDialogue } from './systems/dialogue.js';
 import { createQuestLog } from './systems/quest-log.js';
 import { createQuestPanel } from './ui/quest-panel.js';
+import { createEventCaptions } from './ui/event-captions.js';
 
 const query = new URLSearchParams(location.search);
 const shotName = query.get('shot');
@@ -80,6 +81,7 @@ const speechBubbles = createSpeechBubbles();
 const dialogue = createDialogue(speechBubbles, wren, pell);
 const questLog = createQuestLog();
 const questPanel = createQuestPanel(questLog);
+const captions = createEventCaptions();
 const buildMenu = createBuildMenu();
 const buildPreview = createBuildPreview(scene);
 const threatTags = createThreatTags(nodes);
@@ -132,6 +134,13 @@ let previousPhase = timeState.phase;
 if (shotName) {
   stageShot(shotName, { scene, camera, wren, inventory, stats, nodes, lights, pell, speechBubbles, buildMenu, buildPreview, choiceCard, questLog });
   questPanel.render();
+  const shotCaptions = {
+    cover: ['SPORE TIDE RISING!', 'The Sporemother wakes tonight'],
+    build: ['GATHER BY DAY', 'Every lamp begins with a forager'],
+    siege: ['THE SPOREMOTHER RISES!', 'Hold the light. Protect the camp.'],
+    ledger: ['5 NIGHTS SURVIVED!', 'The Great Lamp burns again'],
+  };
+  if (shotCaptions[shotName]) captions.show(...shotCaptions[shotName], Infinity);
   timeState = cycle.update(0);
   sporeTide.update(timeState, lights, sporemother?.surgeTime ?? 0);
   raining = weather.update(timeState, 0, shotName === 'siege' ? 'SPORE_STORM' : null);
@@ -162,9 +171,16 @@ function update() {
   elapsed += STEP;
   timeState = cycle.update(STEP);
   if (timeState.phase === 'DAWN' && previousPhase !== 'DAWN') audio.play('dawn');
-  if (timeState.phase === 'DUSK' && previousPhase !== 'DUSK') dialogue.trigger('dusk');
+  const enteringDusk = timeState.phase === 'DUSK' && previousPhase !== 'DUSK';
+  if (enteringDusk) {
+    dialogue.trigger('dusk');
+    captions.show('SPORE TIDE RISING!', 'Get back to the light!');
+  }
+  if (enteringDusk && (timeState.day === 3 || timeState.day === 5)) {
+    dialogue.trigger('boss');
+    captions.show('THE SPOREMOTHER RISES!', 'Protect the lantern line!');
+  }
   previousPhase = timeState.phase;
-  if ((timeState.day === 3 || timeState.day === 5) && timeState.phase === 'DUSK') dialogue.trigger('boss');
   const tideStrength = timeState.phase === 'DUSK'
     ? (timeState.seconds - 210) / 45
     : timeState.phase === 'NIGHT' ? 1
@@ -180,7 +196,10 @@ function update() {
   }
   const sprinting = movePlayer(wren, input, camera, STEP);
   cameraRig.update(wren, STEP, timeState.phase);
-  updateCreatures(nodes, wren, lights, stats, timeState, STEP, walls, () => ledger.recordWallBroken());
+  updateCreatures(nodes, wren, lights, stats, timeState, STEP, walls, () => {
+    ledger.recordWallBroken();
+    captions.show('WALL BREACHED!', 'The Thornback broke through!');
+  });
   updateOldPell(pell, timeState, STEP, walls);
   gathering.update(STEP, nodes);
   if (input.consumeKey('KeyB')) buildMenu.toggle();
@@ -265,6 +284,7 @@ function update() {
   stats.update(STEP, safe, sprinting, territory.nearestSeconds(wren.position));
   if (stats.health <= 30) dialogue.trigger('lowHealth');
   speechBubbles.update(STEP);
+  captions.update(STEP);
   const transition = gameState.update(STEP, timeState, safe, stats, inventory);
   if (sporemother?.health <= 0 && questLog.record('sporemother')) dialogue.trigger('quest');
   questPanel.render();
