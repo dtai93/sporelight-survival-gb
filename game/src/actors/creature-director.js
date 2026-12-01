@@ -1,25 +1,22 @@
-import * as THREE from 'three';
+import { updateMothwingSwarm } from './mothwing-swarm.js';
+import { updateThornback } from './thornback.js';
+import { updateSporewight } from './sporewight.js';
+
+const FIRST_NIGHT = { MOTHWING: 1, THORNBACK: 1, SPOREWIGHT: 2 };
 
 export function updateCreatures(nodes, player, lights, stats, time, dt) {
   const night = time.phase === 'DUSK' || time.phase === 'NIGHT';
   for (const node of nodes) {
-    if (!node.threat || !node.mesh.visible) continue;
-    node.cooldown = Math.max(0, (node.cooldown || 0) - dt);
+    if (!node.threat) continue;
+    const active = night && time.day >= FIRST_NIGHT[node.kind];
+    node.mesh.visible = active && (node.health ?? 24) > 0;
+    if (!node.mesh.visible) continue;
     if (node.kind === 'MOTHWING') {
-      node.position.y = 2.5 + Math.sin(time.seconds * 2.1) * 0.25;
-      continue;
-    }
-    if (!night) continue;
-    const offset = player.position.clone().sub(node.position);
-    const distance = offset.length();
-    if (node.kind === 'SPOREWIGHT' && lights.some(light => light.position.distanceTo(node.position) < light.radius)) continue;
-    if (distance > 1.7) {
-      offset.y = 0;
-      node.position.addScaledVector(offset.normalize(), (node.kind === 'THORNBACK' ? 2.3 : 1.2) * dt);
-      if (node.kind === 'THORNBACK') node.mesh.rotation.z = Math.sin(time.seconds * 12) * 0.08;
-    } else if (node.cooldown === 0) {
-      stats.damage(node.kind === 'THORNBACK' ? 12 : 7);
-      node.cooldown = node.kind === 'THORNBACK' ? 1.4 : 2;
+      updateMothwingSwarm(node, player, lights, time, dt);
+    } else if (node.kind === 'THORNBACK') {
+      updateThornback(node, player, stats, time, dt);
+    } else if (node.kind === 'SPOREWIGHT') {
+      updateSporewight(node, player, lights, stats, time, dt);
     }
   }
 }
