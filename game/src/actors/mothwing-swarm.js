@@ -19,6 +19,12 @@ export function updateMothwingSwarm(node, player, lights, time, dt) {
     node.position.z += dz / length * Math.min(length, speed * dt);
   }
   node.position.y = 2.3 + Math.sin(time.seconds * 4 + angle) * 0.35;
+  for (const [index, moth] of (node.mesh.userData.moths ?? []).entries()) {
+    const flap = Math.sin(time.seconds * 24 + index * 1.7) * 0.7;
+    moth.userData.wings[0].rotation.z = flap;
+    moth.userData.wings[1].rotation.z = -flap;
+    moth.rotation.y += dt * (index % 2 ? -0.5 : 0.5);
+  }
   if (night && targetLight && node.position.distanceTo(targetLight.position) < targetLight.radius && node.cooldown === 0) {
     targetLight.fuelSeconds = Math.max(0, targetLight.fuelSeconds - 5);
     node.cooldown = 2.2;

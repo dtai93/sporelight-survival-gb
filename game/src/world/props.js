@@ -88,8 +88,25 @@ export function createProps(scene, random) {
     nodes.push({ kind, amount: kind === 'WOOD' ? 3 : 1, mesh: node, position: new THREE.Vector3(x, 0, z) });
   }
   const beetle = new THREE.Group();
-  mesh(beetle, new THREE.SphereGeometry(0.9, 8, 6), '#b83c79', [0,0.65,0], [1.4,0.75,1.1], '#8f2456');
-  mesh(beetle, new THREE.ConeGeometry(0.4, 0.8, 5), '#ed6b99', [0,0.85,-0.75], [1.2,0.7,1]);
+  mesh(beetle, new THREE.SphereGeometry(0.72, 8, 6), '#75234e', [0,0.58,0.05], [1.25,0.55,1.35], '#8f2456');
+  mesh(beetle, new THREE.SphereGeometry(0.7, 8, 5), '#c53d7d', [0,0.9,0.18], [1.28,0.62,1.08], '#8f2456');
+  mesh(beetle, new THREE.SphereGeometry(0.52, 7, 5), '#e25491', [0,1.02,-0.55], [0.85,0.55,0.72], '#9b285b');
+  for (let segment = -1; segment <= 1; segment++) {
+    mesh(beetle, new THREE.BoxGeometry(0.08,0.5,0.84), '#f27ca9', [segment * 0.34,1.19,0.12], [1,1,1], '#9b285b');
+  }
+  for (const side of [-1, 1]) {
+    for (let leg = 0; leg < 3; leg++) {
+      const limb = mesh(beetle, new THREE.CylinderGeometry(0.09,0.13,0.78,5), '#702548',
+        [side * 0.82,0.36,0.52 - leg * 0.54]);
+      limb.rotation.z = side * -0.75;
+      limb.rotation.x = leg === 0 ? -0.35 : 0.35;
+    }
+    const horn = mesh(beetle, new THREE.ConeGeometry(0.16,0.72,5), '#f68aae',
+      [side * 0.34,1.35,-1.02]);
+    horn.rotation.x = -0.42;
+    mesh(beetle, new THREE.SphereGeometry(0.13,6,4), '#f8df63',
+      [side * 0.27,1.05,-0.98], [1,1,0.6], '#f3bd38');
+  }
   beetle.position.set(5, 0, -8);
   scene.add(beetle);
   const beetleRim = createGlowSprite('#ed6399', 3.2, 0.24);
@@ -97,17 +114,39 @@ export function createProps(scene, random) {
   scene.add(beetleRim);
   nodes.push({ kind: 'THORNBACK', amount: 0, mesh: beetle, position: beetle.position, threat: true });
   const ghost = new THREE.Group();
-  mesh(ghost, new THREE.ConeGeometry(0.75, 2.7, 6), '#7845a5', [0,1.45,0], [1,1,0.8], '#7d45bb');
-  mesh(ghost, new THREE.SphereGeometry(0.44, 7, 5), '#c18be3', [0,2.7,0], [1,0.8,0.8], '#a25bd4');
+  mesh(ghost, new THREE.CylinderGeometry(0.12,0.88,2.5,7), '#573478', [0,1.35,0], [1,1,0.72], '#48265f');
+  mesh(ghost, new THREE.ConeGeometry(0.7,0.68,6), '#704397', [0,2.4,0.03], [1,1,0.82], '#7d45bb');
+  mesh(ghost, new THREE.SphereGeometry(0.39,7,5), '#342748', [0,2.63,-0.1], [1,0.92,0.8], '#a25bd4');
+  for (const side of [-1,1]) {
+    const sleeve = mesh(ghost, new THREE.CylinderGeometry(0.12,0.2,1.45,5), '#69408a',
+      [side * 0.72,1.62,-0.08], [1,1,0.75], '#7d45bb');
+    sleeve.rotation.z = side * -0.48;
+    mesh(ghost, new THREE.SphereGeometry(0.08,5,4), '#8af6ed',
+      [side * 0.15,2.69,-0.4], [1,1,0.4], '#55e4d3');
+  }
+  for (let wisp = 0; wisp < 3; wisp++) {
+    const tail = mesh(ghost, new THREE.ConeGeometry(0.24,1.2,5), '#9664b6',
+      [(wisp - 1) * 0.45,0.35,0.28 + wisp * 0.08], [0.8,1,0.6], '#733c9e');
+    tail.rotation.z = (wisp - 1) * 0.3;
+  }
   ghost.position.set(-5, 0, -8);
   scene.add(ghost);
   nodes.push({ kind: 'SPOREWIGHT', amount: 0, mesh: ghost, position: ghost.position, threat: true });
   const swarm = new THREE.Group();
-  for (let i = 0; i < 7; i++) {
-    const wing = mesh(swarm, new THREE.IcosahedronGeometry(0.32, 0), '#f4e3a8', [
-      Math.cos(i * 0.9) * 0.9, 0.4 + (i % 3) * 0.25, Math.sin(i * 0.9) * 0.8,
-    ], [2.4,0.6,1.3], '#eadb9d');
-    wing.rotation.y = i * 0.9;
+  swarm.userData.moths = [];
+  for (let i = 0; i < 10; i++) {
+    const moth = new THREE.Group();
+    const angle = i * Math.PI * 2 / 10;
+    moth.position.set(Math.cos(angle) * 1.15, 0.4 + (i % 3) * 0.24, Math.sin(angle) * 0.85);
+    mesh(moth, new THREE.SphereGeometry(0.12,5,4), '#b98753', [0,0,0], [0.75,1,1.3]);
+    const leftWing = mesh(moth, new THREE.SphereGeometry(0.2,5,4), '#fff0bd', [-0.19,0.04,0],
+      [1.5,0.18,1], '#e8d69a');
+    const rightWing = mesh(moth, new THREE.SphereGeometry(0.2,5,4), '#f8dea0', [0.19,0.04,0],
+      [1.5,0.18,1], '#e8d69a');
+    moth.userData.wings = [leftWing, rightWing];
+    moth.rotation.y = -angle;
+    swarm.add(moth);
+    swarm.userData.moths.push(moth);
   }
   swarm.position.set(8, 2.6, -4);
   scene.add(swarm);
