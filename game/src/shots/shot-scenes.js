@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { placeLantern } from '../systems/building.js';
 import { applyShotCamera } from './shot-cameras.js';
 
-const TIMES = { cover: 2 * 360 + 250, build: 360 + 207, siege: 3 * 360 + 323, ledger: 4 * 360 + 342 };
+const TIMES = { cover: 2 * 360 + 250, build: 360 + 207, siege: 2 * 360 + 323, ledger: 4 * 360 + 342 };
 export function shotSeconds(name) { return TIMES[name] ?? 0; }
 
 function card(className, title, body) {
@@ -65,6 +65,12 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
     const node = nodes.find(item => item.kind === kind);
     if (node) { node.position.set(...position); node.mesh.visible = visible; }
   };
+  const boss = nodes.find(node => node.kind === 'SPOREMOTHER');
+  if (boss) {
+    boss.position.set(name === 'siege' ? 7 : 9, 0, name === 'siege' ? -1 : -6);
+    boss.health = name === 'siege' ? 298 : boss.maxHealth;
+    boss.mesh.visible = name === 'cover' || name === 'siege';
+  }
   at('THORNBACK', name === 'cover' ? [5, 0, -1] : name === 'siege' ? [5, 0, -3] : [2, 0, -2]);
   at('SPOREWIGHT', name === 'cover' ? [8, 0, -2] : name === 'siege' ? [-3, 0, 2] : [-2, 0, -2]);
   at('MOTHWING', name === 'siege' ? [4, 2, 4] : [3, 2, -3]);

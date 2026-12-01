@@ -30,6 +30,7 @@ import { createLedgerCard } from './ui/ledger-card.js';
 import { createTideRadar } from './ui/tide-radar.js';
 import { createEffects } from './render/effects.js';
 import { createSynth } from './audio/synth.js';
+import { createBossBar } from './ui/boss-bar.js';
 
 const query = new URLSearchParams(location.search);
 const shotName = query.get('shot');
@@ -59,6 +60,7 @@ const weather = createWeather(scene, random);
 
 createTerrain(scene);
 const nodes = createProps(scene, random);
+const sporemother = nodes.find(node => node.kind === 'SPOREMOTHER');
 
 const wren = createPlayer(scene);
 const cameraRig = createCameraRig(camera);
@@ -67,6 +69,7 @@ const combat = createCombatSystem(scene, camera, position => effects.hit(positio
 const audio = createSynth();
 const input = createInput(canvas);
 const hud = createHud();
+const bossBar = createBossBar();
 const buildMenu = createBuildMenu();
 const buildPreview = createBuildPreview(scene);
 const threatTags = createThreatTags(nodes);
@@ -118,7 +121,7 @@ let previousPhase = timeState.phase;
 if (shotName) {
   stageShot(shotName, { scene, camera, wren, inventory, stats, nodes, lights, buildMenu, buildPreview, choiceCard });
   timeState = cycle.update(0);
-  sporeTide.update(timeState, lights);
+  sporeTide.update(timeState, lights, sporemother?.surgeTime ?? 0);
   raining = weather.update(timeState, 0);
 }
 const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
@@ -153,7 +156,7 @@ function update() {
     : timeState.phase === 'NIGHT' ? 1
       : timeState.phase === 'DAWN' ? 1 - (timeState.seconds - 330) / 30 : 0;
   audio.setTide(timeState.phase === 'DUSK' || timeState.phase === 'NIGHT' || timeState.phase === 'DAWN', tideStrength);
-  sporeTide.update(timeState, lights);
+  sporeTide.update(timeState, lights, sporemother?.surgeTime ?? 0);
   raining = weather.update(timeState, STEP);
   territory.update(STEP, timeState.phase, raining);
   const wheelSteps = input.consumeWheel();
@@ -263,6 +266,7 @@ function frame(now) {
   renderer.render(scene, camera);
   threatTags.update(camera);
   tideRadar.update(camera, wren, timeState);
+  bossBar.render(sporemother);
   combat.render();
   const threat = nodes.find(node => node.threat);
   hud.render({

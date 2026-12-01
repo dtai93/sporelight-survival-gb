@@ -72,14 +72,15 @@ export function createSporeTide(scene) {
   scene.add(group);
 
   return {
-    update(time, lights = []) {
+    update(time, lights = [], surgeTime = 0) {
       const active = time.phase === 'DUSK' || time.phase === 'NIGHT';
       group.visible = active;
       if (!active) return;
       const duskProgress = time.phase === 'DUSK'
         ? THREE.MathUtils.clamp((time.seconds - 210) / 45, 0, 1)
         : 1;
-      const frontX = 15 - duskProgress * 24;
+      const surgePush = surgeTime > 0 ? (1.5 - surgeTime) * 4 : 0;
+      const frontX = 15 - duskProgress * 24 - surgePush;
       group.position.x = 0;
       for (let layer = 0; layer < curtains.length; layer++) {
         curtains[layer].position.x = frontX + (layer - 1.5) * 0.5;

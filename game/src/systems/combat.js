@@ -40,7 +40,8 @@ export function createCombatSystem(scene, camera, onHit = () => {}) {
       }
       if (!target) return null;
       hitStopFrames = 4;
-      target.health = (target.health ?? 24) - 12;
+      const damage = target.kind === 'SPOREMOTHER' ? 48 : 12;
+      target.health = (target.health ?? 24) - damage;
       const direction = target.position.clone().sub(player.position);
       direction.y = 0;
       if (direction.lengthSq()) target.position.addScaledVector(direction.normalize(), 1.2);
@@ -63,14 +64,14 @@ export function createCombatSystem(scene, camera, onHit = () => {}) {
       flash.position.y += 1.35;
       scene.add(flash);
       onHit(target.position);
-      showDamage(target.position, 12);
+      showDamage(target.position, damage);
       if (target.health <= 0) {
         target.mesh.visible = false;
         inventory.add('RESIN', 1);
         inventory.add('CHITIN', 1);
         return `${target.kind} DRIVEN OFF · +1 RESIN`;
       }
-      return `-12 ${target.kind}`;
+      return `-${damage} ${target.kind}`;
     },
     update(dt) {
       swingTime = Math.max(0, swingTime - dt);

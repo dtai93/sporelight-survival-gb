@@ -1,6 +1,7 @@
 // Seeds harvestable props, ruins, and forest threats across the world.
 import * as THREE from 'three';
 import { createGlowSprite } from '../render/materials.js';
+import { createSporemother } from '../actors/sporemother.js';
 
 function mesh(scene, geometry, color, position, scale = [1, 1, 1], emissive = '#000000') {
   const object = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({
@@ -154,5 +155,6 @@ export function createProps(scene, random) {
   mothRim.position.set(8, 2.6, -4);
   scene.add(mothRim);
   nodes.push({ kind: 'MOTHWING', amount: 0, mesh: swarm, position: swarm.position, threat: true });
+  nodes.push(createSporemother(scene));
   return nodes;
 }

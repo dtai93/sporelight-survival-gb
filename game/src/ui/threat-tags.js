@@ -17,7 +17,8 @@ export function createThreatTags(nodes) {
         point.project(camera);
         const x = (point.x * 0.5 + 0.5) * innerWidth;
         const y = (-point.y * 0.5 + 0.5) * innerHeight;
-        const visible = point.z < 1 && x > 30 && x < innerWidth - 30 && y > 115 && y < innerHeight - 100;
+        const visible = node.mesh.visible && point.z < 1
+          && x > 30 && x < innerWidth - 30 && y > 115 && y < innerHeight - 100;
         tag.style.display = visible ? 'block' : 'none';
         tag.style.left = `${x}px`;
         tag.style.top = `${y}px`;
