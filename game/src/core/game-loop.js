@@ -11,7 +11,7 @@ export function startGameLoop(context) {
     shotName, scene, camera, renderer, wren, cameraRig, effects, combat, audio, input, hud,
     bossBar, speechBubbles, dialogue, questLog, questPanel, captions, buildMenu, craftingTree, buildPreview,
     threatTags, tideRadar, minimap, tideForecast, inventory, stats, ledger, gameState, gathering, lightBombs,
-    lights, walls, territory, screens, ledgerCard, choiceCard, sporeTide, weather,
+    lights, walls, territory, screens, ledgerCard, choiceCard, sporeTide, weather, weatherEvents,
     nodes, pell, sporemother, timeState: initialTimeState, raining: initialRaining,
   } = context;
   const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
@@ -51,7 +51,8 @@ export function startGameLoop(context) {
         : timeState.phase === 'DAWN' ? 1 - (timeState.seconds - 330) / 30 : 0;
     audio.setTide(timeState.phase === 'DUSK' || timeState.phase === 'NIGHT' || timeState.phase === 'DAWN', tideStrength);
     sporeTide.update(timeState, lights, sporemother?.surgeTime ?? 0, STEP);
-    raining = weather.update(timeState, STEP);
+    const weatherEvent = weatherEvents.update(timeState);
+    raining = weather.update(timeState, STEP, weatherEvent);
     territory.update(STEP, timeState.phase, raining);
     const wheelSteps = input.consumeWheel();
     if (wheelSteps) inventory.cycle(wheelSteps);

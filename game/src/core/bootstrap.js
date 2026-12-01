@@ -40,6 +40,7 @@ import { createLightBombs } from '../systems/light-bomb.js';
 import { createCraftingTree } from '../ui/crafting-tree.js';
 import { createMinimap } from '../ui/minimap.js';
 import { createTideForecast } from '../ui/tide-forecast.js';
+import { createWeatherEvents } from '../world/weather-events.js';
 
 export function bootstrapGame() {
   const query = new URLSearchParams(location.search);
@@ -67,6 +68,7 @@ export function bootstrapGame() {
   const cycle = createDayNightCycle(scene, sun, shotSeconds(shotName), ambient);
   const sporeTide = createSporeTide(scene);
   const weather = createWeather(scene, random);
+  const weatherEvents = createWeatherEvents();
   createTerrain(scene);
   const nodes = createProps(scene, random);
   const sporemother = nodes.find(node => node.kind === 'SPOREMOTHER');
@@ -153,6 +155,7 @@ export function bootstrapGame() {
   });
   let timeState = { phase: 'DAY', day: 1, hour: 6, minute: 0 };
   let raining = false;
+  weatherEvents.update(timeState);
   if (shotName) {
     stageShot(shotName, { scene, camera, wren, inventory, stats, nodes, lights, pell, speechBubbles, buildMenu, buildPreview, choiceCard, questLog });
     questPanel.render();
@@ -165,13 +168,14 @@ export function bootstrapGame() {
     if (shotCaptions[shotName]) captions.show(...shotCaptions[shotName], Infinity);
     timeState = cycle.update(0);
     sporeTide.update(timeState, lights, sporemother?.surgeTime ?? 0);
-    raining = weather.update(timeState, 0, shotName === 'siege' ? 'SPORE_STORM' : null);
+    const event = weatherEvents.update(timeState, shotName === 'siege' ? 'SPORE_STORM' : null);
+    raining = weather.update(timeState, 0, event);
   }
   return {
     shotName, scene, camera, renderer, wren, cameraRig, effects, combat, audio, input, hud,
     bossBar, speechBubbles, dialogue, questLog, questPanel, captions, buildMenu, craftingTree, buildPreview,
     threatTags, tideRadar, minimap, tideForecast, inventory, stats, ledger, gameState, gathering, lightBombs,
-    lights, walls, territory, screens, ledgerCard, choiceCard, sporeTide, weather,
+    lights, walls, territory, screens, ledgerCard, choiceCard, sporeTide, weather, weatherEvents,
     nodes, pell, sporemother, timeState, raining, cycle, buildStructure,
   };
 }

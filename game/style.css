@@ -173,3 +173,11 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .forecast-list article.tonight { border-color: #efbf63; background: #553d2499; box-shadow: inset 0 0 10px #f4c65e33; }
 .forecast-list article.tonight span { color: #ffe09a; }
 .forecast-list article.passed { opacity: .46; }
+.clock #weatherLabel { display: none; }
+.weather-event { position: fixed; z-index: 4; top: 126px; right: 22px; width: 194px; padding: 6px 8px; text-align: center; color: #fff0d3; }
+.weather-event b { display: block; color: #a9f29a; font-size: 15px; letter-spacing: 1px; }
+.weather-event span { display: block; color: #d3dec9; font-size: 11px; }
+.weather-event.rain b { color: #a9def1; }
+.weather-event.spore-storm { border-color: #e58bfa; box-shadow: 0 0 18px #9d51cd99, inset 0 0 14px #9d51cd55; animation: storm-pulse 1.2s ease-in-out infinite alternate; }
+.weather-event.spore-storm b { color: #f0b5ff; text-shadow: 0 0 8px #c34dff; }
+@keyframes storm-pulse { to { box-shadow: 0 0 24px #c151efbb, inset 0 0 20px #9d51cd88; } }
