@@ -11,7 +11,7 @@ export function createHud() {
         <small>WREN · FORAGER</small>
       </section>
       <section class="plate clock"><div class="tide-compass"><i class="radar-needle">▲</i></div><b id="dayPhase">DAY 1 · MORNING</b><span id="clock">06:00</span><small id="tideClock">SPORE TIDE IN 03:30</small><small id="lightClock">NEAREST LIGHT --</small><small id="weatherLabel">WIND ↗ · CLEAR SKIES</small></section>
-      <section class="plate threat"><b>FOREST WATCH</b><span id="threatLabel">THORNBACK · 12 m</span><small>CLICK TO GATHER · SPACE DODGE</small></section>
+      <section class="plate threat"><b>FOREST WATCH</b><span id="threatLabel">THORNBACK · 12 m</span><small class="threat-roster"><i>✦ MOTH</i> · <strong>◈ THORN</strong> · <em>✧ WIGHT</em></small></section>
     </header>
     <div id="worldTag" class="world-tag">IN LIGHT</div>
     <div class="objective plate">OBJECTIVE <b id="objective">Gather supplies · build a lantern</b></div>

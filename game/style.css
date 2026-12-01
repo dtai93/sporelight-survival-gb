@@ -2,7 +2,7 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
 canvas { display: block; width: 100%; height: 100%; }
 #hud { position: fixed; z-index: 4; inset: 0; pointer-events: none; color: #fff1d2; font-family: "Trebuchet MS", Arial, sans-serif; font-weight: 800; text-shadow: 0 2px 3px #211d24; }
 body.critical::after { content: ""; position: fixed; z-index: 2; inset: 0; pointer-events: none; box-shadow: inset 0 0 125px 28px #d8323d66; }
-.plate { background: linear-gradient(145deg, #253238ed, #171f25ed); border: 2px solid #d5a35b; border-radius: 12px; box-shadow: 0 4px 14px #13212888, inset 0 0 0 2px #607b5155; }
+.plate { background: radial-gradient(ellipse at 18% 0%, #47524955, transparent 52%), linear-gradient(145deg, #302e2bed, #171f25f2); border: 2px solid #d5a35b; border-radius: 12px; box-shadow: 0 4px 14px #13212888, inset 0 0 0 2px #607b5155, inset 0 0 16px #a67d3c18; }
 .topbar { display: flex; justify-content: space-between; align-items: flex-start; padding: 18px 22px; gap: 14px; }
 .status { width: 280px; padding: 10px 14px; }
 .brand { display: block; color: #ffd17a; font-size: 22px; letter-spacing: 3px; margin-bottom: 5px; }
@@ -17,6 +17,8 @@ body.critical::after { content: ""; position: fixed; z-index: 2; inset: 0; point
 .clock #weatherLabel { position: fixed; top: 124px; right: 22px; z-index: 4; padding: 6px 9px; border: 1px solid #9aab8c; border-radius: 7px; background: #19252bdf; color: #b6efda; font-size: 13px; letter-spacing: .5px; }
 .threat { min-width: 220px; padding: 11px 13px; text-align: right; }
 .threat b { color: #ff8090; font-size: 18px; }.threat span { display: block; font-size: 22px; }
+.threat-roster { font-size: 12px !important; letter-spacing: .2px !important; white-space: nowrap; }
+.threat-roster i { color: #fff0b5; font-style: normal; }.threat-roster strong { color: #ff9aa8; }.threat-roster em { color: #e3b2ff; font-style: normal; }
 .world-tag { position: absolute; left: 50%; top: 54%; transform: translate(-50%,-50%); padding: 8px 14px; border-radius: 18px; font-size: 15px; background: #461e62dd; border: 2px solid #e08bff; }
 .world-tag.safe { background: #244b39dd; border-color: #9cde89; }
 .objective { position: absolute; left: 22px; bottom: 142px; padding: 9px 13px; font-size: 16px; color: #ffd17a; }
@@ -70,9 +72,12 @@ body.critical::after { content: ""; position: fixed; z-index: 2; inset: 0; point
 .screen-overlay[hidden] { display: none; }
 .screen-panel { width: min(520px, calc(100vw - 48px)); padding: 26px 30px; text-align: center; }
 .screen-panel h1 { margin: 0 0 18px; color: #ffd17a; font-size: 34px; letter-spacing: 3px; }
+.title-screen .screen-panel { border-width: 3px; box-shadow: 0 12px 40px #0c111bcc, inset 0 0 0 3px #71836355, inset 0 0 35px #d1984e18; }
+.title-screen .screen-panel h1 { color: #ffe09a; font-size: 48px; letter-spacing: 6px; text-shadow: 0 0 18px #ee9d5a88; }
+.title-screen .screen-panel p:first-of-type { color: #b7f0db; font-size: 22px; font-weight: 900; letter-spacing: 2px; }
 .screen-panel p { margin: 12px 0; color: #f2e7ca; font-size: 18px; line-height: 1.35; }
 .screen-actions { display: flex; justify-content: center; gap: 12px; margin-top: 22px; }
-.screen-actions button, .runtime-ledger button { border: 2px solid #d5a35b; border-radius: 8px; padding: 11px 15px; background: #243239; color: #fff0d3; font: 900 17px "Trebuchet MS", Arial, sans-serif; cursor: pointer; }
+.screen-actions button, .runtime-ledger button { border: 2px solid #d5a35b; border-radius: 8px; padding: 11px 15px; background: linear-gradient(145deg, #405149, #243239); color: #fff0d3; font: 900 17px "Trebuchet MS", Arial, sans-serif; cursor: pointer; }
 .screen-actions button:hover, .runtime-ledger button:hover { background: #405447; }
 .failure-screen .screen-panel h1 { color: #ff8290; }
 .victory-screen .screen-panel h1 { color: #a9f29a; }
