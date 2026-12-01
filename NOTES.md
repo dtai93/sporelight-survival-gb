@@ -31,3 +31,29 @@ Phase 3 threats and progression
 - Added fixed-step pickup flights into inventory slots, hit sparks, and a defeat fade while retaining existing hit-stop and damage pops.
 - Added gesture-unlocked WebAudio action tones, a tide drone, dawn chime, and M-key mute control.
 - Recaptured all four deterministic 1280x800 shots; Chrome reported no console errors and image sizes remain under 256 KiB.
+
+Phase 5 screenshot round 1
+- Cover: strong dusk split and readable HUD; Wren and threat silhouettes could own more foreground space.
+- Build: all proof points are visible, but choice and build panels crowd the action area.
+- Siege: clear night/rain mood, but the three threats overlap near Wren and weaken the hit moment.
+- Ledger: excellent receipt readability; its right-side card hides part of the Thornback label.
+
+Phase 5 screenshot round 2
+- Cover: strong focal hierarchy and the dusk radar remains crisp at thumbnail scale.
+- Build: all required proof is visible, though the UI density is the unavoidable trade-off for this feature showcase.
+- Siege: threat silhouettes now read separately; the hit card still covers the IN LIGHT status.
+- Ledger: the lowered victory card frees the Thornback label and stays clear of the hotbar.
+
+Phase 5 screenshot round 3
+- Cover: strongest single-frame proof, with dusk, resources, light territory, and threats all labelled.
+- Build: the harvest pop, active lantern ghost, costs, and both glowcap choices remain individually legible.
+- Siege: light status and damage callout now have separate space; creature silhouettes remain distinct.
+- Ledger: victory stats read clearly at full size and the threat label remains unobstructed.
+
+Phase 5 final review
+- Recaptured and inspected all four final 1280x800 JPEG renders after the layout changes.
+- Added Wren's harvest swing and impact flash to the build shot, matching the game's hit feedback.
+- Froze the low-health vignette only in shot mode after hash checks exposed timing-dependent pixels.
+- Kept three labelled threat silhouettes distinct in the siege shot and uncovered IN LIGHT.
+- Moved the victory ledger below the threat lane while keeping it above the inventory bar.
+- All inspected frames retain the health, hunger, clock, inventory, gathering/building proof, and a threat.

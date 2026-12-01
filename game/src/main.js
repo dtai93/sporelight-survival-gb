@@ -93,6 +93,7 @@ screens = createScreens({
   onResume: () => { gameState.togglePause(); screens.hide(); },
 });
 if (!shotName) screens.showTitle(seedValue);
+else document.body.classList.add('shot-frozen');
 const choiceCard = createChoiceCard(choice => {
   audio.play(choice === 'eat' ? 'eat' : 'light');
   if (!inventory.spend({ GLOWCAP: 1 })) { hud.toast('GLOWCAP NO LONGER IN SATCHEL'); return; }

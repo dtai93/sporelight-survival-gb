@@ -63,9 +63,9 @@ export function stageShot(name, { scene, wren, inventory, stats, nodes, lights, 
     const node = nodes.find(item => item.kind === kind);
     if (node) { node.position.set(...position); node.mesh.visible = visible; }
   };
-  at('THORNBACK', name === 'cover' ? [5, 0, -1] : [2, 0, -2]);
-  at('SPOREWIGHT', name === 'cover' ? [8, 0, -2] : name === 'siege' ? [-2, 0, 0] : [-2, 0, -2]);
-  at('MOTHWING', name === 'siege' ? [4, 2, 0] : [3, 2, -3]);
+  at('THORNBACK', name === 'cover' ? [5, 0, -1] : name === 'siege' ? [5, 0, -3] : [2, 0, -2]);
+  at('SPOREWIGHT', name === 'cover' ? [8, 0, -2] : name === 'siege' ? [-3, 0, 2] : [-2, 0, -2]);
+  at('MOTHWING', name === 'siege' ? [4, 2, 4] : [3, 2, -3]);
   if (name === 'cover') {
     placeLantern(scene, new THREE.Vector3(8, 0, 4));
     addWall(scene, -1, -3);
@@ -74,7 +74,10 @@ export function stageShot(name, { scene, wren, inventory, stats, nodes, lights, 
   } else if (name === 'build') {
     at('WOOD', [-2, 0, 1], true);
     const wood = nodes.find(node => node.kind === 'WOOD');
-    if (wood) wood.hitsTaken = 2;
+    if (wood) {
+      wood.hitsTaken = 2;
+      addStrikePose(scene, wren, wood);
+    }
     addChopChips(scene, new THREE.Vector3(-1.7, 0, 1));
     card('gather-pop', '+3 WOOD', 'CHOP · PICKUP INTO SATCHEL');
     buildMenu.toggle();
@@ -85,7 +88,7 @@ export function stageShot(name, { scene, wren, inventory, stats, nodes, lights, 
     stats.health = 28;
     const wight = nodes.find(node => node.kind === 'SPOREWIGHT');
     if (wight) addStrikePose(scene, wren, wight);
-    addWall(scene, 1, -1);
+    addWall(scene, 3, -2);
     card('rain-note', 'RAIN: LANTERNS -25%', 'THORNBACK CHARGE - WALL DAMAGED');
     card('hit-pop', '-12', 'SPOREWIGHT · HIT');
   } else {
