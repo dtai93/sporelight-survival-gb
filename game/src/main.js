@@ -116,7 +116,7 @@ let timeState = { phase: 'DAY', day: 1, hour: 6, minute: 0 };
 let raining = false;
 let previousPhase = timeState.phase;
 if (shotName) {
-  stageShot(shotName, { scene, wren, inventory, stats, nodes, lights, buildMenu, buildPreview, choiceCard });
+  stageShot(shotName, { scene, camera, wren, inventory, stats, nodes, lights, buildMenu, buildPreview, choiceCard });
   timeState = cycle.update(0);
   sporeTide.update(timeState, lights);
   raining = weather.update(timeState, 0);

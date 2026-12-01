@@ -1,6 +1,7 @@
 // Stages fixed-step showcase states using the same game objects as play.
 import * as THREE from 'three';
 import { placeLantern } from '../systems/building.js';
+import { applyShotCamera } from './shot-cameras.js';
 
 const TIMES = { cover: 2 * 360 + 250, build: 360 + 207, siege: 3 * 360 + 323, ledger: 4 * 360 + 342 };
 export function shotSeconds(name) { return TIMES[name] ?? 0; }
@@ -52,7 +53,7 @@ function addWall(scene, x, z) {
   }
 }
 
-export function stageShot(name, { scene, wren, inventory, stats, nodes, lights, buildMenu, buildPreview, choiceCard }) {
+export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, lights, buildMenu, buildPreview, choiceCard }) {
   if (!TIMES[name]) return;
   stats.health = name === 'siege' ? 28 : name === 'cover' ? 64 : 82;
   stats.hunger = name === 'cover' ? 41 : 68;
@@ -95,4 +96,5 @@ export function stageShot(name, { scene, wren, inventory, stats, nodes, lights, 
   } else {
     card('ledger-card', 'NIGHT LEDGER · VICTORY', '<strong>5 NIGHTS SURVIVED</strong><span>LIGHT HELD · 84%</span><span>GLOWCAPS EATEN 2 · BURNED 5</span><span>WALLS BROKEN 1 · CREATURES DRIVEN OFF 8</span><span>FOOD LEFT 3 · SEED SPL-7-N5</span><span class="night-strip">N1 ✓　N2 ✓　N3 ✓　N4 ✓　N5 ★</span>');
   }
+  applyShotCamera(camera, wren, name);
 }
