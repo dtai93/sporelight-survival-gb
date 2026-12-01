@@ -74,4 +74,5 @@ V2 phase A
 - Boss encounters activate on nights 3 and 5; surges push the tide inward and damage unsheltered players.
 - Added Old Pell with a mossy hood, lantern staff, green light territory, idle motion, and night wall repairs.
 - Added projected speech bubbles for the staged cover, gathering quest, and victory moments.
+- Refined the build camera and made the night-three Spore Storm visible in both rain particles and the weather HUD.
 - Recaptured and inspected four 1280x800 screenshots; all remain below 256 KiB with no browser console errors.

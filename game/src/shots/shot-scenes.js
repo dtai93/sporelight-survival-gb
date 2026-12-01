@@ -73,6 +73,7 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
   if (boss) {
     boss.position.set(name === 'siege' ? 7 : 9, 0, name === 'siege' ? -1 : -6);
     boss.health = name === 'siege' ? 298 : boss.maxHealth;
+    boss.surgeTime = name === 'siege' ? 1 : 0;
     boss.mesh.visible = name === 'cover' || name === 'siege';
   }
   at('THORNBACK', name === 'cover' ? [5, 0, -1] : name === 'siege' ? [5, 0, -3] : [2, 0, -2]);
@@ -101,7 +102,7 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
     const wight = nodes.find(node => node.kind === 'SPOREWIGHT');
     if (wight) addStrikePose(scene, wren, wight);
     addWall(scene, 3, -2);
-    card('rain-note', 'RAIN: LANTERNS -25%', 'THORNBACK CHARGE - WALL DAMAGED');
+    card('rain-note', 'SPORE STORM', 'VIOLET RAIN · WALL BREACHED!');
     card('hit-pop', '-12', 'SPOREWIGHT · HIT');
   } else {
     card('ledger-card', 'NIGHT LEDGER · VICTORY', '<strong>5 NIGHTS SURVIVED</strong><span>LIGHT HELD · 84%</span><span>GLOWCAPS EATEN 2 · BURNED 5</span><span>WALLS BROKEN 1 · CREATURES DRIVEN OFF 8</span><span>FOOD LEFT 3 · SEED SPL-7-N5</span><span class="night-strip">N1 ✓　N2 ✓　N3 ✓　N4 ✓　N5 ★</span>');

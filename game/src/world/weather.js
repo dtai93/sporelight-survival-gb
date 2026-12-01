@@ -103,10 +103,12 @@ export function createWeather(scene, random) {
 
   let splashClock = 0;
   return {
-    update(time, dt) {
-      const raining = time.phase === 'NIGHT' && time.day % 2 === 0;
+    update(time, dt, event = null) {
+      const sporeStorm = event === 'SPORE_STORM';
+      const raining = sporeStorm || event === 'RAIN' || (event === null && time.phase === 'NIGHT' && time.day % 2 === 0);
       const dusk = time.phase === 'DUSK';
       const dawn = time.phase === 'DAWN';
+      rainMaterial.color.set(sporeStorm ? '#d99af5' : '#c4e7f2');
       rain.visible = raining;
       for (let i = 0; i < clouds.length; i++) {
         const cloud = clouds[i];

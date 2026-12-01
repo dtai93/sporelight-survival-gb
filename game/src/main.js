@@ -127,7 +127,7 @@ if (shotName) {
   stageShot(shotName, { scene, camera, wren, inventory, stats, nodes, lights, pell, speechBubbles, buildMenu, buildPreview, choiceCard });
   timeState = cycle.update(0);
   sporeTide.update(timeState, lights, sporemother?.surgeTime ?? 0);
-  raining = weather.update(timeState, 0);
+  raining = weather.update(timeState, 0, shotName === 'siege' ? 'SPORE_STORM' : null);
 }
 const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const raycaster = new THREE.Raycaster();
