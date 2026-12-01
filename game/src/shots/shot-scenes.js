@@ -20,6 +20,25 @@ function addChopChips(scene, position) {
   }
 }
 
+function addStrikePose(scene, wren, target) {
+  wren.userData.rightArm.rotation.x = -0.8;
+  wren.userData.rightArm.rotation.z = -0.9;
+  const tool = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.055, 0.075, 1.15, 5),
+    new THREE.MeshStandardMaterial({ color: '#76513d', flatShading: true }),
+  );
+  tool.position.set(0.92, 1.45, -0.08);
+  tool.rotation.set(0.7, 0, -0.65);
+  wren.add(tool);
+  const flash = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.48, 0),
+    new THREE.MeshBasicMaterial({ color: '#fff5dd', transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false }),
+  );
+  flash.position.copy(wren.position).lerp(target.position, 0.52);
+  flash.position.y = 1.45;
+  scene.add(flash);
+}
+
 function addWall(scene, x, z) {
   for (let i = -1; i <= 1; i++) {
     const log = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 1.7, 6),
@@ -44,8 +63,8 @@ export function stageShot(name, { scene, wren, inventory, stats, nodes, lights, 
     if (node) { node.position.set(...position); node.mesh.visible = visible; }
   };
   at('THORNBACK', name === 'cover' ? [5, 0, -1] : [2, 0, -2]);
-  at('SPOREWIGHT', name === 'cover' ? [8, 0, -2] : [-2, 0, -2]);
-  at('MOTHWING', [3, 2, -3]);
+  at('SPOREWIGHT', name === 'cover' ? [8, 0, -2] : name === 'siege' ? [-2, 0, 0] : [-2, 0, -2]);
+  at('MOTHWING', name === 'siege' ? [4, 2, 0] : [3, 2, -3]);
   if (name === 'cover') {
     card('cover-note', 'SPORE TIDE IN 0:18', 'Light is the last safe ground.');
   } else if (name === 'build') {
@@ -60,8 +79,11 @@ export function stageShot(name, { scene, wren, inventory, stats, nodes, lights, 
     choiceCard.show(true);
   } else if (name === 'siege') {
     stats.health = 28;
+    const wight = nodes.find(node => node.kind === 'SPOREWIGHT');
+    if (wight) addStrikePose(scene, wren, wight);
     addWall(scene, 1, -1);
     card('rain-note', 'RAIN: LANTERNS -25%', 'THORNBACK CHARGE - WALL DAMAGED');
+    card('hit-pop', '-12', 'SPOREWIGHT · HIT');
   } else {
     card('ledger-card', 'NIGHT LEDGER · VICTORY', '<strong>5 NIGHTS SURVIVED</strong><span>LIGHT HELD · 84%</span><span>GLOWCAPS EATEN 2 · BURNED 5</span><span>WALLS BROKEN 1 · CREATURES DRIVEN OFF 8</span><span>FOOD LEFT 3 · SEED SPL-7-N5</span><span class="night-strip">N1 ✓　N2 ✓　N3 ✓　N4 ✓　N5 ★</span>');
   }

@@ -29,7 +29,13 @@ export function createHud() {
       get('hungerBar').style.width = `${Math.max(0, state.hunger)}%`;
       get('dayPhase').textContent = `DAY ${state.day} · ${state.phase}`;
       get('clock').textContent = `${String(state.hour).padStart(2, '0')}:${String(state.minute).padStart(2, '0')}`;
-      get('tideClock').textContent = state.phase === 'DAY' ? 'SPORE TIDE IN 03:30' : 'SPORE TIDE ACTIVE';
+      const tideLabel = {
+        DAY: 'SPORE TIDE IN 03:30',
+        DUSK: 'SPORE FRONT ADVANCING',
+        NIGHT: 'SPORE TIDE ACTIVE',
+        DAWN: 'TIDE BURNS OFF AT SUNRISE',
+      };
+      get('tideClock').textContent = tideLabel[state.phase];
       get('lightClock').textContent = `NEAREST LIGHT ${Math.floor(state.lightSeconds / 60)}:${String(Math.floor(state.lightSeconds % 60)).padStart(2, '0')}`;
       get('threatLabel').textContent = state.threat || 'THORNBACK · 12 m';
       get('worldTag').textContent = state.safe ? 'IN LIGHT' : 'IN SPORES · −2 HP/s';

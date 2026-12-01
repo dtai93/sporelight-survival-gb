@@ -9,18 +9,21 @@ Sporelight is a low-poly survival adventure in the Mycel Wood, where a violet sp
 ## Controls
 
 - **WASD** move; **Shift** sprint; **Space** dodge.
-- **Mouse click** gather nearby supplies or strike a nearby threat.
-- **B** build a lantern post; **E** eat berries.
+- **Mouse click** gather nearby supplies or strike a threat; while building, click open ground to place.
+- **B** open the build menu; choose a recipe, **R** rotate, **Esc** cancel.
+- **1-8** or the mouse wheel select an inventory slot; **E** eat food; **C** cook berries at a hearth.
+- When a glowcap is gathered, **Q** eats it for health and hunger or **E** burns it to extend nearby light.
 
 ## How to survive
 
-Gather supplies in daylight, then spend wood and glowcaps on lantern posts. Stay inside the warm light rings when the spore tide arrives: the fog drains health, while hunger falls over time. Eat berries to restore hunger, and strike creatures that get too close.
+Gather wood, stone, berries, and glowcaps during daylight, then choose which structures will protect camp. Lanterns and hearths create safe light territory; rain shortens their fuel, while glowcaps can be eaten or burned to widen the light. Keep hunger above zero, cook berries into restorative stew, and fight threats near the light instead of chasing them into the fog.
 
 ## Features
 
 - Seeded 3D terrain, giant mushroom groves, rocky clearings, and a winding creek.
 - A fixed-step day-night cycle, drifting clouds, night rain, and a moving spore front.
-- Distinct threats, gathering, combat drops, lantern territory, and a survival HUD.
+- Multi-hit harvesting, resource costs, five build recipes, a glowcap choice, and a survival HUD.
+- Light territory with fuel timers, lantern rings, hearth cooking, and distinct forest threats.
 - Four deterministic browser-rendered scenes for cover, gathering, siege, and dawn.
 
 ## Run it

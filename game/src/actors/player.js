@@ -27,7 +27,7 @@ export function createPlayer(scene) {
   ];
   wren.scale.setScalar(1.25);
   scene.add(wren);
-  wren.userData = { coat, legs, cooldown: 0, dash: 0, walk: 0 };
+  wren.userData = { coat, legs, leftArm, rightArm, cooldown: 0, dash: 0, walk: 0 };
   return wren;
 }
 

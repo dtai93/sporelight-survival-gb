@@ -37,7 +37,9 @@ body.critical::after { content: ""; position: fixed; z-index: 2; inset: 0; point
 .cover-note { top: 155px; left: 50%; transform: translateX(-50%); }
 .choice-card { left: 22px; top: 430px; }
 .build-card { right: 22px; bottom: 160px; }
-.rain-note { top: 125px; left: 50%; width: 420px; text-align: center; transform: translateX(-50%); }
+.rain-note { top: 170px; left: 22px; width: 350px; text-align: center; }
+.hit-pop { top: 54%; right: 18%; border-color: #fff3d4; color: #fff5dd; font-size: 24px; }
+.hit-pop b { color: #fff5dd; }
 .ledger-card { right: 24px; top: 210px; width: 420px; font-size: 17px; }
 .ledger-card > strong { display: block; font-size: 24px; color: #a9f29a; margin: 8px 0; }
 .night-strip { border-top: 1px solid #b28a56; margin-top: 7px; color: #a7ef9b; font-size: 16px; }
