@@ -132,6 +132,8 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 @keyframes caption-arrive { to { transform: translate(-50%,0) scale(1); } }
 .shot-cover .boss-bar, .shot-cover .cover-note { display: none; }
 .shot-cover .gather-pop { top: 33%; left: 18px; }
+.shot-cover .speech-bubble.wren { transform: translate(-95%,-100%); }
+.shot-cover .speech-bubble.wren:after { left: auto; right: 24px; }
 .shot-build .gather-pop { left: 16px; }
 .shot-build .event-caption { left: 28%; width: 55%; top: 20%; }
 .shot-build .event-caption strong { font-size: 48px; }

@@ -96,7 +96,7 @@ V2 phase C
 - Inspected each final render at full size and thumbnail scale; all remain below 256 KiB with no Chrome console errors.
 
 V2 phase D
-- Cover critique: the giant titan and Wren read immediately, while the Thornback still relies too much on its Forest Watch label.
+- Cover critique: the giant titan and Wren read immediately; the Thornback initially sat under Wren's bubble, now shifted clear.
 - Build critique: the close player silhouette and gather-to-build crafting tree are clear, though the proof panels compete for space.
 - Siege critique: the titan, spore storm, night state, and hit feedback separate from the other scenes at thumbnail size.
 - Ledger critique: sunrise, Pell, and the five-night receipt read clearly, but the Great Lamp and survivors remain small in the wide frame.
