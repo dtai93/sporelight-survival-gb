@@ -124,3 +124,11 @@ V2 phase E top-gap shot pass
 - README now names the Sporemother and her night-three/night-five Light Bomb weakness.
 - Enlarged and shifted Wren in the dawn ledger shot, and moved the staged Thornback label left so the survivor reads more clearly beside the victory card.
 - Re-rendered and inspected the final ledger JPEG at full size; the caption, dawn state, inventory, quest completion, and victory receipt remain visible.
+
+Repair: driver checks
+- The verifier report passed; the bundle report was blocked by stale smoke-test JPEGs left in the existing output directory.
+- Removed only the identified generated contents from `out/`, then rebuilt the hand-in bundle.
+- Ran `main.ts` twice with `MAKEFUN_OUTPUT_DIR=out`.
+- Both runs produced the same `dossier.json` SHA-256: `205B9A2C3676FDCBAF6A57B400CE5E132BC98FF4DBE0CFA54C73E7F3C71EB5AB`.
+- Confirmed the output root contains only `dossier.json`, `game/`, and `screenshots/`.
+- Confirmed the bundle has exactly four JPEG screenshots, all below 256 KiB.
