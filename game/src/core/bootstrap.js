@@ -157,18 +157,18 @@ export function bootstrapGame() {
   let raining = false;
   weatherEvents.update(timeState);
   if (shotName) {
-    stageShot(shotName, { scene, camera, wren, inventory, stats, nodes, lights, pell, speechBubbles, buildMenu, buildPreview, choiceCard, questLog });
+    stageShot(shotName, { scene, camera, wren, inventory, stats, nodes, lights, pell, speechBubbles, buildMenu, buildPreview, choiceCard, questLog, craftingTree });
     questPanel.render();
     const shotCaptions = {
-      cover: ['SPORE TIDE RISING!', 'The Sporemother wakes tonight'],
+      cover: ['SPORE TIDE RISING!', 'Tide in 0:18 · the Sporemother wakes tonight'],
       build: ['GATHER BY DAY', 'Every lamp begins with a forager'],
       siege: ['THE SPOREMOTHER RISES!', 'Hold the light. Protect the camp.'],
       ledger: ['5 NIGHTS SURVIVED!', 'The Great Lamp burns again'],
     };
     if (shotCaptions[shotName]) captions.show(...shotCaptions[shotName], Infinity);
     timeState = cycle.update(0);
-    sporeTide.update(timeState, lights, sporemother?.surgeTime ?? 0);
     const event = weatherEvents.update(timeState, shotName === 'siege' ? 'SPORE_STORM' : null);
+    sporeTide.update(timeState, lights, sporemother?.surgeTime ?? 0, 0, event);
     raining = weather.update(timeState, 0, event);
   }
   return {

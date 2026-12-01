@@ -13,7 +13,7 @@ export function createWeatherEvents() {
   let active = '';
   return {
     update(time, forced = null) {
-      const event = forced || (time.phase === 'DUSK' || time.phase === 'NIGHT'
+      const event = forced || (time.phase === 'NIGHT'
         ? time.day === 3 || time.day === 5 ? 'SPORE_STORM' : time.day % 2 === 0 ? 'RAIN' : 'CLEAR'
         : 'CLEAR');
       if (!DETAILS[event]) throw new Error(`Unknown weather event: ${event}`);

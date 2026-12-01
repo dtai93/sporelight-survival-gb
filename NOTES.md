@@ -85,3 +85,12 @@ V2 phase A
 - Recaptured and inspected all four 1280x800 story shots; each stays below 256 KiB and Chrome reported no errors.
 - Verified every source module stays below 300 lines and the hand-in dossier is byte-identical across output runs.
 - Exercised Start, B, J, and right-click in headless Chrome; the expected missing-bomb toast appeared with no browser exceptions.
+
+V2 phase C
+- Added a clickable resource-to-defense crafting tree with live costs, craftable intermediates, tools, and build recipe selection.
+- Added a live round minimap for the player, Pell, active lights, threats, and advancing fog front.
+- Added a five-night tide forecast with a current-night highlight and deterministic Clear, Rain, and Spore Storm events.
+- Raised the spore tide into a layered wall with luminous seams, glints, drifting motes, light-safe ground gaps, storm pressure, and dawn retreat.
+- Reframed all four shots with distinct cinematic cameras and varied survival readouts, objectives, inventory, and threat focus.
+- Refined the boss and build showcases, corrected C/H controls in the README, and recaptured all four 1280x800 JPEGs.
+- Inspected each final render at full size and thumbnail scale; all remain below 256 KiB with no Chrome console errors.

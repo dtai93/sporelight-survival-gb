@@ -3,7 +3,10 @@ import * as THREE from 'three';
 
 function part(parent, geometry, color, position, scale, emissive = '#000000') {
   const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({
-    color, emissive, emissiveIntensity: emissive === '#000000' ? 0 : 1.8, flatShading: true,
+    color, emissive,
+    emissiveIntensity: emissive === '#000000' ? 0
+      : emissive === '#27e7d0' || emissive === '#34e8d2' ? 1.45 : 0.45,
+    flatShading: true,
   }));
   mesh.position.set(...position);
   mesh.scale.set(...scale);
@@ -24,6 +27,8 @@ export function createSporemother(scene, position = [11, 0, -9]) {
       [1.25, 0.43, 0.95], '#8f408e');
     cap.rotation.z = Math.cos(angle) * 0.18;
   }
+  part(mesh, new THREE.CylinderGeometry(1.1, 2.6, 0.65, 8), '#652e82',
+    [0, 7.45, 0], [1, 1, 0.85], '#34174b');
   const gills = [];
   for (let index = 0; index < 7; index++) {
     const gill = part(mesh, new THREE.BoxGeometry(0.13, 1.6, 0.12), '#80fff0',

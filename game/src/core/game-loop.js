@@ -50,8 +50,8 @@ export function startGameLoop(context) {
       : timeState.phase === 'NIGHT' ? 1
         : timeState.phase === 'DAWN' ? 1 - (timeState.seconds - 330) / 30 : 0;
     audio.setTide(timeState.phase === 'DUSK' || timeState.phase === 'NIGHT' || timeState.phase === 'DAWN', tideStrength);
-    sporeTide.update(timeState, lights, sporemother?.surgeTime ?? 0, STEP);
     const weatherEvent = weatherEvents.update(timeState);
+    sporeTide.update(timeState, lights, sporemother?.surgeTime ?? 0, STEP, weatherEvent);
     raining = weather.update(timeState, STEP, weatherEvent);
     territory.update(STEP, timeState.phase, raining);
     const wheelSteps = input.consumeWheel();
@@ -199,6 +199,16 @@ export function startGameLoop(context) {
     speechBubbles.render(camera);
     combat.render();
     const threat = nodes.find(node => node.threat);
+    const shotReadouts = {
+      cover: ['THORNBACK · 8 m', 'Race home · raise the thorn wall 2/3'],
+      build: ['MOTHWING · 18 m', 'Chop +3 wood · craft the Great Lamp'],
+      siege: ['SPOREMOTHER · CORE EXPOSED', 'Break the titan core · NIGHT 3'],
+      ledger: ['THORNBACK · 12 m', 'Rekindle the Great Lamp · 5/5'],
+    };
+    const [watchLabel, objective] = shotReadouts[shotName] || [
+      `THORNBACK · ${wren.position.distanceTo(threat.position).toFixed(0)} m`,
+      inventory.counts.LANTERN > 0 ? 'Hold the lantern · keep hunger above zero' : 'Gather wood + glowcap · press B to build',
+    ];
     hud.render({
       health: stats.health,
       hunger: stats.hunger,
@@ -210,8 +220,8 @@ export function startGameLoop(context) {
       safe: timeState.phase === 'DAY' || timeState.phase === 'DAWN' || territory.isLit(wren.position),
       lightSeconds: stats.lightSeconds,
       raining,
-      threat: `THORNBACK · ${wren.position.distanceTo(threat.position).toFixed(0)} m`,
-      objective: inventory.counts.LANTERN > 0 ? 'Hold the lantern · keep hunger above zero' : 'Gather wood + glowcap · press B to build',
+      threat: watchLabel,
+      objective,
       inventory: inventory.counts,
       selectedSlot: inventory.selected,
     });

@@ -11,7 +11,8 @@ Sporelight is a low-poly survival adventure in the Mycel Wood, where a violet sp
 - **WASD** move; **Shift** sprint; **Space** dodge.
 - **Mouse click** gather nearby supplies or strike a threat; while building, click open ground to place.
 - **B** open the build menu; choose a recipe, **R** rotate, **Esc** cancel.
-- **1-8** or the mouse wheel select an inventory slot; **E** eat food; **C** cook berries at a hearth.
+- **1-8** or the mouse wheel select an inventory slot; **E** eat food; **H** cook berries at a hearth.
+- **C** opens the crafting tree to make supplies or select a build recipe.
 - **T** crafts a Light Bomb from one glowcap and resin; **right-click** throws a bomb to push back spores and damage nearby threats.
 - **J** opens Old Pell's quest log; building a Great Lamp completes the final lampwright quest.
 - When a glowcap is gathered, **Q** eats it for health and hunger or **E** burns it to extend nearby light.
@@ -24,11 +25,12 @@ Gather wood, stone, berries, and glowcaps during daylight, then choose which str
 ## Features
 
 - Seeded 3D terrain, giant mushroom groves, rocky clearings, and a winding creek.
-- A fixed-step day-night cycle, drifting clouds, night rain, and a moving spore front.
+- A fixed-step day-night cycle, drifting clouds, weather events, and a towering spore wall that recedes at dawn.
 - Multi-hit harvesting, resource costs, six build recipes, a glowcap choice, and a survival HUD.
 - Old Pell's five quests, event dialogue and captions, a craftable Light Bomb, and the far-reaching Great Lamp.
 - Light territory with fuel timers, lantern rings, hearth cooking, and three distinct forest threats.
 - A tide compass, off-screen threat arrows, hit-stop combat feedback, and dawn ledgers up to a five-night victory.
+- A live minimap and five-night threat forecast, plus a resource-to-defense crafting tree with clickable recipes.
 - Four deterministic browser-rendered scenes for cover, gathering, siege, and dawn.
 
 ## Run it

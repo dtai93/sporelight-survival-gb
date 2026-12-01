@@ -121,7 +121,8 @@ export function buildStructure(scene, id, position, rotation = 0) {
 
 export function createBuildPreview(scene) {
   const material = new THREE.MeshStandardMaterial({
-    color: '#48e58d', emissive: '#23a85c', emissiveIntensity: 0.8, transparent: true, opacity: 0.5, flatShading: true,
+    color: '#48e58d', emissive: '#23a85c', emissiveIntensity: 1.4,
+    transparent: true, opacity: 0.68, depthWrite: false, flatShading: true,
   });
   const body = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.8, 0.9), material);
   body.position.y = 0.9;
@@ -129,6 +130,8 @@ export function createBuildPreview(scene) {
   ring.rotation.x = -Math.PI / 2; ring.position.y = 0.04;
   const group = new THREE.Group();
   group.add(body, ring);
+  body.renderOrder = 5;
+  ring.renderOrder = 6;
   scene.add(group);
   group.visible = false;
   return {

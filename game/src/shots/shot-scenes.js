@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { buildStructure, placeLantern } from '../systems/building.js';
 import { applyShotCamera } from './shot-cameras.js';
 
-const TIMES = { cover: 2 * 360 + 250, build: 360 + 207, siege: 2 * 360 + 323, ledger: 4 * 360 + 342 };
+const TIMES = { cover: 2 * 360 + 237, build: 360 + 207, siege: 2 * 360 + 323, ledger: 4 * 360 + 342 };
 export function shotSeconds(name) { return TIMES[name] ?? 0; }
 
 function card(className, title, body) {
@@ -53,17 +53,20 @@ function addWall(scene, x, z) {
   }
 }
 
-export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, lights, pell, speechBubbles, buildMenu, buildPreview, choiceCard, questLog }) {
+export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, lights, pell, speechBubbles, buildMenu, buildPreview, choiceCard, questLog, craftingTree }) {
   if (!TIMES[name]) return;
-  stats.health = name === 'siege' ? 28 : name === 'cover' ? 64 : 82;
-  stats.hunger = name === 'cover' ? 41 : 68;
-  stats.lightSeconds = name === 'build' ? 90 : name === 'siege' ? 24 : 65;
+  stats.health = { cover: 64, build: 91, siege: 28, ledger: 100 }[name];
+  stats.hunger = { cover: 41, build: 72, siege: 19, ledger: 88 }[name];
+  stats.lightSeconds = { cover: 65, build: 90, siege: 24, ledger: 180 }[name];
   Object.assign(inventory.counts, {
     WOOD: name === 'build' ? 12 : 7, STONE: name === 'build' ? 8 : 5,
-    BERRIES: 2, GLOWCAP: 2, RESIN: name === 'siege' ? 0 : 1,
-    LANTERN: 2, STEW: 1, CHITIN: 0, LIGHT_BOMB: name === 'siege' ? 1 : 0,
+    BERRIES: name === 'ledger' ? 4 : 2,
+    GLOWCAP: name === 'siege' ? 0 : name === 'build' ? 3 : name === 'ledger' ? 4 : 2,
+    RESIN: name === 'siege' ? 0 : name === 'build' ? 3 : name === 'ledger' ? 5 : 1,
+    LANTERN: name === 'ledger' ? 3 : 2, STEW: name === 'ledger' ? 2 : 1,
+    CHITIN: name === 'siege' ? 2 : 0, LIGHT_BOMB: name === 'siege' ? 1 : 0,
   });
-  inventory.select(name === 'siege' ? 7 : 0);
+  inventory.select({ cover: 0, build: 2, siege: 7, ledger: 4 }[name]);
   questLog.set('lantern', 1);
   if (name === 'cover') questLog.set('wall', 2);
   if (name === 'cover') questLog.set('glowcap', 3);
@@ -75,7 +78,7 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
   }
   wren.position.set(name === 'build' ? -1 : 0, 0, name === 'siege' ? 2 : 1);
   wren.rotation.y = Math.PI;
-  const pellPosition = name === 'siege' ? [-4, 0, -2] : name === 'build' ? [-1, 0, -2] : [-4, 0, -1];
+  const pellPosition = name === 'siege' ? [-4, 0, -2] : name === 'build' ? [-1, 0, -2] : name === 'cover' ? [-2.5, 0, -2] : [-4, 0, -1];
   pell.position.set(...pellPosition);
   pell.light.radius = name === 'cover' || name === 'siege' ? 2.2 : 0;
   pell.ring.visible = pell.light.radius > 0;
@@ -85,7 +88,9 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
   };
   const boss = nodes.find(node => node.kind === 'SPOREMOTHER');
   if (boss) {
-    boss.position.set(name === 'siege' ? 7 : 9, 0, name === 'siege' ? -1 : -6);
+    boss.position.set(name === 'siege' ? 10 : 5, 0, name === 'siege' ? -3 : -8.5);
+    if (name === 'cover') boss.mesh.scale.setScalar(1.2);
+    if (name === 'siege') boss.mesh.scale.setScalar(1.35);
     boss.health = name === 'siege' ? 298 : boss.maxHealth;
     boss.surgeTime = name === 'siege' ? 1 : 0;
     boss.mesh.visible = name === 'cover' || name === 'siege' || name === 'ledger';
@@ -95,9 +100,13 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
       boss.mesh.rotation.z = Math.PI / 2;
     }
   }
-  at('THORNBACK', name === 'cover' ? [5, 0, -1] : name === 'siege' ? [5, 0, -3] : [2, 0, -2]);
-  at('SPOREWIGHT', name === 'cover' ? [8, 0, -2] : name === 'siege' ? [-3, 0, 2] : [-2, 0, -2], name !== 'build');
+  at('THORNBACK', name === 'cover' ? [3.8, 0, -5.8] : name === 'siege' ? [5, 0, -3] : [2, 0, -2]);
+  at('SPOREWIGHT', name === 'cover' ? [5.8, 0, -3.2] : name === 'siege' ? [-3, 0, 2] : [-2, 0, -2], name !== 'build');
   at('MOTHWING', name === 'siege' ? [4, 2, 4] : [3, 2, -3]);
+  if (name === 'cover') {
+    const swarm = nodes.find(node => node.kind === 'MOTHWING');
+    if (swarm) { swarm.position.set(6, 3, -10); swarm.mesh.scale.setScalar(0.68); }
+  }
   if (name === 'cover') {
     placeLantern(scene, new THREE.Vector3(8, 0, 4));
     addWall(scene, -1, -3);
@@ -112,10 +121,12 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
     }
     addChopChips(scene, new THREE.Vector3(-1.7, 0, 1));
     card('gather-pop', '+3 WOOD', 'CHOP · PICKUP INTO SATCHEL');
-    buildMenu.toggle();
+    card('build-card', 'GREAT LAMP · VALID GHOST', 'GREEN PLACEMENT · 8 WOOD + 5 STONE');
+    buildMenu.select('great-lamp');
     buildMenu.render(inventory);
-    buildPreview.show(new THREE.Vector3(3, 0, 1), true, 0, 'lantern');
+    buildPreview.show(new THREE.Vector3(-3, 0, 0.5), true, 0, 'great-lamp');
     choiceCard.show(true);
+    craftingTree.show(inventory);
   } else if (name === 'siege') {
     stats.health = 28;
     const wight = nodes.find(node => node.kind === 'SPOREWIGHT');
@@ -143,6 +154,16 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
   if (name === 'cover') speechBubbles.wren(wren, 'Back to the light — NOW!', 1.9);
   if (name === 'cover') speechBubbles.pell(pell, 'Hold the line, child!', 1.8);
   if (name === 'build') speechBubbles.pell(pell, 'Bring me 3 glowcaps · 1/3', 1.4);
-  if (name === 'ledger') speechBubbles.pell(pell, 'We held the line together.', 1.1);
+  if (name === 'ledger') speechBubbles.pell(pell, 'The Great Lamp burns again.', 1.1);
   applyShotCamera(camera, wren, name);
+  if (name === 'build') {
+    camera.updateMatrixWorld(true);
+    const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+    const forward = camera.getWorldDirection(new THREE.Vector3());
+    forward.y = 0;
+    forward.normalize();
+    const previewPosition = wren.position.clone().addScaledVector(right, -2.4).addScaledVector(forward, 3.5);
+    previewPosition.y = 0;
+    buildPreview.show(previewPosition, true, 0, 'great-lamp');
+  }
 }

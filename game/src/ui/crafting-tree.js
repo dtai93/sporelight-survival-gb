@@ -11,6 +11,7 @@ const plans = [
   { id: 'spore-sieve', name: 'Spore Sieve', danger: 'SPORES', lane: 3 },
   { id: 'bedroll', name: 'Bedroll', danger: 'FATIGUE', lane: 4 },
   { id: 'great-lamp', name: 'Great Lamp', danger: 'SPOREMOTHER', lane: 5 },
+  { id: 'stone-axe', name: 'Stone Axe', cost: { WOOD: 2, STONE: 2 }, output: 'STONE_AXE', danger: 'NIGHT', lane: 6 },
   { id: 'light-bomb', name: 'Light Bomb', cost: { GLOWCAP: 1, RESIN: 1 }, output: 'LIGHT_BOMB', danger: 'SPOREMOTHER', lane: 6 },
 ];
 
@@ -55,6 +56,11 @@ export function createCraftingTree(buildMenu, hud) {
     toggle(inventory) {
       inventoryRef = inventory;
       panel.hidden = !panel.hidden;
+      this.render(inventory);
+    },
+    show(inventory) {
+      inventoryRef = inventory;
+      panel.hidden = false;
       this.render(inventory);
     },
     isOpen() { return !panel.hidden; },
