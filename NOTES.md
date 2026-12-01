@@ -171,3 +171,14 @@ V4 phase A
 - Updated only the README feature line for the Sporemother anatomy fix.
 - Recaptured all four deterministic 1280x800 JPEG scenes; each stayed below 256 KiB and Chrome reported no errors.
 - Headless Chrome exercised title start, B/C/J panel open-close, Light Bomb feedback, five ledger transitions to victory, defeat, and same-seed retry.
+
+V5 phase A
+- Added fuel-aware amber ground discs and crisp light rims to lanterns, hearths, and the Great Lamp; fog patches now stop at the full safe radius.
+- Staged registered camp lights in the cover and siege; kept discs hidden in daylight and normalized enlarged shot rings to their gameplay radii.
+- Removed the two redundant cover intent tags and added a live NIGHT x/5 progress chip beside the clock.
+- Refreshed all four fixed-seed 1280x800 JPEGs; each is below 256 KiB and Chrome reported no console errors.
+- Inspected cover, build, siege, and dawn renders; the cover and siege now show distinct warm ground pools against the violet tide.
+- Rechecked the plain title page, five-night ledger victory, defeat, and same-seed retry state.
+- Confirmed all 54 source modules parse, retain purpose headers, and stay below 300 lines.
+- Ran main.ts twice; dossier.json hashes match and output contains exactly four screenshots.
+- Updated only the README light-territory feature line; protected dossier-builder and owner files remain unchanged.

@@ -11,7 +11,7 @@ export function createHud() {
         <div class="meter"><b>◆ HUNGER</b><span id="hungerValue">80</span><i><em id="hungerBar"></em></i></div>
         <small>WREN · FORAGER</small>
       </section>
-      <section class="plate clock"><div class="tide-compass"><i class="radar-needle">▲</i></div><b id="dayPhase">DAY 1 · MORNING</b><span id="clock">06:00</span><small id="tideClock">SPORE TIDE IN 03:30</small><small id="lightClock">NEAREST LIGHT --</small><small id="weatherLabel">WIND ↗ · CLEAR SKIES</small></section>
+      <section class="plate clock"><div class="tide-compass"><i class="radar-needle">▲</i></div><div class="clock-heading"><b id="dayPhase">DAY 1 · MORNING</b><span id="nightProgress" class="night-progress">NIGHT 1/5</span></div><span id="clock">06:00</span><small id="tideClock">SPORE TIDE IN 03:30</small><small id="lightClock">NEAREST LIGHT --</small><small id="weatherLabel">WIND ↗ · CLEAR SKIES</small></section>
       <section class="plate threat"><b>FOREST WATCH</b><span id="threatLabel">THORNBACK · 12 m</span><small class="threat-roster"><i>✦ MOTH</i> · <strong>◈ THORN</strong> · <em>✧ WIGHT</em></small></section>
     </header>
     <div class="plate lamp-pressure" id="lampPressure">LAMP RESERVE -- · FOG PRESSURE --</div>
@@ -45,6 +45,7 @@ export function createHud() {
       get('healthBar').style.width = `${Math.max(0, state.health)}%`;
       get('hungerBar').style.width = `${Math.max(0, state.hunger)}%`;
       get('dayPhase').textContent = `DAY ${state.day} · ${state.phase}`;
+      get('nightProgress').textContent = `NIGHT ${Math.min(5, state.day)}/5`;
       get('clock').textContent = `${String(state.hour).padStart(2, '0')}:${String(state.minute).padStart(2, '0')}`;
       const remaining = Math.max(0, 210 - (state.seconds ?? 0));
       const tideLabel = {

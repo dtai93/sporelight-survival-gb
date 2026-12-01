@@ -2,6 +2,20 @@
 import * as THREE from 'three';
 import { createGlowSprite } from '../render/materials.js';
 
+function makeLightDisc(radius, opacity) {
+  const disc = new THREE.Mesh(
+    new THREE.CircleGeometry(radius, 64),
+    new THREE.MeshBasicMaterial({
+      color: '#f77c35', transparent: true, opacity, depthWrite: false,
+      side: THREE.DoubleSide, fog: false,
+    }),
+  );
+  disc.rotation.x = -Math.PI / 2;
+  disc.position.y = 0.06;
+  disc.renderOrder = 3;
+  return disc;
+}
+
 export function placeLantern(scene, position) {
   const group = new THREE.Group();
   const wood = new THREE.MeshStandardMaterial({ color: '#76513d', flatShading: true });
@@ -16,16 +30,17 @@ export function placeLantern(scene, position) {
   const halo = createGlowSprite('#ffbd63', 3.8, 0.58);
   halo.position.y = 2.25;
   group.add(halo);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(6, 0.055, 5, 48), new THREE.MeshBasicMaterial({ color: '#ffc86b', transparent: true, opacity: 0.75 }));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(6, 0.22, 5, 48), new THREE.MeshBasicMaterial({ color: '#ffe28a', transparent: true, opacity: 1 }));
   ring.rotation.x = -Math.PI / 2;
-  ring.position.y = 0.03;
-  group.add(ring);
+  ring.position.y = 0.075;
+  const disc = makeLightDisc(6, 0.7);
+  group.add(disc, ring);
   const light = new THREE.PointLight('#ffbb65', 30, 12, 1.7);
   light.position.y = 2.1;
   group.add(light);
   group.position.copy(position);
   scene.add(group);
-  return { kind: 'lantern', position: group.position, radius: 6, baseRadius: 6, fuelSeconds: 90, baseIntensity: 30, baseOpacity: 0.75, ring, pointLight: light, group };
+  return { kind: 'lantern', position: group.position, radius: 6, baseRadius: 6, fuelSeconds: 90, baseIntensity: 30, baseOpacity: 0.9, baseDiscOpacity: 0.7, disc, ring, pointLight: light, group };
 }
 
 export function placeHearth(scene, position) {
@@ -41,14 +56,17 @@ export function placeHearth(scene, position) {
   fire.position.copy(position);
   fire.position.y = 1.1;
   scene.add(fire);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(9, 0.07, 5, 56), new THREE.MeshBasicMaterial({ color: '#ffbd65', transparent: true, opacity: 0.82 }));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(9, 0.15, 5, 56), new THREE.MeshBasicMaterial({ color: '#ffbd65', transparent: true, opacity: 0.92 }));
   ring.rotation.x = -Math.PI / 2;
-  ring.position.set(position.x, 0.04, position.z);
-  scene.add(ring);
+  ring.position.set(position.x, 0.075, position.z);
+  const disc = makeLightDisc(9, 0.7);
+  disc.position.x = position.x;
+  disc.position.z = position.z;
+  scene.add(disc, ring);
   const light = new THREE.PointLight('#ff9b50', 48, 18, 1.5);
   light.position.set(position.x, 2.5, position.z);
   scene.add(light);
-  return { kind: 'hearth', position, radius: 9, baseRadius: 9, fuelSeconds: 180, baseIntensity: 48, baseOpacity: 0.82, ring, pointLight: light, group: base };
+  return { kind: 'hearth', position, radius: 9, baseRadius: 9, fuelSeconds: 180, baseIntensity: 48, baseOpacity: 0.92, baseDiscOpacity: 0.7, disc, ring, pointLight: light, group: base };
 }
 
 export function buildStructure(scene, id, position, rotation = 0) {
@@ -110,18 +128,19 @@ export function buildStructure(scene, id, position, rotation = 0) {
       group.add(ribArch);
       domeRibs.push(ribArch);
     }
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(14, 0.09, 6, 64),
-      new THREE.MeshBasicMaterial({ color: '#ffd06e', transparent: true, opacity: 0.88 }));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(14, 0.18, 6, 64),
+      new THREE.MeshBasicMaterial({ color: '#ffd06e', transparent: true, opacity: 0.96 }));
     ring.rotation.x = -Math.PI / 2;
-    ring.position.y = 0.05;
-    group.add(ring);
+    ring.position.y = 0.075;
+    const disc = makeLightDisc(14, 0.62);
+    group.add(disc, ring);
     const light = new THREE.PointLight('#ffd06e', 90, 30, 1.4);
     light.position.y = 7;
     group.add(light);
     group.position.copy(position);
     group.rotation.y = rotation;
     scene.add(group);
-    return { kind: 'great-lamp', position: group.position, radius: 14, baseRadius: 14, fuelSeconds: 300, baseIntensity: 90, baseOpacity: 0.88, ring, pointLight: light, dome, domeRibs, group };
+    return { kind: 'great-lamp', position: group.position, radius: 14, baseRadius: 14, fuelSeconds: 300, baseIntensity: 90, baseOpacity: 0.96, baseDiscOpacity: 0.62, disc, ring, pointLight: light, dome, domeRibs, group };
   }
   const group = new THREE.Group();
   const wood = new THREE.MeshStandardMaterial({ color: '#87533c', flatShading: true });

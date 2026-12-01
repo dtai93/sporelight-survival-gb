@@ -139,7 +139,7 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
     if (swarm) { swarm.position.set(6, 3, -10); swarm.mesh.scale.setScalar(0.68); }
   }
   if (name === 'cover') {
-    placeLantern(scene, new THREE.Vector3(8, 0, 4));
+    lights.push(placeLantern(scene, new THREE.Vector3(4.5, 0, -3.5)));
     const greatLamp = buildStructure(scene, 'great-lamp', new THREE.Vector3(-4.8, 0, -4));
     greatLamp.group.scale.setScalar(1.45);
     lights.push(greatLamp);
@@ -170,6 +170,8 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
     const greatLamp = buildStructure(scene, 'great-lamp', new THREE.Vector3(5, 0, -7));
     greatLamp.group.scale.setScalar(1.45);
     lights.push(greatLamp);
+    lights.push(placeLantern(scene, new THREE.Vector3(-1, 0, 3)));
+    lights.push(placeLantern(scene, new THREE.Vector3(3, 0, 1)));
     const bomb = new THREE.Mesh(new THREE.IcosahedronGeometry(0.38, 1),
       new THREE.MeshStandardMaterial({ color: '#fff2b0', emissive: '#ffb636', emissiveIntensity: 3 }));
     bomb.position.set(wren.position.x + 1.5, 1.9, wren.position.z - 0.2);
@@ -191,6 +193,17 @@ export function stageShot(name, { scene, camera, wren, inventory, stats, nodes, 
     for (const rib of lamp.domeRibs) rib.visible = false;
     lights.push(lamp);
     card('ledger-card', 'NIGHT LEDGER · VICTORY', '<strong>5 NIGHTS SURVIVED</strong><span>LIGHT HELD · 84%</span><span>GLOWCAPS EATEN 2 · BURNED 5</span><span>WALLS BROKEN 1 · CREATURES DRIVEN OFF 8</span><span>FOOD LEFT 3 · SEED SPL-7-N5</span><span class="night-strip">N1 ✓　N2 ✓　N3 ✓　N4 ✓　N5 ★</span>');
+  }
+  for (const light of lights) {
+    if (light.disc) light.disc.visible = name === 'cover' || name === 'siege';
+    const scale = light.group?.scale.x ?? 1;
+    if (light.kind === 'great-lamp' && scale > 1) {
+      light.ring.scale.setScalar(1 / scale);
+      if (light.disc) {
+        light.disc.scale.setScalar(1 / scale);
+        light.disc.material.opacity = name === 'cover' ? 0.06 : 0.24;
+      }
+    }
   }
   if (name === 'cover') speechBubbles.wren(wren, 'Back to the light — NOW!', 1.9);
   if (name === 'cover') speechBubbles.pell(pell, 'Hold the line, child!', 1.8);

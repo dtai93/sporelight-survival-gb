@@ -22,6 +22,7 @@ export function createLightTerritory(lights) {
       if (!DARK_PHASES.has(phase)) {
         for (const light of lights) {
           if (light.dome) light.dome.visible = false;
+          if (light.disc) light.disc.visible = false;
           for (const rib of light.domeRibs ?? []) rib.visible = false;
         }
         return;
@@ -37,6 +38,11 @@ export function createLightTerritory(lights) {
           light.ring.material.opacity = light.baseOpacity * strength;
           const scale = light.radius / light.baseRadius;
           light.ring.scale.set(scale, scale, scale);
+        }
+        if (light.disc) {
+          light.disc.visible = light.fuelSeconds > 0;
+          light.disc.material.opacity = light.baseDiscOpacity * strength;
+          light.disc.scale.setScalar(light.radius / light.baseRadius);
         }
         if (light.dome) {
           light.dome.visible = light.fuelSeconds > 0;

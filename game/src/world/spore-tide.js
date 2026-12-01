@@ -169,7 +169,7 @@ export function createSporeTide(scene) {
         const reached = (time.phase === 'NIGHT' || time.phase === 'DAWN' || worldX >= frontX - 1) && fade > 0;
         const sheltered = lights.some(light =>
           light.radius > 0 && light.fuelSeconds > 0
-          && light.position.distanceTo(patch.position) < light.radius * 0.82,
+          && light.position.distanceTo(patch.position) < light.radius,
         );
         patch.visible = reached && !sheltered;
         patch.material.opacity = fade * (0.22 + (Math.sin(time.seconds * 1.7 + patch.position.z) + 1) * 0.07);

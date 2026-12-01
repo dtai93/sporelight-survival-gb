@@ -18,6 +18,8 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .clock { position: relative; min-width: 220px; text-align: center; padding: 11px 20px; }
 .clock b { display: block; color: #ffe2aa; font-size: 22px; }
 .clock span { display: block; font-size: 32px; color: #fff4d8; }
+.clock-heading { display: flex; align-items: center; justify-content: center; gap: 8px; padding-right: 36px; }
+.clock .night-progress { display: inline-block; padding: 3px 6px; border: 1px solid #e6bd69; border-radius: 6px; background: #3a2b27; color: #ffd17a; font-size: 13px; line-height: 1; white-space: nowrap; }
 .clock #weatherLabel { position: fixed; top: 124px; right: 22px; z-index: 4; padding: 6px 9px; border: 1px solid #9aab8c; border-radius: 7px; background: #19252bdf; color: #b6efda; font-size: 13px; letter-spacing: .5px; }
 .threat { min-width: 220px; padding: 11px 13px; text-align: right; }
 .threat b { color: #ff8090; font-size: 18px; }.threat span { display: block; font-size: 22px; }

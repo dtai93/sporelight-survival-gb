@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 
 export function createThreatTags(nodes) {
+  const coverShot = new URLSearchParams(location.search).get('shot') === 'cover';
   const entries = nodes.filter(node => node.threat).map(node => {
     const tag = document.createElement('div');
     tag.className = `threat-tag ${node.kind.toLowerCase()}`;
@@ -13,6 +14,10 @@ export function createThreatTags(nodes) {
   return {
     update(camera) {
       for (const { node, tag, point } of entries) {
+        if (coverShot && (node.kind === 'MOTHWING' || node.kind === 'SPOREWIGHT')) {
+          tag.style.display = 'none';
+          continue;
+        }
         const intent = node.kind === 'SPOREMOTHER'
           ? node.coreExposed ? 'CORE EXPOSED' : node.surgeTime > 0 ? 'SPORE SURGE' : 'CORE SEALED'
           : node.kind === 'THORNBACK'
