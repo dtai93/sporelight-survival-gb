@@ -257,3 +257,5 @@ body.dead::before { content: ""; position: fixed; z-index: 19; inset: 0; pointer
 .shot-cover .threat-tag.sporemother,.shot-siege .threat-tag.sporemother { display: none !important; }
 .shot-ledger .threat-tag { display: none !important; }
 .shot-siege .speech-bubble.pell,.shot-siege .threat-tag.sporewight { display: none !important; }
+.shot-build .dusk-decision { top: auto; right: 22px; bottom: 160px; left: auto; transform: none; }
+.shot-build .lamp-pressure { display: none; }

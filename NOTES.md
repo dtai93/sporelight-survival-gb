@@ -162,3 +162,4 @@ V3 phase C final review
 - Confirmed all 54 source modules parse, stay below 300 lines, and retain their purpose headers.
 - Verified screenshot order, dimensions, and size caps; two main.ts runs produced identical dossier.json hashes.
 - Confirmed git diff checks pass and the protected owner metadata and dossier-builder source are unchanged.
+- Moved the noon dusk-choice plate clear of the clock and verified the repeated fixed-seed capture is byte-identical.
