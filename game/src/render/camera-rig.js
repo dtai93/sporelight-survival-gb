@@ -6,10 +6,11 @@ export function createCameraRig(camera) {
   let shakeStrength = 0;
   let clock = 0;
   return {
-    update(target, dt) {
+    update(target, dt, phase = 'DAY') {
       clock += dt;
       shakeTime = Math.max(0, shakeTime - dt);
-      const desired = target.position.clone().add(offset);
+      const zoom = phase === 'DUSK' ? 1.2 : phase === 'NIGHT' ? 1.12 : 1;
+      const desired = target.position.clone().addScaledVector(offset, zoom);
       if (shakeTime > 0) {
         const falloff = shakeTime / 0.22;
         desired.x += Math.sin(clock * 83) * shakeStrength * falloff;

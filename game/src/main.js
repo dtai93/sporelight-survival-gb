@@ -26,6 +26,7 @@ import { createGameState } from './systems/game-state.js';
 import { readSeed, dailySeed, openSeed } from './systems/save-seed.js';
 import { createScreens } from './ui/screens.js';
 import { createLedgerCard } from './ui/ledger-card.js';
+import { createTideRadar } from './ui/tide-radar.js';
 
 const query = new URLSearchParams(location.search);
 const shotName = query.get('shot');
@@ -63,6 +64,7 @@ const hud = createHud();
 const buildMenu = createBuildMenu();
 const buildPreview = createBuildPreview(scene);
 const threatTags = createThreatTags(nodes);
+const tideRadar = createTideRadar(nodes);
 const inventory = createInventory();
 const stats = createSurvivalStats();
 const ledger = createNightLedger(seedValue);
@@ -107,7 +109,7 @@ if (shotName) {
   timeState = cycle.update(0);
   sporeTide.update(timeState, lights);
   weather.update(timeState, 0);
-  cameraRig.update(wren, 1);
+  cameraRig.update(wren, 1, timeState.phase);
 }
 const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const raycaster = new THREE.Raycaster();
@@ -140,7 +142,7 @@ function update() {
     if (input.consumeKey(`Digit${slot + 1}`)) inventory.select(slot);
   }
   const sprinting = movePlayer(wren, input, camera, STEP);
-  cameraRig.update(wren, STEP);
+  cameraRig.update(wren, STEP, timeState.phase);
   updateCreatures(nodes, wren, lights, stats, timeState, STEP);
   gathering.update(STEP, nodes);
   if (input.consumeKey('KeyB')) buildMenu.toggle();
@@ -224,6 +226,7 @@ function frame(now) {
   }
   renderer.render(scene, camera);
   threatTags.update(camera);
+  tideRadar.update(camera, wren, timeState);
   combat.render();
   const threat = nodes.find(node => node.threat);
   hud.render({
@@ -233,6 +236,7 @@ function frame(now) {
     phase: timeState.phase,
     hour: timeState.hour,
     minute: timeState.minute,
+    seconds: timeState.seconds,
     safe: timeState.phase === 'DAY' || timeState.phase === 'DAWN' || territory.isLit(wren.position),
     lightSeconds: stats.lightSeconds,
     threat: `THORNBACK · ${wren.position.distanceTo(threat.position).toFixed(0)} m`,

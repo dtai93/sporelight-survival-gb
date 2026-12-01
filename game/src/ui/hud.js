@@ -10,7 +10,7 @@ export function createHud() {
         <div class="meter"><b>◆ HUNGER</b><span id="hungerValue">80</span><i><em id="hungerBar"></em></i></div>
         <small>WREN · FORAGER</small>
       </section>
-      <section class="plate clock"><b id="dayPhase">DAY 1 · MORNING</b><span id="clock">06:00</span><small id="tideClock">SPORE TIDE IN 03:30</small><small id="lightClock">NEAREST LIGHT --</small></section>
+      <section class="plate clock"><div class="tide-compass"><i class="radar-needle">▲</i></div><b id="dayPhase">DAY 1 · MORNING</b><span id="clock">06:00</span><small id="tideClock">SPORE TIDE IN 03:30</small><small id="lightClock">NEAREST LIGHT --</small></section>
       <section class="plate threat"><b>FOREST WATCH</b><span id="threatLabel">THORNBACK · 12 m</span><small>CLICK TO GATHER · SPACE DODGE</small></section>
     </header>
     <div id="worldTag" class="world-tag">IN LIGHT</div>
@@ -29,8 +29,9 @@ export function createHud() {
       get('hungerBar').style.width = `${Math.max(0, state.hunger)}%`;
       get('dayPhase').textContent = `DAY ${state.day} · ${state.phase}`;
       get('clock').textContent = `${String(state.hour).padStart(2, '0')}:${String(state.minute).padStart(2, '0')}`;
+      const remaining = Math.max(0, 210 - (state.seconds ?? 0));
       const tideLabel = {
-        DAY: 'SPORE TIDE IN 03:30',
+        DAY: `SPORE TIDE IN ${Math.floor(remaining / 60)}:${String(Math.floor(remaining % 60)).padStart(2, '0')}`,
         DUSK: 'SPORE FRONT ADVANCING',
         NIGHT: 'SPORE TIDE ACTIVE',
         DAWN: 'TIDE BURNS OFF AT SUNRISE',

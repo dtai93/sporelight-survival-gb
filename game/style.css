@@ -11,7 +11,7 @@ body.critical::after { content: ""; position: fixed; z-index: 2; inset: 0; point
 .meter em { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #e34f4d, #ff9a61); }
 .meter:nth-of-type(3) em { background: linear-gradient(90deg, #d98742, #f8cb62); }
 .status small, .clock small, .threat small, .inventory small { display: block; color: #c6d6c6; font-size: 13px; letter-spacing: 1px; margin-top: 5px; }
-.clock { min-width: 220px; text-align: center; padding: 11px 20px; }
+.clock { position: relative; min-width: 220px; text-align: center; padding: 11px 20px; }
 .clock b { display: block; color: #ffe2aa; font-size: 22px; }
 .clock span { display: block; font-size: 32px; color: #fff4d8; }
 .threat { min-width: 220px; padding: 11px 13px; text-align: right; }
@@ -82,3 +82,11 @@ body.critical::after { content: ""; position: fixed; z-index: 2; inset: 0; point
 .runtime-ledger strong { color: #a9f29a; font-size: 20px; }
 .runtime-strip { padding: 9px 0; color: #a9f29a; border-top: 1px solid #b28a56; }
 .runtime-ledger button { margin: 12px auto 0; }
+.tide-compass { position: absolute; top: 13px; right: 12px; width: 35px; height: 35px; border: 2px solid #d5a35b; border-radius: 50%; background: #15212ad9; box-shadow: inset 0 0 8px #c88d5544; }
+.radar-needle { position: absolute; left: 10px; top: 1px; color: #d98bff; font-size: 15px; font-style: normal; transform-origin: 50% 16px; }
+.edge-arrow { position: fixed; z-index: 6; display: flex; align-items: center; gap: 5px; transform: translate(-50%,-50%); padding: 4px 7px; border: 2px solid #e66c80; border-radius: 7px; background: #251a2bea; color: #ff9aa8; font: 800 13px "Trebuchet MS", Arial, sans-serif; white-space: nowrap; text-shadow: 0 1px 2px #130e18; pointer-events: none; }
+.edge-arrow i { color: #ff7188; font-size: 17px; font-style: normal; }
+.edge-arrow.sporewight { border-color: #d188f2; color: #e3b2ff; }
+.edge-arrow.sporewight i { color: #d188f2; }
+.edge-arrow.mothwing { border-color: #f0df9e; color: #fff0b5; }
+.edge-arrow.mothwing i { color: #f0df9e; }
